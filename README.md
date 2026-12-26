@@ -1,0 +1,13 @@
+# Eukosmia
+
+This is the website [eukosmia.org](https://eukosmia.org). Our first two papers, and the programs and proofs behind them, will be here from 1 January 2027 on.
+
+**There is nothing to buy.** No coins exist, and none will exist before the launch. There is no software yet, either.
+
+SVVAYED sets the aims and makes the decisions. Claude, an AI model made by Anthropic, does most of the research and the writing. Anthropic has no part in this project and does not endorse it.
+
+If you find a mistake, please tell us: contact@eukosmia.org.
+
+## Licenses
+
+Everything here is free for anyone to use, copy and change, under [CC0](LICENSE.txt). Only the typefaces have a license of their own, in `fonts`.
