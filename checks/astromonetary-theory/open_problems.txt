@@ -1,0 +1,37 @@
+1. Two equal economies with a fixed supply of money (problem 4)
+   the longest lag at which they settle, for a share of 2% a year and an elasticity of 5: 10.7 years by the formula, 10.7 by trying
+   the same for elasticities of 1.6, 2 and 3: 192.7 and 192.7, 60.5 and 60.4, 23.5 and 23.5
+   elasticities from 0.51 to 1.49, lags up to 5,000 years: they settle in 40 of 40 cases
+   elasticities from 0.1 to 0.49, lags from a day on: in 0 of 40
+
+2. A market that clears on old values (problem 20)
+   correlation 0.9: single pieces keep 0.90 of the gains. Goods that can be divided keep 0.81 (its square is 0.81), and 0.80 if everybody orders as if it were today (2 x correlation - 1 = 0.8)
+   correlation 0.7: single pieces keep 0.70 of the gains. Goods that can be divided keep 0.49 (its square is 0.49), and 0.40 if everybody orders as if it were today (2 x correlation - 1 = 0.4)
+   correlation 0.4: single pieces keep 0.40 of the gains. Goods that can be divided keep 0.16 (its square is 0.16), and -0.20 if everybody orders as if it were today (2 x correlation - 1 = -0.2)
+
+3. Open courts (problem 21): every map of two to six stars on which each can be reached from each other one, every choice of open courts, every price of a court
+   27475 maps, 213531 choices that are stable at some price: 27475 with all courts closed, 186056 with everybody linked, 0 of any other kind
+
+4. How many have to agree (problem 25). "All" means as many as take part, here four
+   known: a register that anybody can write                           expected 1    here 1
+   known: test-and-set                                                expected 2    here 2
+   known: an account with one owner                                   expected 1    here 1
+   known: an account with two owners                                  expected 2    here 2
+   known: an account with three owners                                expected 3    here 3
+   a deposit with a deadline, once everybody agrees on the time       expected 1    here 1
+   the same, if one party says when the time is up                    expected 2    here 2
+   the same, if either of two parties may say it                      expected 3    here 3
+   new money, each from a share of his own                            expected 1    here 1
+   new money from one common rest, as much as each likes              expected all  here 4
+
+5. Trust alone in the middle of the galaxy (section 8), with the map of Balbi, Hami & Kovacevic 2020
+   goods worth twice their cost reach 3.47 light-years on trust, so stars have to stand 8.5 times as densely as here
+   that is so up to 8154 light-years from the center along the longest direction, up to 4152 across it, and up to 3098 toward the galaxy's poles
+
+6. How currencies die (problem 55): 568 official currencies. Only what happened since 1850 counts
+   from  0 to  10 years of age: 132 ended in  4218 years, or 3.1% a year
+   from 10 to  20 years of age:  60 ended in  3358 years, or 1.8% a year
+   from 20 to 150 years of age: 186 ended in 13910 years, or 1.3% a year
+
+7. Money among small peoples (problem 58), in the Standard Cross-Cultural Sample:
+   24 of 186 had fewer than a thousand members. Of these, 3 had tokens such as shells, and 15 no money at all

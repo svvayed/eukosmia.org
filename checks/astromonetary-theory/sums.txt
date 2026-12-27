@@ -48,7 +48,7 @@ App. A         and what that costs at 5 cents each, in dollars                  
 Figure 2       light-years from the Earth to Tau Ceti                                           paper 12         here 11.91        ok
 Figure 2       light-years from the Earth to Vega                                               paper 25         here 25.04        ok
 Figure 2       light-years from Tau Ceti to Vega                                                paper 32         here 31.6312      ok
-Figure 2       years from the Earth by way of Tau Ceti to Vega (Appendix A, too)                paper 44         here 43.5412      ok
+Figure 2       years from the Earth by way of Tau Ceti to Vega (rounded to 44 in Appendix A)    paper 43.5       here 43.5412      ok
 App. A         years if both messages leave in the same year                                    paper 32         here 31.6312      ok
 
 --- Section 8, Table 5

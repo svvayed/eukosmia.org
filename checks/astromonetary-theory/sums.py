@@ -96,7 +96,7 @@ sun, tau, vega = (0, 0, 0), place(1.7345, -15.937, 11.91), place(18.6156, 38.784
 show("Figure 2", "light-years from the Earth to Tau Ceti", 12, apart(sun, tau), 0.5)
 show("Figure 2", "light-years from the Earth to Vega", 25, apart(sun, vega), 0.5)
 show("Figure 2", "light-years from Tau Ceti to Vega", 32, apart(tau, vega), 0.5)
-show("Figure 2", "years from the Earth by way of Tau Ceti to Vega (Appendix A, too)", 44, apart(sun, tau) + apart(tau, vega), 0.6)
+show("Figure 2", "years from the Earth by way of Tau Ceti to Vega (rounded to 44 in Appendix A)", 43.5, apart(sun, tau) + apart(tau, vega), 0.05)
 show("App. A", "years if both messages leave in the same year", 32, max(apart(sun, tau), apart(tau, vega)), 0.6)
 
 print("\n--- Section 8, Table 5")
