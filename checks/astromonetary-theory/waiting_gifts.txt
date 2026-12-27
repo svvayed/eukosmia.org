@@ -1,0 +1,5 @@
+{'worlds': 60000, 'stars': 3, 'unsafe': 0, 'below_nothing': 0, 'views_with_a_paid_waiting_gift': 8577, 'later_undone': 0}
+{'worlds': 40000, 'stars': 4, 'unsafe': 0, 'below_nothing': 0, 'views_with_a_paid_waiting_gift': 5150, 'later_undone': 0}
+with the mistake put in on purpose: {'worlds': 3000, 'stars': 3, 'unsafe': 89, 'below_nothing': 0, 'views_with_a_paid_waiting_gift': 429, 'later_undone': 0}
+after one false page Vega still gets 10 of 10
+5 s

@@ -1,0 +1,52 @@
+How many other star systems lie that close to the Sun (Tables 2, 3 and 5; without brown dwarfs)
+  within 1.4 light-years                                                       paper 0        here 0         ok
+  within 3.5 light-years                                                       paper 0        here 0         ok
+  within 6.9 light-years                                                       paper 2        here 2         ok
+  within 10.0 light-years                                                      paper 7        here 7         ok
+  within 11.5 light-years                                                      paper 15       here 15        ok
+  within 13.9 light-years                                                      paper 29       here 29        ok
+  within 23.0 light-years                                                      paper 108      here 108       ok
+  within 35 light-years, if stars are spread as evenly there                   paper 320      here 318.3     ok
+  within 46 light-years, if stars are spread as evenly there                   paper 750      here 754.4     ok
+  within 69 light-years, if stars are spread as evenly there                   paper 2500     here 2546      ok
+  within 138 light-years, if stars are spread as evenly there                  paper 20000    here 2.037e+04 ok
+
+Without brown dwarfs
+  star systems within 10 parsecs, besides ours                                 paper 268      here 268       ok
+  systems in 1,000 cubic light-years                                           paper 1.84     here 1.844     ok
+  the threshold for points strewn as thinly, in light-years                    paper 7.1      here 7.081     ok
+  interest rate in % at which trust alone just reaches it                      paper 2.45     here 2.447     ok
+  interest rate in % at which enforcement against one side just reaches it     paper 4.9      here 4.894     ok
+  interest rate in % at which a gift just reaches it                           paper 9.8      here 9.788     ok
+  on trust alone: systems in the largest cluster                               paper 4        here 4         ok
+     systems with nobody within reach (of 269 with ours)                       paper 195      here 195       ok
+  with enforcement against one side: largest cluster, in % of all systems      paper 35       here 35.32     ok
+     systems in it                                                             paper 95       here 95        ok
+   the Sun hangs together with: alf Cen, Barnard's Star, V1216 Sgr
+     as many points at random, nine maps in ten: from ... %                    paper 10       here 10.04     ok
+     to ... %                                                                  paper 40       here 40.52     ok
+     neighbors that a system has on average at that reach                      paper 2.6      here 2.572     ok
+     on a larger map, 30,000 points at random: largest cluster, in %           paper 3.5      here 3.269     ok
+     and on a map of a million points                                          paper 0.33     here 0.399     ok
+  with gifts: largest cluster, in % of all systems                             paper 100      here 100       ok
+  the Sun joins the large cluster when deals reach so many light-years         paper 7.4      here 7.411     ok
+  at 4% interest, one star in 3 hears strangers: largest cluster, in %         paper 50       here 51.3      ok
+  at 3% interest, one star in 10 hears strangers: largest cluster, in %        paper 67       here 66.91     ok
+  at 5% interest, one star in 3 hears strangers: largest cluster, in %         paper 10       here 10.41     ok
+
+With brown dwarfs
+  star systems within 10 parsecs, besides ours                                 paper 338      here 338       ok
+  systems in 1,000 cubic light-years                                           paper 2.33     here 2.326     ok
+  the threshold for points strewn as thinly, in light-years                    paper 6.55     here 6.554     ok
+  on trust alone: systems in the largest cluster                               paper 5        here 5         ok
+  with enforcement against one side: largest cluster, in % of all systems      paper 75       here 74.63     ok
+   the Sun belongs to it
+     as many points at random, nine maps in ten: from ... %                    paper 20       here 22.12     ok
+     to ... %                                                                  paper 70       here 71.09     ok
+     neighbors that a system has on average at that reach                      paper 3.2      here 3.244     ok
+     and on a map of a million points                                          paper 80       here 78.95     ok
+  with gifts: largest cluster, in % of all systems                             paper 100      here 100       ok
+  at 4% interest, one star in 3 hears strangers: largest cluster, in %         paper 77       here 77.58     ok
+  at 3% interest, one star in 10 hears strangers: largest cluster, in %        paper 81       here 81.12     ok
+
+43 numbers, 0 that do not match

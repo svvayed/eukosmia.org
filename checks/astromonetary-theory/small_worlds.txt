@@ -1,0 +1,3 @@
+worlds 12739725 (each with 0 to 3 units issued: 50958900 cases) views 598723620 gifts 300817200 void 230938310
+below zero 0, sum wrong 0, honest ones pass on too much 0
+cases in which every gift counts 18114

@@ -1,0 +1,163 @@
+
+--- Section 1
+1              years for a question to the nearest star and its answer                          paper 8.5        here 8.5          ok
+1, App. A      years that a ship at a tenth of the speed of light is under way to Alpha Centauri paper 43.7       here 43.7         ok
+App. A         energy to get 1 kg up to that speed, in 10^14 joules                             paper 4.5        here 4.52776      ok
+App. A         the same in million kilowatt-hours                                               paper 126        here 125.771      ok
+1, App. A      its price at 5 cents a kilowatt-hour, in million dollars                         paper 6.3        here 6.28856      ok
+1              times the price of a kilogram of gold ($120,000): 'about fifty'                  paper 50         here 52.4047      ok
+
+--- Section 3
+Table 1        seconds from the Earth to the Moon (384,400 km)                                  paper 1.3        here 1.28222      ok
+Table 1        minutes to Mars at its nearest (54.6 million km)                                 paper 3          here 3.03543      ok
+Table 1        minutes to Mars at its farthest (401 million km)                                 paper 22         here 22.2932      ok
+Table 1        hours from the Sun to Neptune (30.07 times as far as the Earth)                  paper 4          here 4.16808      ok
+3              years after which a gain is worth half                                           paper 14         here 13.8629      ok
+3              worth ten times its cost: years until the gain is gone                           paper 46         here 46.0517      ok
+3              worth a thousand times its cost                                                  paper 138        here 138.155      ok
+3              how much wider every sphere of patience is at 2.6% in place of 5%: 'nearly twice' paper 2          here 1.92308      ok
+Table 2        a program that waits 45 seconds, two crossings, in light-seconds                 paper 22.5       here 22.5         ok
+Table 2        an alarm 20 years ahead, two crossings, in light-years                           paper 10         here 10           ok
+
+--- Section 4
+4              the Saint Andre, 595 leagues at a league and a half an hour: known in Paris on 2 September at 09:40   ok
+4              seconds that light needs through the whole Earth: less than a twentieth          paper 0.0425     here 0.0425027    ok
+
+--- Section 6, Table 3
+6              hours for a coffee on a ledger that the Earth and Mars share: 'nearly four'      paper 4          here 3.66667      ok
+Table 3        a hundredth of a second, 1 crossings, in km                                      paper 3000       here 2997.92      ok
+Table 3        a minute, 1 crossings, in light-seconds                                          paper 60         here 60           ok
+Table 3        a hundredth of a second, 2 crossings, in km                                      paper 1500       here 1498.96      ok
+Table 3        a minute, 2 crossings, in light-seconds                                          paper 30         here 30           ok
+Table 3        a hundredth of a second, 10 crossings, in km                                     paper 300        here 299.792      ok
+Table 3        a minute, 10 crossings, in light-seconds                                         paper 6          here 6            ok
+Table 3        four days, ten crossings, in light-hours                                         paper 10         here 9.6          ok
+Table 3        goods worth twice what they cost, 1 crossings, in light-years                    paper 14         here 13.8629      ok
+Table 3        goods worth twice what they cost, 2 crossings, in light-years                    paper 6.9        here 6.93147      ok
+Table 3        goods worth twice what they cost, 10 crossings, in light-years                   paper 1.4        here 1.38629      ok
+6              interest rate at which the nearest star can share a ledger by competing, in %    paper 1.6        here 1.63093      ok
+
+--- Section 7
+7, App. A      farthest star that can have confirmed when the stranger lands, in light-years    paper 19         here 19.665       ok
+App. A         watts to be heard at 4.25 light-years, sent in all directions, in 10^13          paper 1.6        here 1.62672      ok
+App. A         the same in a beam, in kilowatts                                                 paper 210        here 211.913      ok
+7              electric kettles of 2 kilowatts: 'a hundred'                                     paper 100        here 105.957      ok
+App. A         minutes for a book of a million letters in that beam                             paper 6          here 5.7971       ok
+App. A         its electricity, in kilowatt-hours                                               paper 20         here 20.4747      ok
+App. A         and what that costs at 5 cents each, in dollars                                  paper 1          here 1.02373      ok
+Figure 2       light-years from the Earth to Tau Ceti                                           paper 12         here 11.91        ok
+Figure 2       light-years from the Earth to Vega                                               paper 25         here 25.04        ok
+Figure 2       light-years from Tau Ceti to Vega                                                paper 32         here 31.6312      ok
+Figure 2       years from the Earth by way of Tau Ceti to Vega (Appendix A, too)                paper 44         here 43.5412      ok
+App. A         years if both messages leave in the same year                                    paper 32         here 31.6312      ok
+
+--- Section 8, Table 5
+Table 5        worth 2 times its cost: a sale that can be enforced against one side             paper 6.9        here 6.93147      ok
+Table 5        worth 2 times: a sale on trust                                                   paper 3.5        here 3.46574      ok
+Table 5        worth 2 times: a pure gift                                                       paper 14         here 13.8629      ok
+Table 5        worth 10 times its cost: a sale that can be enforced against one side            paper 23         here 23.0259      ok
+Table 5        worth 10 times: a sale on trust                                                  paper 12         here 11.5129      ok
+Table 5        worth 10 times: a pure gift                                                      paper 46         here 46.0517      ok
+Table 5        worth 1000 times its cost: a sale that can be enforced against one side          paper 69         here 69.0776      ok
+Table 5        worth 1000 times: a sale on trust                                                paper 35         here 34.5388      ok
+Table 5        worth 1000 times: a pure gift                                                    paper 138        here 138.155      ok
+8              enforceable against one side, at an interest rate of 4%                          paper 8.7        here 8.66434      ok
+8              how far such goods get by ship at a tenth of the speed of light, as a gift, in light-years paper 1.4        here 1.38629      ok
+8, App. A      paid in goods that are worth twice what they cost, too: enforceable              paper 14         here 13.8629      ok
+8, App. A          the same on trust                                                            paper 6.9        here 6.93147      ok
+8, App. A      paid with money that is good only for ordering something from the buyer's star: enforceable paper 3.5        here 3.46574      ok
+8, App. A          the same on trust                                                            paper 2.3        here 2.31049      ok
+8, App. A      paid with money that lies at the seller's star already, and earns interest: enforceable paper 14         here 13.8629      ok
+8, App. A          the same on trust                                                            paper 4.6        here 4.62098      ok
+
+--- Section 8, the example of Figure 4, and a trade that grows
+8              dollars that Sara needs at the least for goods that cost $100, 3 light-years away paper 135        here 134.986      ok
+8                  dollars that Ben pays at the most for them, if they are worth $200 to him    paper 148        here 148.164      ok
+8              dollars that Sara needs at the least for goods that cost $100, 4.25 light-years away paper 153        here 152.959      ok
+8                  dollars that Ben pays at the most for them, if they are worth $200 to him    paper 131        here 130.754      ok
+8              how far trust alone reaches if the trade grows by 2.5% a year, in light-years    paper 4.6        here 4.62098      ok
+App. A         what the interest rate divides, for goods worth 2 times their cost               paper 0.69       here 0.693147     ok
+App. A         what the interest rate divides, for goods worth 10 times their cost              paper 2.3        here 2.30259      ok
+App. A         what the interest rate divides, for goods worth 1000 times their cost            paper 6.9        here 6.90776      ok
+App. A         how much less a gain counts if it comes a year later, in %                       paper 4.9        here 4.87706      ok
+
+--- Section 9
+9, App. A      how far a currency that moves by 10% in a typical year has moved after 8.5 years, in % paper 29         here 29.1548      ok
+9, App. A      how far a currency that moves by 10% in a typical year has moved after 28 years, in % paper 53         here 52.915       ok
+9              a dollar that has to be ordered from the nearest star                            paper 0.65       here 0.65377      ok
+9              goods worth ten times their cost, paid with money that is good only for orders from the buyer's star: enforceable paper 12         here 11.5129      ok
+9, App. A      the same if goods come on a ship at a tenth of the speed of light (46.7 years)   paper 0.1        here 0.0965688    ok
+9, App. A      the same if it buys something worth twice as much there                          paper 1.31       here 1.30754      ok
+9              exchange rates among 1,000 currencies: 'half a million'                          paper 500000     here 499500       ok
+9              the same by way of one of them                                                   paper 999        here 999          ok
+App. B         rates among a hundred kinds of goods (Jevons)                                    paper 4950       here 4950         ok
+9, App. A      share lost to one round of negotiations, nearest neighbors, in %                 paper 35         here 34.623       ok
+9, App. A      the same at 14 light-years                                                       paper 75         here 75.3403      ok
+App. A         what is left at a hundred light-years: one part in                               paper 22000      here 22026.5      ok
+9, App. A      where sharing saves the most in today's money, one round, in light-years         paper 11         here 10.986       ok
+App. A         by the formula ln(1+2k)/(2kr)                                                    paper 11         here 10.9861      ok
+App. A         what it saves at a hundred light-years, against that: 'less than a fiftieth'     paper 0.0175     here 0.0175049    ok
+App. A         for two rounds                                                                   paper 8          here 8.047        ok
+App. A         the same for a sale of goods worth twice their cost                              paper 3.2        here 3.165        ok
+App. A         the same for ten times                                                           paper 8.2        here 8.163        ok
+
+--- Section 8, Table 6: the waiting ratio
+8, App. A      days for one crossing between Liverpool and New York, on average                 paper 30         here 30           ok
+8, App. A      months for one crossing between Britain and Calcutta: 'four and a half'          paper 4.5        here 4.56674      ok
+Table 6        Mars at its farthest, on trust, in %: 'less than a thousandth'                   paper 0.0008     here 0.000836569  ok
+Table 6        Liverpool and New York, on trust, in %                                           paper 1.7        here 1.65628      ok
+Table 6        with a court at one end, in %                                                    paper 0.8        here 0.824738     ok
+Table 6        Britain and Calcutta, on trust, in %                                             paper 8          here 7.90837      ok
+Table 6        with a court at one end, in %                                                    paper 4          here 3.87895      ok
+Table 6        the Sun and the nearest star, on trust, in %                                     paper 134        here 133.965      ok
+Table 6        with a court at one end, in %                                                    paper 53         here 52.959       ok
+8              Calcutta at 10% interest, against the number at 5%: 'about twice'                paper 2          here 2.07908      ok
+8              the same with a court at one end                                                 paper 2          here 2.03879      ok
+App. A         thousandths of a second for light from New York to Chicago (1,150 km)            paper 3.8        here 3.83599      ok
+App. A         crossings until a chance that halves in ten thousandths is worth half            paper 2.6        here 2.60689      ok
+App. A         crossings until goods worth twice their cost have lost their gain, at the nearest star paper 3.3        here 3.26187      ok
+
+--- Steering from afar (Table 2, section 14, Appendix A)
+App. A         whoever undoes all that he saw: what is left if the swing lasts six times the delay paper 1          here 1            ok
+App. A         and if it lasts twice the delay                                                  paper 2          here 2            ok
+App. A         and if it lasts just as long as the delay, so that he undoes the swing before it paper 0          here 2.44929e-16  ok
+App. A         with the lightest hand: what is left if the swing lasts four times the delay     paper 1          here 1            ok
+App. A         taken off at the best, in %, if it lasts five times the delay                    paper 5          here 4.89435      ok
+App. A         taken off at the best, in %, if it lasts six times the delay                     paper 13         here 13.3975      ok
+App. A         light-years from which a swing of eight years can be undone                      paper 0.67       here 0.666667     ok
+App. A         and with the lightest hand                                                       paper 1          here 1            ok
+Table 2        months that the news and the answer may take together                            paper 16         here 16           ok
+
+--- Section 10
+10, App. A     what the hundredth acquaintance's gain counts for, out of $75, in dollars        paper 9          here 9.03226      ok
+10, App. A     that is one part in                                                              paper 8          here 8.30357      ok
+10             how far a discovery worth 1,000 times its cost is worth giving to them: 'nearly 100' paper 97         here 96.5663      ok
+10             cents left of a dollar at the nearest star, accepted as it comes                 paper 81         here 80.856       ok
+10             cents left of a dollar at the nearest star, voted on                             paper 65         here 65.377       ok
+10             cents left of a dollar at the nearest star, if they compete as miners do         paper 12         here 11.9433      ok
+10             cents left of a dollar at the nearest star, confirmed by a star just as near     paper 53         here 52.8612      ok
+
+--- Section 11
+11             years until the hundred nearest star systems have all changed a rule: 'more than 60' paper 63         here 63           ok
+
+--- Section 12
+12             years until the last of Bitcoin's 2.1 quadrillion smallest units is gone         paper 35000      here 35280.7      ok
+App. B         years after which one more zero makes up for the losses                          paper 2300       here 2302.59      ok
+12             years until half of it belongs to nobody                                         paper 700        here 693.147      ok
+App. A         dead money for each unit in use after 1,000 years                                paper 1.7        here 1.71828      ok
+12             the same after 10,000 years                                                      paper 22000      here 22025.5      ok
+App. A         digits of the whole, against what is in use, after a million years               paper 435        here 435          ok
+12             dead accounts for each live one after 1,000 years, if their number stays the same paper 1          here 1            ok
+12             the same after 10,000 years                                                      paper 10         here 10           ok
+12             kinds of old locks after a million years, one a century                          paper 10000      here 10000        ok
+App. A         what was lost in one century, against what was in use in its middle              paper 0.1        here 0.100042     ok
+12, App. A     years after which that is worth more than all that is in use: 'some 2,300'       paper 2300       here 2302.17      ok
+
+--- Appendices
+App. A         of a small keeper's pages on Mars, in vain at the least, in %                    paper 45         here 45.1188      ok
+App. A         and at the most                                                                  paper 99         here 98.7723      ok
+App. B         hours by which two calendars differ, 4.25 light-years apart, at 30 km/s: 'a few' paper 4          here 3.72813      ok
+App. B         light-years between Procyon and Luyten's Star: 'only about one'                  paper 1          here 1.08163      ok
+App. B         digits in the number of the newest page after a billion years                    paper 14         here 14           ok
+
+133 numbers, 0 that do not match

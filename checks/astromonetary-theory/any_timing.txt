@@ -1,0 +1,52 @@
+
+Goods worth 2 times what they cost
+a sale that can be enforced against the buyer                                                0.500 D   paper 0.500
+a sale that can be enforced against the seller                                               0.500 D   paper 0.500
+a sale on trust                                                                              0.250 D   paper 0.250
+
+Goods worth 10 times what they cost
+a sale that can be enforced against the buyer                                                0.500 D   paper 0.500
+a sale that can be enforced against the seller                                               0.500 D   paper 0.500
+a sale on trust                                                                              0.250 D   paper 0.250
+
+Goods worth 1000 times what they cost
+a sale that can be enforced against the buyer                                                0.500 D   paper 0.500
+a sale that can be enforced against the seller                                               0.500 D   paper 0.500
+a sale on trust                                                                              0.250 D   paper 0.250
+
+Goods worth twice what they cost, if the payment is worth more or less on arrival than it cost
+paid in goods that are worth twice what they cost, too: enforceable                          1.000 D   paper 1.000
+    the same on trust                                                                        0.500 D   paper 0.500
+paid with money that is good only for ordering something from the buyer's star: enforceable  0.250 D   paper 0.250
+    the same on trust                                                                        0.167 D   paper 0.167
+paid with money that lies at the seller's star already, and earns interest: enforceable      1.000 D   paper 1.000
+    the same on trust                                                                        0.333 D   paper 0.333
+
+A ring of stars, each giving to the next: crossings until a cheat goes short, and the reach of each link
+3 stars, nobody says anything: 3 crossings                                                   0.333 D   paper 0.333
+3 stars, only the recipient can judge, and complains: 3 crossings                            0.333 D   paper 0.333
+3 stars, everybody can judge, and it is on record: 2 crossings                               0.500 D   paper 0.500
+3 stars, they pay, and only the recipient can judge: 3 crossings                             0.333 D   paper 0.333
+3 stars, they pay, and everybody can judge: 2 crossings                                      0.500 D   paper 0.500
+4 stars, nobody says anything: 4 crossings                                                   0.250 D   paper 0.250
+4 stars, only the recipient can judge, and complains: 4 crossings                            0.250 D   paper 0.250
+4 stars, everybody can judge, and it is on record: 2 crossings                               0.500 D   paper 0.500
+4 stars, they pay, and only the recipient can judge: 4 crossings                             0.250 D   paper 0.250
+4 stars, they pay, and everybody can judge: 2 crossings                                      0.500 D   paper 0.500
+5 stars, nobody says anything: 5 crossings                                                   0.200 D   paper 0.200
+5 stars, only the recipient can judge, and complains: 4 crossings                            0.250 D   paper 0.250
+5 stars, everybody can judge, and it is on record: 2 crossings                               0.500 D   paper 0.500
+5 stars, they pay, and only the recipient can judge: 4 crossings                             0.250 D   paper 0.250
+5 stars, they pay, and everybody can judge: 2 crossings                                      0.500 D   paper 0.500
+6 stars, nobody says anything: 6 crossings                                                   0.167 D   paper 0.167
+6 stars, only the recipient can judge, and complains: 4 crossings                            0.250 D   paper 0.250
+6 stars, everybody can judge, and it is on record: 2 crossings                               0.500 D   paper 0.500
+6 stars, they pay, and only the recipient can judge: 4 crossings                             0.250 D   paper 0.250
+6 stars, they pay, and everybody can judge: 2 crossings                                      0.500 D   paper 0.500
+8 stars, nobody says anything: 8 crossings                                                   0.125 D   paper 0.125
+8 stars, only the recipient can judge, and complains: 4 crossings                            0.250 D   paper 0.250
+8 stars, everybody can judge, and it is on record: 2 crossings                               0.500 D   paper 0.500
+8 stars, they pay, and only the recipient can judge: 4 crossings                             0.250 D   paper 0.250
+8 stars, they pay, and everybody can judge: 2 crossings                                      0.500 D   paper 0.500
+
+largest difference 0.000 D, 7 s
