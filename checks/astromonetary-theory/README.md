@@ -23,6 +23,7 @@ What no program can show is whether the assumptions are right: how patient peopl
 | `first_come.lean` | The proof that another rule is safe, too: a gift that is not covered waits, first come, first served | Lean 4.34.0 with Mathlib | some seconds | accepted, with no gaps |
 | `waiting_gifts.py` | Tests a second one, by which a gift may wait for one payment that it names | Python 3 | 10 seconds | 100,000 worlds, no mistake |
 | `whole_pages.lean` | The proof that a third one is safe: a page counts only as a whole | Lean 4.34.0 with Mathlib | some seconds | accepted, with no gaps |
+| `ledger_memory.lean` | The proof that a ledger on which nothing expires has to remember ever more, however it is built | Lean 4.34.0 with Mathlib | some seconds | accepted, with no gaps |
 
 What each program printed stands beside it, in a file that ends in `.txt`.
 
