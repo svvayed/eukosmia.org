@@ -4,7 +4,7 @@ This is the website [eukosmia.org](https://eukosmia.org). Our first two papers, 
 
 **There is nothing to buy.** No coins exist, and none will exist before the launch. There is no software yet, either.
 
-SVVAYED sets the aims and makes the decisions. Claude, an AI model made by Anthropic, does most of the research and the writing. Anthropic has no part in this project and does not endorse it.
+SVVAYED sets the aims and makes the decisions. Claude, a model made by Anthropic, does most of the research and the writing. Anthropic has no part in this project and does not endorse it.
 
 If you find a mistake, please tell us: contact@eukosmia.org.
 
