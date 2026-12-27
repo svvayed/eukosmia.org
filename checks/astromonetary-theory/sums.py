@@ -100,10 +100,10 @@ show("Figure 2", "years from the Earth by way of Tau Ceti to Vega (Appendix A, t
 show("App. A", "years if both messages leave in the same year", 32, max(apart(sun, tau), apart(tau, vega)), 0.6)
 
 print("\n--- Section 8, Table 5")
-for times, enforced, trust, gift in ((2, 6.9, 3.5, 14), (10, 23, 12, 46), (1000, 69, 35, 138)):
+for times, enforced, trust, gift in ((2, 6.9, 3.5, 14), (10, 23, 11.5, 46), (1000, 69, 35, 138)):
     D = whole_way(times)
     show("Table 5", f"worth {times} times its cost: a sale that can be enforced against one side", enforced, D / 2, 0.5 if times > 2 else 0.05)
-    show("Table 5", f"worth {times} times: a sale on trust", trust, D / 4, 0.5 if times > 2 else 0.05)
+    show("Table 5", f"worth {times} times: a sale on trust", trust, D / 4, 0.5 if times > 10 else 0.05)
     show("Table 5", f"worth {times} times: a pure gift", gift, D, 0.5)
 show("8", "enforceable against one side, at an interest rate of 4%", 8.7, whole_way(2, 0.04) / 2, 0.05)
 show("8", "how far such goods get by ship at a tenth of the speed of light, as a gift, in light-years", 1.4, whole_way(2) * 0.1, 0.05)
@@ -130,10 +130,10 @@ for times, printed in ((2, 0.69), (10, 2.3), (1000, 6.9)):
 show("App. A", "how much less a gain counts if it comes a year later, in %", 4.9, 100 * (1 - exp(-r)), 0.05)
 
 print("\n--- Section 9")
-for years, moved in ((8.5, 29), (28, 53)):
+for years, moved in ((8.5, 29), (17, 41), (28, 53)):
     show("9, App. A", f"how far a currency that moves by 10% in a typical year has moved after {years} years, in %", moved, 10 * sqrt(years), 0.5)
 show("9", "a dollar that has to be ordered from the nearest star", 0.65, exp(-r * 8.5), 0.005)
-show("9", "goods worth ten times their cost, paid with money that is good only for orders from the buyer's star: enforceable", 12, reach(2, lambda d: exp(-2 * r * d), 10.0), 0.5)
+show("9", "goods worth ten times their cost, paid with money that is good only for orders from the buyer's star: enforceable", 11.5, reach(2, lambda d: exp(-2 * r * d), 10.0), 0.05)
 show("9, App. A", "the same if goods come on a ship at a tenth of the speed of light (46.7 years)", 0.10, exp(-r * (NEAR + 42.5)), 0.005)
 show("9, App. A", "the same if it buys something worth twice as much there", 1.31, 2 * exp(-r * 8.5), 0.005)
 show("9", "exchange rates among 1,000 currencies: 'half a million'", 500_000, 1000 * 999 / 2, 600)

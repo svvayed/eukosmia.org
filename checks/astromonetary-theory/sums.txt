@@ -56,7 +56,7 @@ Table 5        worth 2 times its cost: a sale that can be enforced against one s
 Table 5        worth 2 times: a sale on trust                                                   paper 3.5        here 3.46574      ok
 Table 5        worth 2 times: a pure gift                                                       paper 14         here 13.8629      ok
 Table 5        worth 10 times its cost: a sale that can be enforced against one side            paper 23         here 23.0259      ok
-Table 5        worth 10 times: a sale on trust                                                  paper 12         here 11.5129      ok
+Table 5        worth 10 times: a sale on trust                                                  paper 11.5       here 11.5129      ok
 Table 5        worth 10 times: a pure gift                                                      paper 46         here 46.0517      ok
 Table 5        worth 1000 times its cost: a sale that can be enforced against one side          paper 69         here 69.0776      ok
 Table 5        worth 1000 times: a sale on trust                                                paper 35         here 34.5388      ok
@@ -83,9 +83,10 @@ App. A         how much less a gain counts if it comes a year later, in %       
 
 --- Section 9
 9, App. A      how far a currency that moves by 10% in a typical year has moved after 8.5 years, in % paper 29         here 29.1548      ok
+9, App. A      how far a currency that moves by 10% in a typical year has moved after 17 years, in % paper 41         here 41.2311      ok
 9, App. A      how far a currency that moves by 10% in a typical year has moved after 28 years, in % paper 53         here 52.915       ok
 9              a dollar that has to be ordered from the nearest star                            paper 0.65       here 0.65377      ok
-9              goods worth ten times their cost, paid with money that is good only for orders from the buyer's star: enforceable paper 12         here 11.5129      ok
+9              goods worth ten times their cost, paid with money that is good only for orders from the buyer's star: enforceable paper 11.5       here 11.5129      ok
 9, App. A      the same if goods come on a ship at a tenth of the speed of light (46.7 years)   paper 0.1        here 0.0965688    ok
 9, App. A      the same if it buys something worth twice as much there                          paper 1.31       here 1.30754      ok
 9              exchange rates among 1,000 currencies: 'half a million'                          paper 500000     here 499500       ok
@@ -160,4 +161,4 @@ App. B         hours by which two calendars differ, 4.25 light-years apart, at 3
 App. B         light-years between Procyon and Luyten's Star: 'only about one'                  paper 1          here 1.08163      ok
 App. B         digits in the number of the newest page after a billion years                    paper 14         here 14           ok
 
-133 numbers, 0 that do not match
+134 numbers, 0 that do not match

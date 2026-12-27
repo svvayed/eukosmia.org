@@ -10,7 +10,7 @@ What no program can show is whether the assumptions are right: how patient peopl
 
 | File | What it does | What it needs | How long it takes | What came out on 25 December 2026 |
 |---|---|---|---|---|
-| `sums.py` | Calculates every number of ours in the paper again, and sets it beside what is printed | Python 3 | a second | 133 numbers, all match |
+| `sums.py` | Calculates every number of ours in the paper again, and sets it beside what is printed | Python 3 | a second | 134 numbers, all match |
 | `star_network.py` | Counts the star systems within reach, and links the stars around us into a network (Figure 6) | Python 3, numpy, scipy, and a free star catalog (the program says where it is) | under a minute | 43 numbers, all match |
 | `how_far.lean` | The proof about how far a promise reaches, for two people and for a ring of givers | Lean 4.34.0 with Mathlib | some seconds | accepted, with no gaps |
 | `any_timing.py` | Looks for the same distances without being told our formulas. A solver may choose every delivery and every payment | Python 3, numpy, scipy | some seconds | 40 distances. All of them match to three digits |
