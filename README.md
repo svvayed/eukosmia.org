@@ -1,6 +1,6 @@
 # Eukosmia
 
-This is the website [eukosmia.org](https://eukosmia.org). Our first two papers, and the programs and proofs behind them, will be here from 1 January 2027 on.
+This is the website [eukosmia.org](https://eukosmia.org). Our first paper, *Astromonetary Theory: Money Constrained by Physical Law*, is [on alphaXiv](https://doi.org/10.83249/fege-t692). The whitepaper, and the programs and proofs behind it, will be here from 1 January 2027 on.
 
 **There is nothing to buy.** No coins exist, and none will exist before the launch. There is no software yet, either.
 
