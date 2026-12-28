@@ -21,12 +21,11 @@
 <style>@font-face{font-family:'Baskervville';src:url(fonts/baskervville-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Baskervville';src:url(fonts/baskervville-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Baskervville';src:url(fonts/baskervville-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:'GFS Didot';src:url(fonts/gfs-didot-greek-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
-@font-face{font-family:'GFS Didot';src:url(fonts/gfs-didot-greek-ext-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+1F00-1FFF}
+@font-face{font-family:'Eukosmia Greek';src:url(fonts/eukosmia-greek.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 
 :root{--night:#141416;--low:#080709;--ink:#dbe2df;--red:#dc4c46;--frame:#a9352f;--faint:#9ba6a3;--line:#2e3332;color-scheme:dark}
 *{box-sizing:border-box}
-html{background:var(--low);color:var(--ink);font:400 1.27rem/1.5 "Baskervville","GFS Didot",Baskerville,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+html{background:var(--low);color:var(--ink);font:400 1.27rem/1.5 "Baskervville",Baskerville,"Times New Roman",serif;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--night)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 a:hover{color:var(--red)}
@@ -40,7 +39,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .sky figcaption span{display:block;max-width:34rem}
 h1{font-size:clamp(3.1rem,10vw,6.75rem);line-height:1;font-weight:400;letter-spacing:-.025em;margin:2.9rem 0 0 -.04em}
 .greek{margin:1rem 0 0;color:var(--faint)}
-.greek [lang]{color:var(--ink);font-size:.95em}
+.greek [lang]{color:var(--ink);font-family:"Eukosmia Greek","Baskervville",serif;font-size:1.06em;line-height:1}
 .lede{font-size:clamp(1.4rem,3vw,1.95rem);line-height:1.42;max-width:25em;margin:1.8rem 0 0;text-wrap:balance}
 .lede+p{max-width:41rem;margin:1.2rem 0 0}
 .read{margin:1.2rem 0 0;font-size:1.2rem}
@@ -132,7 +131,7 @@ footer p{max-width:44rem}
 <svg class="hills" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true" style="margin-top:3.5rem"><path fill="#080709" d="M0 101L0 61.0L10 62.9L20 64.2L30 63.6L40 61.7L50 60.4L60 60.7L70 61.6L80 61.6L90 60.7L100 60.2L110 60.7L120 61.3L130 60.3L140 57.7L150 54.9L160 53.8L170 54.0L180 54.3L190 53.9L200 53.4L210 54.3L220 56.1L230 57.1L240 56.3L250 54.4L260 53.3L270 53.7L280 54.4L290 54.3L300 53.5L310 53.3L320 54.3L330 55.1L340 54.3L350 51.7L360 49.1L370 48.0L380 48.0L390 47.8L400 47.0L410 46.6L420 47.7L430 49.9L440 51.2L450 50.7L460 49.4L470 49.1L480 50.2L490 51.5L500 51.8L510 51.8L520 52.8L530 55.0L540 56.9L550 56.9L560 55.2L570 53.5L580 53.1L590 53.4L600 53.2L610 52.2L620 52.0L630 53.4L640 55.7L650 57.0L660 56.5L670 55.5L680 55.4L690 56.6L700 57.7L710 57.9L720 57.9L730 59.3L740 61.9L750 64.1L760 64.3L770 62.9L780 61.6L790 61.4L800 61.4L810 60.6L820 59.0L830 58.4L840 59.4L850 61.2L860 61.8L870 60.8L880 59.3L890 59.0L900 59.6L910 60.0L920 59.4L930 59.1L940 60.4L950 63.1L960 65.3L970 65.6L980 64.5L990 63.7L1000 63.8L1010 63.7L1020 62.5L1030 60.7L1040 59.9L1050 60.9L1060 62.3L1070 62.5L1080 61.0L1090 59.4L1100 58.8L1110 58.9L1120 58.4L1130 57.0L1140 56.2L1150 57.1L1160 59.5L1170 61.3L1180 61.4L1190 60.4L1200 59.8L1210 59.9L1220 59.5L1230 57.7L1240 55.3L1250 54.1L1260 54.5L1270 55.1L1280 54.3L1290 52.0L1300 49.6L1310 48.2L1320 47.1L1330 45.1L1340 42.2L1350 40.1L1360 40.1L1370 41.4L1380 42.4L1390 41.8L1400 40.7L1410 40.3L1420 40.6L1430 40.2L1440 38.5L1450 36.4L1460 35.7L1470 36.8L1480 37.9L1490 37.7L1500 36.3L1510 35.0L1520 34.6L1530 34.1L1540 32.5L1550 29.9L1560 28.4L1570 28.9L1580 30.7L1590 32.0L1600 32.0L1600 101Z"/></svg>
 <footer>
 <p>Everything on this page is free for anyone to use, copy and change.</p>
-<p>The illustration shows the southern sky around Centaurus and the Southern Cross. The stars are real, and come from the XHIP catalog (Anderson and Francis, 2012). Proxima is too faint to see without a telescope, so it’s drawn brighter than it is. The typefaces are Baskervville and, for the Greek, GFS Didot.</p>
+<p>The illustration shows the southern sky around Centaurus and the Southern Cross. The stars are real, and come from the XHIP catalog (Anderson and Francis, 2012). Proxima is too faint to see without a telescope, so it’s drawn brighter than it is. The typefaces are Baskervville and, for the Greek, a few letters of the Greek Font Society’s Porson.</p>
 </footer>
 </body>
 </html>
