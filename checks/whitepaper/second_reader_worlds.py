@@ -1,6 +1,6 @@
 """A second program for steps 11 to 22 in Part 3 of the Eukosmia Specification, written from that text only, to replay a story and compare the whole state after each block. It shares no code with worlds_ref.py.
 usage: python3 second_reader_worlds.py numbers_worlds.json
-Written by Claude, a model made by Anthropic (28 and 29 December 2026). No person has checked it yet."""
+Written by Claude, a model made by Anthropic (28 and 29 December 2026). No person has checked it yet. (On the 29th, other copies of Claude added `allowed`, so that it refuses payments, the new step 18, the end of the new coins, and boxes that pay nobody when they run out.)"""
 import json,sys
 d=json.load(open(sys.argv[1])); R=d['rules']; CAP,DAY,P,HALF,END,FINDER,PRIZE,BACK,START,SHARE,WEEK,LONG=(R[k] for k in('CAP','DAY','P','HALF','END','FINDER','PRIZE','BACK','START','SHARE','WEEK','LONG')); STEPS=DAY//R['BLOCK']
 still=lambda c:CAP*HALF*(END-c)**2//((c+HALF)*END**2) if c<END else 0
@@ -87,8 +87,24 @@ def messages(M,t):
         else:expired+=y
     for n,m in M.items():box[n]['height']=max(box[n]['height'],m['height'])
     return True
+def allowed(q,t):                                                  # may this payment count at all? (rule 2.2, and steps 7, 15, 16 and 17)
+    if 'payment' in q:
+        y=q['payment'];opens=[n for n,_ in y['opens']];gives=[n for n,_ in y['gives']]
+        if 'spends' in y:
+            k=y['spends']
+            if k not in coins or k>=first:return False
+            v,dd,_=coins[k]
+        else:
+            n,s0,v=y['spends_gift'];L=[l for l in lots if l['n']==n and l['a']<=s0 and s0+v<=l['b'] and 'new' not in l and s0 not in l['bits']]
+            if not L:return False
+            dd=L[0]['d'];v=v*L[0]['y']//(L[0]['b']-L[0]['a'])
+        if any((n not in box or n not in before) and n not in opens for n in gives) or any(n not in gives or not q0<t or age(t,q0)>P for n,q0 in y['opens']):return False
+        return v*f(age(t,dd))//P**2==sum(x for _,x in y['gives'])+sum(x for x,_ in y['makes'])
+    M=[m['box'] for m in q['messages']]
+    return len(set(M))==len(M) and all(n in before and n not in heard for n in M) and all(m['day']<=t and all(a<b for a,b in zip(m['lists'],m['lists'][1:])) for m in q['messages'])
+refused=0
 for B in d['story']:
-    bad=0;heard=set()
+    bad=0;heard=set();first=nextplace
     for s in range(B['stale']+1):
         t=clock//DAY
         if clock%DAY==0:begin(t)
@@ -97,6 +113,8 @@ for B in d['story']:
             for l in lots:l.pop('new',0)
             c+=1;n_+=2;book.setdefault('f',[0,0,0])[0]+=1;book.setdefault('a',[0,0,0])[1]+=1;book.setdefault('b',[0,0,0])[1]+=1
             for q in B['does']:
+                if allowed(q,t)==('void' in q):bad+=1;print('block',B['block'],'does this payment count?',allowed(q,t),q)
+                if not allowed(q,t):refused+=1;continue
                 if 'payment' in q:
                     y=q['payment']
                     if 'spends' in y:v,dd,l=coins.pop(y['spends'])
@@ -118,4 +136,4 @@ for B in d['story']:
     for k in B['then']:
         if B['then'][k]!=mine[k]:bad+=1;print('block',B['block'],k,'differs');print('  story:',json.dumps(B['then'][k])[:900]);print('  mine :',json.dumps(mine[k])[:900])
     if bad:sys.exit(1)
-print('all',len(d['story']),'blocks the same')
+print('all',len(d['story']),'blocks the same,',refused,'payments refused')
