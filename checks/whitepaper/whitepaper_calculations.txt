@@ -56,7 +56,7 @@ B     | a young ledger lacks less than $16 for every $1,000 that comes, once. (I
 6     | at the same worth, our miners earn nine times as much in the tenth year as Bitcoin's do now, four times at Bitcoin's age, and more until about the 46th year | 9.4 times, 4.0 times (year 18), until year 46
 6     | Bitcoin's new coins fall below our mark in about 2044                                              | 2044 (0.049% before, 0.025% after)
 7     | 1,024 blocks are an hour and three quarters                                                        | 103.2 minutes
-B     | to out-mine all of Bitcoin's miners for that long costs about $1.6 million, at some $50,000 a bitcoin | $1.62 million
+B     | to out-mine all of Bitcoin's miners for that long costs about $1.6 million, at some $49,000 a bitcoin | $1.59 million
 B     | at the same age and the same worth, it would be four times as much on our chain                    | 4.0 times
 11    | at Bitcoin's age and worth, ours could use up to four times as much electricity, if its miners spend as large a part of their pay on it | 4.0 times
 11    | in the long run it would be less than a fifth of what Bitcoin uses today                           | 16%

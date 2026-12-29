@@ -173,7 +173,7 @@ show("6",  "Bitcoin's new coins fall below our mark in about 2044", "%d (%s befo
 # ---------------------------------------------------------------- waiting, and out-mining everybody else (section 7; Appendix B, on section 11)
 HOURS = 1024 * BLOCK / 3600
 show("7",  "1,024 blocks are an hour and three quarters", "%.1f minutes" % (HOURS * 60))
-show("B",  "to out-mine all of Bitcoin's miners for that long costs about $1.6 million, at some $50,000 a bitcoin", "$%.2f million" % (BITCOIN * COINS * 50000 / 365.25 / 24 * HOURS / 1e6))
+show("B",  "to out-mine all of Bitcoin's miners for that long costs about $1.6 million, at some $49,000 a bitcoin", "$%.2f million" % (BITCOIN * COINS * 49000 / 365.25 / 24 * HOURS / 1e6))
 show("B",  "at the same age and the same worth, it would be %s times as much on our chain" % W["five"], "%.1f times" % (at(fine, 17.99)[1] / BITCOIN))
 
 # ---------------------------------------------------------------- electricity (section 11)
