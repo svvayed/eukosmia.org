@@ -12,6 +12,7 @@ The giver's ledger keeps a box for the receiver's: it says how much may still co
 3. With that rule, the ledgers may form any network. All coins on all honest ledgers together never come
    to more than were made, plus what honest ledgers have let liars overdraw, however old the news is,
    and whoever ignores whom. And whoever has believed a liar can make up for it, all by himself.
+   Lies can hit only those who trusted somebody: a group of worlds that trusts nobody outside never holds too many.
 4. The coins on a world change only by what that world's own ledger does.
 5. Paying the miners for a silent box, by contrast, makes coins twice.
 6. If all coins on a world are worth the same, and a liar hurts only coins that came from him,
@@ -262,6 +263,19 @@ theorem believe_nobody (e : L) (limit : L → L → ℤ) (hl : ∀ i j, 0 ≤ li
   rw [h7] at this
   simpa using this
 
+/-- **Lies can hit only those who trusted somebody.** Take any group of worlds that keep their own rules and trust nobody outside of the group (their limits for all others are zero). Whatever goes on out there, and whoever lies or has believed a liar, the group never holds more coins than were made. -/
+theorem group_that_trusts_nobody (S : L → Prop) [DecidablePred S] (limit : L → L → ℤ) (hl : ∀ i j, 0 ≤ limit i j)
+    (h0 : ∀ i j, S i → ¬ S j → limit i j = 0) (t : Books L) (h : Run S limit empty t) :
+    ∑ i, (if S i then t.held i else 0) ≤ t.made := by
+  have := any_network S limit hl t h
+  have h7 : ∑ p : L × L, (if S p.1 ∧ ¬ S p.2 then limit p.1 p.2 else 0) = 0 := by
+    refine Finset.sum_eq_zero (fun p _ => ?_)
+    split
+    · next hp => exact h0 _ _ hp.1 hp.2
+    · rfl
+  rw [h7] at this
+  simpa using this
+
 omit [Fintype L] [DecidablePred honest] in
 /-- **Nobody else can touch them.** What the people on a world hold changes only by what their own ledger does. -/
 theorem only_its_own_ledger (limit : L → L → ℤ) (i j : L) (hij : i ≠ j) (s t : Books L)
@@ -424,6 +438,7 @@ theorem books_are_a_tree {L : Type} (ways : L → Set (List L))
 #print axioms any_network
 #print axioms made_up
 #print axioms believe_nobody
+#print axioms group_that_trusts_nobody
 #print axioms only_its_own_ledger
 #print axioms it_can_happen
 #print axioms paying_makes_coins_twice
