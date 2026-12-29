@@ -1,6 +1,6 @@
 """Does a tree or a network of ledgers hold together better when some of them fail? (Eukosmia, draft 0.1: section 9 of the whitepaper, and Part 7 of the Specification, *A network of neighbors*.)
 
-Python 3 with NumPy and SciPy. Run it with:   python3 network_of_worlds.py      (about half a minute)
+Python 3 with NumPy and SciPy. Run it with:   python3 network_of_worlds.py      (a few seconds)
 
 100,000 worlds lie at random in space, as densely as if one star system in eight around the Sun were inhabited. Coins can go from one ledger to the next, along connections.
 Then some ledgers fail, picked at random, and each connection of theirs is dead. How many of the others can a typical world still reach, over any number of steps?
@@ -38,6 +38,20 @@ def typical(ways, alive):
     a, b = ways; ok = alive[a] & alive[b]; g = coo_matrix((np.ones(ok.sum(), dtype=np.int8), (a[ok], b[ok])), shape=(N, N)); piece = connected_components(g, directed=False)[1]
     size = np.bincount(piece[alive], minlength=piece.max() + 1); return np.median(size[piece[alive]]) / alive.sum()
 
+def small_map(seed=128, n=120, bad=12):
+    """The picture in the whitepaper (Figure 5): 120 made-up worlds in a disk with Earth in the middle, and twelve ledgers that have failed. How many others are cut off from Earth?
+    (Of 300 such maps, this is the first one with the usual number in both.)"""
+    rng = np.random.default_rng(seed); p = [np.zeros(2)]
+    while len(p) < n:
+        q = rng.uniform(-1, 1, 2)
+        if np.hypot(*q) <= 1 and min(np.hypot(*(q - o)) for o in p) > .105: p.append(q)
+    p = np.array(p); r = np.hypot(*p.T); near = cKDTree(p).query(p, k=n)[1]; dead = set((1 + rng.permutation(n - 1)[:bad]).tolist())
+    tree = [(i, next(j for j in near[i] if r[j] < r[i])) for i in range(1, n)]; net = [(i, j) for i in range(n) for j in near[i][1:7]]; lost = []
+    for ways in (tree, net):
+        a, b = zip(*[(a, b) for a, b in ways if a not in dead and b not in dead]); piece = connected_components(coo_matrix((np.ones(len(a)), (a, b)), shape=(n, n)), directed=False)[1]
+        lost.append(sum(piece[i] != piece[0] for i in range(n) if i not in dead))
+    return lost
+
 def percent(x): return "%.0f%%" % (100 * x) if x > .9995 or .01 <= x < .985 else "%.1f%%" % (100 * x) if x >= .001 else "%.2f%%" % (100 * x)
 
 if __name__ == "__main__":
@@ -53,3 +67,4 @@ if __name__ == "__main__":
         line = []
         for f in FAILED: alive = np.ones(N, dtype=bool); alive[order[:int(f * N)]] = False; line.append(typical(ways, alive))
         print("%-28s" % name + "".join("%8s" % percent(x) for x in line))
+    print("Figure 5, a small map of 120 worlds, twelve of them with a failed ledger: %d others are cut off from Earth in the tree, and %d in the network" % tuple(small_map()))
