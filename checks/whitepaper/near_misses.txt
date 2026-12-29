@@ -1,0 +1,22 @@
+1. How much a small miner's pay swings (relative standard deviation): sqrt(((1-f)^2/r + f^2)/(h N)), h = his share, N = blocks
+   r=   1: variance x1.0000 of "winner takes all"; a millionth of the mining, in a month: 152%, 150 bytes a block (0.1% of the smallest size)
+   r=  16: variance x0.0589 of "winner takes all"; a millionth of the mining, in a month: 37%, 2400 bytes a block (0.9% of the smallest size)
+   r=  32: variance x0.0307 of "winner takes all"; a millionth of the mining, in a month: 27%, 4800 bytes a block (1.8% of the smallest size)
+   r=  64: variance x0.0166 of "winner takes all"; a millionth of the mining, in a month: 20%, 9600 bytes a block (3.7% of the smallest size)
+   r= 128: variance x0.0096 of "winner takes all"; a millionth of the mining, in a month: 15%, 19200 bytes a block (7.3% of the smallest size)
+   r= 256: variance x0.0060 of "winner takes all"; a millionth of the mining, in a month: 12%, 38400 bytes a block (14.6% of the smallest size)
+   r= 361: variance x0.0050 of "winner takes all"; a millionth of the mining, in a month: 11%, 54150 bytes a block (20.7% of the smallest size)
+2. The finder's part: below 1/(1+sqrt(r)) it adds less swing than the near misses themselves: {16: 0.2, 64: 0.111, 256: 0.059}
+   f=0.000: swing x1.000 against f=0
+   f=0.010: swing x0.993 against f=0
+   f=0.020: swing x0.993 against f=0
+   f=0.050: swing x1.031 against f=0
+   f=0.111: swing x1.257 against f=0
+   f=0.200: swing x1.789 against f=0
+3. Late near misses: a line that needs d seconds loses the share P(Poisson(d/6.05) >= n)
+   d= 6s: {4: '1.9e-02', 8: '9.7e-06', 12: '7.6e-10', 16: '1.7e-14', 24: '0.0e+00'}
+   d=12s: {4: '1.4e-01', 8: '1.0e-03', 12: '1.3e-06', 16: '4.3e-10', 24: '0.0e+00'}
+   d=30s: {4: '7.3e-01', 8: '1.3e-01', 12: '5.1e-03', 16: '6.3e-05', 24: '6.9e-10'}
+   d=45s: {4: '9.4e-01', 8: '4.7e-01', 12: '7.6e-02', 16: '4.3e-03', 24: '1.1e-06'}
+   d=60s: {4: '9.9e-01', 8: '7.7e-01', 12: '2.9e-01', 16: '4.6e-02', 24: '1.1e-04'}
+4. Stale blocks: if one block in m goes stale, a share m^-(k+1) of near misses lies deeper than k: {(6, 1): '2.8e-02', (6, 2): '4.6e-03', (6, 3): '7.7e-04', (6, 4): '1.3e-04', (25, 1): '1.6e-03', (25, 2): '6.4e-05', (25, 3): '2.6e-06', (25, 4): '1.0e-07'}

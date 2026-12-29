@@ -1,0 +1,52 @@
+pay: done in 0 seconds
+rivals: done in 10 seconds
+wait: done in 21 seconds
+worlds: done in 4 seconds
+sizes: done in 1 seconds
+lines: done in 45 seconds
+
+Section 6 says: in the long run the miners earn what gets lost (0.13% of the coins in use a year, and the fees), and on the way there their pay never falls below that.
+    Here: 7.2% in year 10, 0.75% in year 50, 0.188% in year 200, 0.135% in year 10,000, and never less.
+
+Specification, Part 7 says: a pot is one rule more, and the miners would earn less in the first thousand years.
+    Here: without one, 1.36 times as much in year 100, 1.48 in year 200, 1.01 in year 1000.
+
+Specification, Part 7 says: if nobody lost a coin for ten years, the pay would sink to two fifths of the usual for a while, and a pot would hold it almost steady.
+    Here: to 0.39 of the usual, 0.94 with a pot. After 25 such years, to 0.02 and 0.87.
+
+Specification, Part 7 says: if a tenth of all the coins got lost on one day, and all of them had last moved on one day, the pay would climb for a generation, and then fall to about a seventh overnight. But our wallet renews coins on random days, which spreads that fall over 13 years.
+    Here: it climbs to 6.6 times the usual, and then falls to 14% of that within a month. If the wallet had renewed them, it climbs to 5.5 times, and comes down over 13 years, in no month to less than 96% of what it was.
+
+Section 7 says: about one block in twenty-five goes stale while blocks are nearly empty.
+    Here: 4.2%, or one in 24. (8.3% have another beside them for a moment).
+
+Section 7 says: at most one in six goes stale once blocks are as full as the rules aim at.
+    Here: 10.0%, or one in 10, if nobody has seen their payments before (19.5% have another beside them for a moment), and 4.8%, or one in 21, if nine in ten have made the rounds already.
+
+Specification, Part 7 says: after some 120 blocks it hardly pays to reverse a payment of a millionth of the money in use, for somebody with 40% of the hash power, and ten times as much takes some 55 more.
+    Here: after 121 blocks, or 12 minutes at the usual pace, and 54 more.
+
+Specification, Part 7 says: a tenth of that takes 50 blocks fewer, and a thousandth of it only 13 in all.
+    Here: 50 fewer, and 13 in all.
+
+Appendix B, Table B3 says: a cent, $10, $1,000, $100,000 and $1 million are safe after 1, 2, 13, 71 and 121 blocks with ours, if all our coins are worth as much as Bitcoin's, and after 1, 1, 1, 2 and 7 with Bitcoin.
+    Here: 1, 2, 13, 71, 121; 1, 1, 1, 2, 7.
+
+Appendix B, on section 9 says: if two worlds that mine equally share a chain, a payment takes about ten crossings of the light.
+    Here: 10 with a block every 0.5 crossings, 12 with a block every 1 crossings, 17 with a block every 2 crossings. If one world has nine tenths of the hash power: 5 there and 8 on the other, whose miners win 0.23 of what their work deserves.
+
+Section 14 says: cheats with a tenth of the hash power could change the size of blocks by about a tenth.
+    Here: 0.89 of the right size if they always say late (0.80 to 1.00 on nine networks in ten), 1.10 if early (1.00 to 1.25). If the size went by how many near misses come too late, always saying late would bring it down to 0.00.
+
+Section 14 says: with 40% of the hash power, cheats could double or halve the size of blocks.
+    Here: 0.47 of the right size if they always say late (0.33 to 0.63 on nine networks in ten), 2.10 if early (1.58 to 3.04).
+
+Section 7 and Appendix B says: with the internet lines that homes have today, the chain could carry between 5 and 11 payments a second, and with two gigabits a second some 180.
+    Here: blocks never aim at less than 256 kilobytes, or 5.3 payments a second. The miner in the middle names 112 if his line sends 14 megabits a second (like Bitcoin's public nodes, Lopp 2023), and 442 to 533, or 9.1 to 11.0 payments, if it sends 71 (like the world's homes, Ookla 2026), with one core and with eight, and 180 payments a second with two gigabits and eight cores.
+
+Section 7 says: at most one block in six goes stale once blocks are as full as the rules aim at.
+    Here: in this network, 17.0% and 9.1% on these two kinds of line if nobody has seen their payments before, and 5.5% and 4.3% if nine in ten have made the rounds (a home sent each block on 2.6 times).
+
+Appendix B, on section 7 says: races cost the quarter of the miners with the slowest lines at most 1% of their pay, and if only the finder of a block were paid, it would be twenty times as much.
+    Here: for the same work, they get 6.2% and 5.2% fewer blocks into the chain than the average on these two kinds of line. Only the finder's twentieth hangs on that, so it costs them 0.3% and 0.3% of their pay. (The rest is for near misses. They may come in 16 blocks late, which is 97 seconds, and no home here waited longer than 15 for a block).
+

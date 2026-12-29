@@ -1,0 +1,21 @@
+1. A world with a tenth of all coins in year 100, whose miners do a tenth of all the work from then on. Its part in the long run:
+   if only Earth's miners earn new coins   8.4%
+   with the rule, on Mars                  9.9%
+   with the rule, at the nearest star      9.6%
+   with the rule, 12 light-years away      9.4%
+   (new coins that are still to come after 1,000 years: 0.0%)
+2. New coins, as a part of all that miners earn, in the years 26, 50, 100 and 200: 100%, 94%, 64%, 30%
+3. What the same work earns there, compared with what it would have earned here on the day when it was done (from year 100 to year 160, 300 random histories):
+   Mars 93%, the nearest star 70%, 12 light-years 50%
+   (the largest part of one day's new coins that all three got together: 20%. A fifth of all coins lies there)
+4. What a young ledger lacks in its first 26 years, when neither lost coins nor fees come back yet, and how much of it new coins cover, if a piece of work costs a tenth more there
+   for every $1,000 that comes there, it lacks at most $16
+   if it begins in year 50 : 72% on Mars, and 54% at the nearest star
+   if it begins in year 100: 49% on Mars, and 37% at the nearest star
+   if it begins in year 200: 23% on Mars, and 17% at the nearest star
+5. Whatever the worlds report, does the pay stay within the timetable?
+   In 20,000 random cases, all worlds together got at most 1.0000 of the day's new coins
+6. A small world, where whole wallets get lost by chance, on a ledger that begins in year 100 with all its coins. In how many of the next 1,000 years do its miners earn less than our low mark (0.0365% of the coins in use a year)?
+     30 wallets: 48% of all years if what decays goes straight to the miners, 47% with new coins from Earth,  6% if there is a pot as well, and 0.6% if that begins with a 64th of all coins
+    100 wallets: 30% of all years if what decays goes straight to the miners, 28% with new coins from Earth,  5% if there is a pot as well, and 0.0% if that begins with a 64th of all coins
+   1000 wallets:  6% of all years if what decays goes straight to the miners,  5% with new coins from Earth,  4% if there is a pot as well, and 0.0% if that begins with a 64th of all coins

@@ -1,0 +1,28 @@
+Data to 2026-12-20. Stock at the end: 20.128 million bitcoins, supply: 20.128 million. Spent but not found in the right band: 0
+
+A bitcoin that has lain still for so many full years moves within the next year with this chance (2017 to 2026, weighted by value):
+   1    44.5%
+   2    31.0%
+   3    30.4%
+   4    28.8%
+   5    24.4%
+   6    14.2%
+   7     8.7%
+   8     3.8%
+   9     6.9%
+  10     2.7%
+  11     1.5%
+  12     1.0%
+  13     0.8%
+  14     1.3%
+  15     1.6%
+  16     2.3%
+
+Of 100 bitcoins that have not moved for a year, by these rates, so many are still where they were
+  after  1 years of silence: 100.0
+  after  2 years of silence:  55.5
+  after  3 years of silence:  38.3
+  after  6 years of silence:  14.3
+  after 11 years of silence:   9.8
+  after 17 years of silence:   9.0
+So 86 move within the next five years, 4.6 more in the five years after that, and 0.8 more in the six that follow.

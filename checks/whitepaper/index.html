@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checks of the whitepaper, Eukosmia</title>
+<meta name="description" content="The programs and proofs behind Eukosmia: An Interstellar Currency for Self-Sovereign Superintelligence.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eukosmia">
+<meta property="og:url" content="https://eukosmia.org/checks/whitepaper/">
+<meta property="og:title" content="Checks of the whitepaper, Eukosmia">
+<meta property="og:description" content="The programs and proofs behind Eukosmia: An Interstellar Currency for Self-Sovereign Superintelligence.">
+<meta property="og:image" content="https://eukosmia.org/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A night sky above dark hills, with one small star circled in red. Below it: Eukosmia. An interstellar currency for self-sovereign superintelligence.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://eukosmia.org/checks/whitepaper/">
+<meta name="theme-color" content="#141416">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:'Baskervville';src:url(../../fonts/baskervville-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Baskervville';src:url(../../fonts/baskervville-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Baskervville';src:url(../../fonts/baskervville-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'GFS Didot';src:url(../../fonts/gfs-didot-greek-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'GFS Didot';src:url(../../fonts/gfs-didot-greek-ext-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+1F00-1FFF}
+
+:root{--night:#141416;--low:#080709;--ink:#dbe2df;--red:#dc4c46;--frame:#a9352f;--faint:#9ba6a3;--line:#2e3332;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--low);color:var(--ink);font:400 1.27rem/1.5 "Baskervville","GFS Didot",Baskerville,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{color:var(--red)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sky{margin:0;overflow:hidden}
+.plate{display:block;width:100%;height:clamp(17rem,42vw,34rem);background:linear-gradient(#303433,#4a5251)}
+.hills{display:block;width:100%;height:clamp(2.6rem,6.5vw,6rem);position:relative}
+.sky .hills{margin-top:calc(-1*clamp(2.6rem,6.5vw,6rem) + 1px)}
+.sky figcaption,main,footer{padding-inline:max(1.25rem,calc(50vw - 33rem))}
+.sky figcaption{color:var(--red);font-style:italic;font-size:.94rem;line-height:1.6;padding-block:.8rem 1rem}
+.sky figcaption span{display:block;max-width:34rem}
+h1{font-size:clamp(3.1rem,10vw,6.75rem);line-height:1;font-weight:400;letter-spacing:-.025em;margin:2.9rem 0 0 -.04em}
+.greek{margin:1rem 0 0;color:var(--faint)}
+.greek [lang]{color:var(--ink);font-size:.95em}
+.lede{font-size:clamp(1.4rem,3vw,1.95rem);line-height:1.42;max-width:25em;margin:1.8rem 0 0;text-wrap:balance}
+.lede+p{max-width:41rem;margin:1.2rem 0 0}
+.read{margin:1.2rem 0 0;font-size:1.2rem}
+.warning{margin:2.4rem 0 0;border:1px solid var(--frame);padding:1.1rem 1.35rem 1.2rem;max-width:41rem}
+.warning strong{color:var(--red)}
+section{margin-top:4.2rem;display:grid;grid-template-columns:minmax(0,14rem) minmax(0,41rem);column-gap:2rem}
+h2{font-size:1.45rem;line-height:1.3;margin:0;font-weight:400}
+section>div>:first-child{margin-top:.2rem}
+p{margin:0 0 1rem}
+ul{margin:0 0 1rem;padding-left:1.15em}
+li{margin:.5rem 0}
+li::marker{color:var(--red)}
+ol.principles{margin:0 0 1.4rem;padding-left:1.35em;font-size:1.3rem;line-height:1.5}
+ol.principles li{margin:.7rem 0;padding-left:.2em}
+.paper{padding-bottom:1.6rem}
+.paper+.paper{border-top:1px solid var(--line);padding-top:1.5rem}
+.paper h3{font-size:1.2rem;line-height:1.45;margin:0;font-weight:400;text-wrap:balance}
+.paper .meta{color:var(--faint);font-size:.94rem;margin:.2rem 0 .7rem}
+dl{margin:0;display:grid;grid-template-columns:12rem minmax(0,1fr);gap:.7rem 1.25rem}
+dt{color:var(--faint)}
+dd{margin:0}
+footer{margin-top:-1px;background:var(--low);padding-block:1.2rem 3.5rem;color:var(--faint);font-size:.85rem}
+footer p{max-width:44rem}
+@media(max-width:56rem){section{display:block;margin-top:3.2rem}h2{margin-bottom:.8rem}}
+@media(max-width:40rem){html{font-size:1.2rem}dl{display:block}dd{margin-bottom:.9rem}.plate{height:19rem;width:52rem;margin-left:calc(50vw - 17.6rem)}.sky{overflow:hidden}}
+
+h1{font-size:clamp(2.6rem,7vw,4.4rem)}
+main{padding-bottom:3.5rem}
+.lede+p+p{max-width:41rem}
+details{margin:0 0 1rem}
+summary{cursor:pointer;color:var(--faint);margin:0 0 .8rem}
+summary:hover{color:var(--red)}
+summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+details[open]{border-left:1px solid var(--line);padding-left:1.1rem}
+.back{margin:0;padding-top:1.6rem;color:var(--faint)}
+h1.title{font-size:clamp(2.15rem,7vw,4rem);line-height:1.05}
+h1 a{text-decoration-thickness:1px;text-underline-offset:.14em}
+main[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="../../">Eukosmia</a> / <a href="../">Checks</a></p>
+<h1 class="title">The whitepaper</h1>
+<p class="lede">The programs and proofs behind this paper, so that you can check us.</p>
+<p>Claude, a model made by Anthropic, wrote all of them, and it wrote most of the paper as well. No person has checked them yet. If you find a mistake, please tell us: <a href="mailto:contact@eukosmia.org">contact@eukosmia.org</a>.</p>
+<p>The whitepaper itself, and the Specification that it speaks of, come out on 1 January 2027.</p>
+
+<section><h2>Programs</h2><div>
+<article class="paper"><h3>Every calculation of our own, done again</h3>
+<p class="meta">Python 3, no packages, a second or two</p>
+<p>Each line gives the section, what the paper says, and what comes out here. It was written from the paper’s sentences and not from the programs that first gave the figures.</p>
+<p><a href="whitepaper_calculations.py">The program</a>, and <a href="whitepaper_calculations.txt">what it prints</a></p></article>
+<article class="paper"><h3>The money, step by step</h3>
+<p class="meta">Python 3, no packages, about 20 seconds</p>
+<p>For whoever writes a program from Part 3 of the Specification. The numbers to check it against are in one file: the real ones for the first and the last day of new coins, and a story of 60 blocks with small numbers, with the whole state after each block. Our small program runs beside a second one that works quite differently, through 3,000 made-up lives with 251,031 blocks. Both agree to the last electron, and none is missing.</p>
+<p><a href="numbers.json">The numbers</a>, <a href="money_ref.py">the program</a>, <a href="slow_model.py">the second one</a>, and <a href="test_money.py">the test</a></p></article>
+<article class="paper"><h3>Boxes and other worlds, step by step</h3>
+<p class="meta">Python 3, no packages. The story takes a second, the test about seven minutes, the look three. Lean 4.34.0 with Mathlib, a few seconds</p>
+<p>For whoever writes a program from steps 11 to 22 of the Specification. The numbers to check it against are in one file: a story of 96 blocks with small numbers, in which gifts go out and come home, messages from other worlds come in alone or together, boxes run out, miners elsewhere earn new coins, and the last new coin comes out, with the whole state after each block. Our small program runs beside one that works quite differently, and a third one was written from the text alone. The test also plays three worlds that give each other coins for 500 days and more, near and far, with lost messages, with sums that are not ready yet, a world that sleeps for too long, and an Earth that is gone one day. It shows what goes wrong if one part of the steps is missing. A small program more lets each world look for itself whether a neighbor’s box can pay for a gift (step 20). In 280 made-up histories of good worlds, that turned down none of some 556,000 gifts. The short proof says that a box can always pay if its world gives away only what is sure to lie in it when word gets here.</p>
+<p><a href="numbers_worlds.json">The numbers</a>, <a href="worlds_ref.py">the program</a> (it needs <a href="money_ref.py">the one for the money</a> beside it), <a href="second_reader_worlds.py">the second one</a>, <a href="test_worlds.py">the test</a>, <a href="out_test_worlds.txt">what it prints</a>, <a href="story_worlds.py">how the story was made</a>, <a href="neighbors_look.py">the look</a> and <a href="neighbors_look.txt">what it prints</a>, and <a href="sure.lean">the proof</a></p></article>
+<article class="paper"><h3>The statements that rest on simulations</h3>
+<p class="meta">Python 3, no packages, less than a minute</p>
+<p>What lost coins pay the miners, year by year, how often two blocks meet, how long to wait for a payment, what happens if two worlds share one chain, how far cheats could push the size of blocks, and how much the chain could carry with the internet lines that homes have today. Each part says what it assumes and what it leaves out.</p>
+<p><a href="simulation_checks.py">The program</a>, and <a href="simulation_checks.txt">what it prints</a></p></article>
+<article class="paper"><h3>How fast new coins could come out</h3>
+<p class="meta">Python 3, no packages, a few seconds</p>
+<p>For twenty curves, from Bitcoin’s schedule to one that takes a century for half of the coins, some with an end and some without: how many coins are out, how many are new each year, what the miners earn, and what a holder keeps of his share. We took the first one on the list. Half of all coins are out after 23 years, and it glides down to nothing after 823.</p>
+<p><a href="curve_of_new_coins.py">The program</a>, and <a href="curve_of_new_coins.txt">what it prints</a></p></article>
+<article class="paper"><h3>What the numbers for near misses do</h3>
+<p class="meta">Python 3, no packages, a second</p>
+<p>A near miss is 64 times easier than a block, can come up to 16 blocks late, and may lie three stale blocks deep, and the finder of a block gets a twentieth. There is a formula for each of the four: how much a small miner’s pay swings from month to month, how much of that the finder’s part adds, and how many near misses are lost because a line is slow or a block has gone stale. What no formula can say is how much of that we should put up with.</p>
+<p><a href="near_misses.py">The program</a>, and <a href="near_misses.txt">what it prints</a></p></article>
+<article class="paper"><h3>How long bitcoins stay silent</h3>
+<p class="meta">Python 3 with NumPy and pandas, a few seconds</p>
+<p>It rebuilds the stock of bitcoins by the day on which each last moved, and counts how many of those that had lain still for a year, two years and so on moved within the next one. It needs four files of <a href="https://github.com/diegorllanos/open-bitcoin-metrics">Open Bitcoin Metrics</a>, which are free.</p>
+<p><a href="silent_bitcoins.py">The program</a>, and <a href="silent_bitcoins.txt">what it prints</a></p></article>
+<article class="paper"><h3>How the dormancy period limits trade between stars</h3>
+<p class="meta">Python 3, no packages, a few seconds</p>
+<p>For periods from 13 to 103 years: how far apart two stars can deal, and how many of the star systems around us hang together. It needs <a href="https://gruze.org/10pc/">the catalog of everything known within 33 light-years</a>, which is free.</p>
+<p><a href="star_network.py">The program</a>, and <a href="star_network.txt">what it prints</a></p></article>
+<article class="paper"><h3>What miners on other worlds earn from new coins</h3>
+<p class="meta">Python 3 with NumPy, half a minute</p>
+<p>After the first ten years, new coins also pay for work that is done far away. The program plays sixty years of it, with reports from Mars, from the nearest star and from 12 light-years away. It shows what the same work earns there, how much of a young ledger’s need this covers, and that all worlds together never get more than the timetable allows. Its last part shows what a pot of its own does for a small world.</p>
+<p><a href="new_coins.py">The program</a>, and <a href="new_coins.txt">what it prints</a></p></article>
+<article class="paper"><h3>Does a tree or a network of worlds hold together better?</h3>
+<p class="meta">Python 3 with NumPy and SciPy, a few seconds</p>
+<p>A hundred thousand worlds lie at random in space, and some of their ledgers fail. In a tree, each world is connected to the one that founded it. In a network, each is connected to its nearest neighbors. The program counts how many of the others a typical world can still reach. When one ledger in ten has failed, every tree lies in pieces. A network in which everybody has six neighbors holds together even after half of them have failed.</p>
+<p><a href="network_of_worlds.py">The program</a>, and <a href="network_of_worlds.txt">what it prints</a></p></article>
+<article class="paper"><h3>Boxes for other worlds, and the way home</h3>
+<p class="meta">Python 3, no packages, half a minute</p>
+<p>Coins that go to another world are crossed off here, and a box on the ledger that they left notes how many may still come back. That box ages like a coin, but what runs out in it pays nobody. The program plays this by the rules of the Specification: worlds at every distance, somebody who makes up a hundred worlds to keep his coins awake, worlds whose messages get lost on their way, one in between that dies out, and others whose messages are kept out. It also counts how many worlds would lie between us and a far one, and how many star systems lie within one step. Only for that last count does it need <a href="https://gruze.org/10pc/">the catalog of everything known within 33 light-years</a>, which is free.</p>
+<p><a href="boxes.py">The program</a>, and <a href="boxes.txt">what it prints</a></p></article>
+</div></section>
+
+<section><h2>Proofs</h2><div>
+<p>The proofs are written in Lean, a language in which a computer can check each step, and it has checked all of these. To do it yourself, put one into a Lean project with Mathlib, and type <code>lake env lean</code> and its name. What no computer can check is whether they say what we mean. For that, a person has to read the definitions at the top.</p>
+<article class="paper"><h3>Which of our rules allow the most?</h3>
+<p class="meta">Lean 4.34.0 with Mathlib, a few seconds</p>
+<p>A rule allows the most if no other rule can keep the same promise and let more happen. The proof shows this for the locks, for spending a coin only once, for what a box pays out, and for any limit on the number of coins, whatever the numbers in them are, and for all such rules together. It is also about how a coin decays. If a ledger only promises to be done with a coin after some number of days, taking all of it on the last day allows the most. If each further day may also cost only a little more than the day before, our slow decay does. Whether these are the right promises is a judgment, and no proof can say that.</p>
+<p><a href="allows_the_most.lean">The proof</a></p></article>
+<article class="paper"><h3>How long may a signature count?</h3>
+<p class="meta">Lean 4.34.0, a second</p>
+<p>An owner can sign as many payments to himself ahead of time as he likes, and anybody can hand them in after his death. The proof says that nothing is left of his coins three periods after that evening if each signature counts for one period, and that no rule with this promise allows more. If signatures never expired, one evening of signing could keep the coins awake forever.</p>
+<p><a href="how_long_a_signature_counts.lean">The proof</a></p></article>
+<article class="paper"><h3>How many new coins another world may get</h3>
+<p class="meta">Lean 4.34.0, without any library, a second</p>
+<p>Once a day, miners on other worlds get a part of the new coins, and each world at most the share that it has of all coins. Nobody has to compare the worlds for that, because the limit goes only by what lies in a world’s own box. The proof says that all worlds together then never get more than the day’s new coins, with everything rounded down as in our program. And of all such limits by which two worlds gain nothing if they pose as one, none allows any world more.</p>
+<p><a href="no_larger_share.lean">The proof</a></p></article>
+<article class="paper"><h3>Two rules on boxes that allow the most</h3>
+<p class="meta">Lean 4.34.0 with Mathlib, a few seconds</p>
+<p>The box of a distant world has two limits, like a coin: its time never begins later than the day on which the last word came in, and nothing keeps it whole for longer than two periods after the newest day that a word has named. The proof says that of all rules that keep both, ours leaves the most in the box, on every day, whatever comes in, and when. And when gifts between two other worlds reach Earth in the wrong order, some have to wait. Of all rules that cut no gift short which would be paid in full once a missing message is here, ours makes gifts wait the least, as far as a ledger can see that.</p>
+<p><a href="boxes_allow_the_most.lean">The proof</a></p></article>
+<article class="paper"><h3>However rich somebody is, the fee holds blocks to their size</h3>
+<p class="meta">Lean 4.34.0, without any library, a few seconds</p>
+<p>The base fee doubles for every eleven blocks’ worth that come in too fast. So over any stretch of the chain, all blocks together never take in more than they aim at, but for 2,615 blocks’ worth, some four and a half hours. By then, a single byte would cost more than all the coins that will ever exist.</p>
+<p><a href="fee_holds_the_size.lean">The proof</a></p></article>
+<article class="paper"><h3>Does one money for many worlds need a root?</h3>
+<p class="meta">Lean 4.34.0 with Mathlib, a few seconds</p>
+<p>Five small theorems. One capped money needs one beginning: if ledgers that have heard nothing of each other could each start alone, only a few, named beforehand, could be allowed to make coins. From then on, coins can go through any network of ledgers that keep their books rightly, and the sum never changes. But if gifts count at once, no rule can stop a broken ledger from giving the same coins to all of its neighbors. One place that everybody asks stops it, which is a tree. So do enough confirmations by the others, which is a network. What each ledger accepts as its own record is taken as given.</p>
+<p><a href="tree_or_network.lean">The proofs</a></p></article>
+<article class="paper"><h3>Boxes that fall silent, and which networks of ledgers are safe</h3>
+<p class="meta">Lean 4.34.0 with Mathlib, a few seconds. Python 3, no packages, a few seconds</p>
+<p>From one ledger, nobody can tell a dead world from one whose messages are ignored. So one rule has to do for both, and the proof shows why ours pays nobody: any rule that pays somebody here, or takes coins away over there, leaves people here with a larger share of all coins. With our rule, the ledgers may form any network they like. All coins on all honest ledgers together never come to more than were made, plus what honest ledgers have let liars overdraw, however old the news is and whoever ignores whom. A ledger that trusts nobody never holds too many. And no money with a fixed number of coins can have all three of these: coins on a world that are all worth the same, a cheat that hurts only the coins that came by way of him, and another way out if a ledger fails. What each ledger writes about itself is taken as given. The program shows what would happen if what runs out in a box paid the miners here, and they ignored another world.</p>
+<p><a href="silent_boxes.lean">The proofs</a>, <a href="ignored_world.py">the program</a>, and <a href="ignored_world.txt">what it prints</a></p></article>
+<article class="paper"><h3>A few neighbors in place of Earth</h3>
+<p class="meta">Lean 4.34.0 with Mathlib, a few seconds. Python 3, no packages, a few seconds</p>
+<p>Whoever gets a gift straight from another world wants to know that its giver has not given the same coins to somebody else as well. He can ask Earth. The proof says that a few ledgers that the giver has named beforehand will do as well, if everybody waits for them, also the giver’s box on Earth. Then all of them together never count on more than he had, however many there are and however old the page is that each of them has seen. If the box on Earth goes by the giver’s word alone, the others’ word is no use, as a small example shows. A tree, in which everybody asks the root, is the case with one name. The names can change, if enough of the old ones confirm it. And the wait goes by how near those few are to the giver, and not by how many ledgers there are. What each ledger writes about itself is taken as given, and that most of the few are sound is an assumption. The program works out the waits for the star systems around us: for Earth’s word, for three of the giver’s four nearest neighbors, and how much longer gifts home take then.</p>
+<p><a href="one_witness_or_several.lean">The proof</a>, <a href="near_witnesses.py">the program</a>, and <a href="near_witnesses.txt">what it prints</a></p></article>
+<article class="paper"><h3>How long a box waits</h3>
+<p class="meta">Lean 4.34.0 with Mathlib, a few seconds</p>
+<p>A proof that nothing which somebody writes today keeps a box awake for longer than two periods, whoever hands it in, and however many worlds of his own he makes up. A world that sends word regularly never loses anything, as long as it is no farther away than light goes in one period, less half of the pause between two messages. The proof also shows why two small clauses are in the rules: a gift that goes on by itself cannot open a new box, and a box goes by the day that was named, and not by the one on which it was opened. With neither of them, there would be no limit. And it shows how a careful ledger can tell how long the box of a neighbor will be awake.</p>
+<p><a href="how_long_a_box_waits.lean">The proof</a></p></article>
+<article class="paper"><h3>When does a message from another world have to wait?</h3>
+<p class="meta">Lean 4.34.0 with Mathlib, a few seconds</p>
+<p>News takes time, so Earth may hear of a gift between two other worlds long after the receiver has passed it on. The proof says that a message has to wait only if its world’s box cannot pay for what is new in it, because then another one is missing on which it builds. Messages that need each other can come in together, and then all of it is paid in full. And if each world speaks of its last block that had not heard of the end of a day on Earth yet, the messages of all worlds for that day fit together by themselves, however near or far they are. (The proof leaves out that boxes can run out.) It also shows, with a single coin that goes back and forth, why both halves of the rule are needed.</p>
+<p><a href="sums.lean">The proof</a></p></article>
+<article class="paper"><h3>What can somebody gain by holding up a payment?</h3>
+<p class="meta">Lean 4.34.0, without any library, a few seconds</p>
+<p>Whoever has enough mining power, or pays the miners, can keep a payment waiting. The proof says what that can bring him: apart from what he mines or is given, only coins behind a lock that somebody else can open as well, such as a deal that runs out on some day. So holding up a plain payment brings nobody a coin. This goes for any group of people, any amounts and any timing, as long as a coin moves only if its lock opens, and nothing pays out more than it has taken in. It says nothing about bets that somebody makes outside the ledger.</p>
+<p><a href="what_a_delay_brings.lean">The proof</a></p></article>
+<article class="paper"><h3>What it takes to pay the miners of a young ledger</h3>
+<p class="meta">Lean 4.34.0 with Mathlib, a few seconds</p>
+<p>The miners of a young ledger earn too little until the first lost coins come back, after 26 years. The proof says that a sixtieth of each coin that comes there makes up for it by our modest standard of security, however fast a new ledger grows, as long as enough coins get lost there every year, about one in 3,000. It holds for a purse that also saves what decays beyond that standard. The first lines say what else the proof takes for granted.</p>
+<p><a href="YoungLedger.lean">The proof</a></p></article>
+<article class="paper"><h3>No bill is paid twice, however many copies of its owner are awake</h3>
+<p class="meta">Lean 4.34.0 with Mathlib, a few seconds, and Python 3, no packages, about a minute and a half</p>
+<p>A wallet pays every bill out of one coin, whose change goes back into it, and looks on the chain before it pays. The proof says that this is enough, whatever the copies do and however old the backups are that they started from. It also shows that one of the two alone is not enough, and that several such coins do as well, as long as the same bill always comes out of the same one. The program plays forty years in the life of an owner whose machine crashes and freezes now and then. Without the two, about one bill in seven was paid twice.</p>
+<p><a href="no_bill_twice.lean">The proof</a>, <a href="copies.py">the program</a>, and <a href="copies.txt">what it prints</a></p></article>
+</div></section>
+</main>
+<footer>
+<p>Everything on this page is free for anyone to use, copy and change.</p>
+</footer>
+</body>
+</html>

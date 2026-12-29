@@ -1,0 +1,81 @@
+sect. | the paper says                                                                                     | this program gets
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+6     | the dormancy period is 25.72 years                                                                 | 25.721 years
+S     | a block comes every 6.05 seconds, and a period has 2^27 of them                                    | 6.048 seconds, 2^27
+6     | the cap is 2^236 electrons, about 110 billion coins of 10^60 electrons                             | 110.4 billion
+6     | a real electron weighs nine tenths of a rontogram, and a proton 1.7 yoctograms                     | 0.911 and 1.67
+6     | a coin weighs more than an average star (0.41 to 0.43 Suns, Kirkpatrick and others 2024) and less than the Sun | 0.50 Suns
+6     | a cluster weighs about 500 Suns, a globular about half a million, a galaxy 55 billion              | 503, 502914, 55.5 billion
+6     | a yottaton weighs about half as much as Jupiter (1.898 x 10^30 grams)                              | 0.53
+6     | from the electron (10^-27 grams) to the cluster (10^36) there are 21 steps of a thousand           | 21
+6, S  | if one coin were worth what the Sun yields in a thousand years, one electron would be worth less than it takes to erase a bit in empty space | 1.21e-23 and 2.61e-23 joules (Landauer 1961, at 2.7 kelvins)
+6, B  | coins out after 1, 2, 5, 10, 26, 51 and 100 years: 4.0, 7.7, 17, 30, 53, 71, 84%                   | 4.0%, 7.7%, 17.3%, 29.7%, 53.4%, 70.5%, 84.2%
+B     | of those, new in that year: 100, 48, 17, 7.4, 1.9, 0.7, 0.2%                                       | 100.0%, 48.1%, 17.3%, 7.4%, 1.9%, 0.7%, 0.2%
+6, B  | Bitcoin at that age, by its schedule: 12.5, 25, 56, 81, 99, nearly 100, nearly 100%                | 12.5%, 25.0%, 56.2%, 81.2%, 98.8%, 100.0%, 100.0%
+6     | the last new coin comes out after 823 years, and the pay does not fall on that day                 | 823.1 years, when 100% are out. New coins in the last ten years: 4.5e-06 of all
+6     | half of all coins are out after 23 years                                                           | 22.9
+B     | whoever holds coins from the tenth year to the sixtieth gives up 1.8% of their share a year, on average | 1.81%
+B     | with 13, 26 or 51 years in the formula: 1.3, 1.8 and 2.4%, and on Bitcoin's schedule 0.4%          | 1.26%, 1.81%, 2.36%, 0.41%
+B     | after ten years, with 13, 26 or 51 years: 45, 30 and 18% are out, and 81% on Bitcoin's schedule    | 45.1%, 29.7%, 18.3%, 81.2%
+11    | from the first anniversary to the tenth, our supply grows to 7.5 times its size, and Bitcoin's grew to 10.6 times | 7.48 and 10.6 times
+11    | at the age that Bitcoin has today, ours still grows by 3.5% a year, and Bitcoin's by 0.8%          | 3.5% (year 18) and 0.8%
+13    | two years of mining alone would bring some eight and a half billion coins, 7.7% of all that there will ever be | 8.46 billion, 7.7%
+6     | ten years late, 15% is gone, twenty years late 60%                                                 | 15.1%, 60.5%
+6     | five years late, 96% is left, and 51 years after its last payment the coin is gone                 | 96.2%, 51.4 years
+6     | until the last coin is lost: more than 100,000 years (if one in a thousand gets lost every year)   | 163583 years
+B     | with 13 years, whoever forgets a wallet for twenty would lose almost a third of it                 | 30.8% (and 0% with 26)
+6     | whoever is away for 51 years loses some 7% of their share to a tail that pays the miners the same (0.14% a year), and all of it to decay | 6.8% and 100.0%
+6     | one day late costs less than a fifty-millionth of the coin, and a year 0.15%                       | one in 88 million by the calendar, one in 67 million by the chain's own days, 0.15%
+6     | Table 4, for 13, 26, 51 and 103 years: ten years late 40, 85, 96, 99% are left                     | 39.5%, 84.9%, 96.2%, 99.1%
+6     | Table 4: dead entries for every hundred live ones: 3, 7, 13, 27                                    | 3.3, 6.7, 13.4, 26.7
+6     | Table 4: an old lock has to hold for 26, 51, 103, 206 years                                        | 25.7, 51.4, 102.9, 205.8
+6     | Table 4: two stars can deal at 6, 13, 26, 51 light-years                                           | 6.4, 12.9, 25.7, 51.4
+6     | Table 4: the next ledger can be 13, 26, 51, 103 light-years off                                    | 12.9, 25.7, 51.4, 102.9
+6     | without decay, after a thousand years, the dead entries would outnumber the live                   | 1.3 for every live one
+6     | a payment signed ahead for year 24: decay begins some 50 years from now                            | 49.7
+6     | whatever nobody looks after is gone within two generations, or three if a payment was signed ahead | 51 and at most 77 years
+10    | after 77 years, every coin that was under an old rule has moved, or is gone                        | 77 years
+B     | tail emission, if one coin in a thousand gets lost each year: the lost outweigh the others after one or two thousand years | 1000 (a pile that is level from the start) to 1594 (one that starts at nothing)
+6     | the low mark is 0.037% a year                                                                      | 0.0365%
+6     | German banknotes went missing at up to 0.13% a year, one in 750                                    | 0.133%, 1 in 754
+6     | Figure 3: pay in years 10, 50 and 200: 7%, 0.8%, 0.19%                                             | 7.25%, 0.75%, 0.19%
+6     | it levels off at 0.135%                                                                            | 0.135%
+6     | after a hundred years, new coins still make up almost two thirds of the pay                        | 64.2%
+6     | with half the losses it levels off at 0.07%, almost twice our low mark                             | 0.069%, 1.9 times
+6     | if no coin is ever lost, it falls below the mark after some 250 years, and ends near 0.003%        | year 250, then 0.0028%
+6     | with halvings every 26 years, even smoothed ones, whoever holds coins from the tenth year to the sixtieth would give up 2.4% of their share a year, in place of 1.8% | 2.41% and 1.81%
+6     | and if no coin were ever lost, their pay would fall below the mark after some 160 years, and not after 250 | year 163
+6     | at three percent of the speed of light, settlers are past 26 light-years after some 850 years      | 857 years
+B     | without an end, one coin in forty thousand would still be to come in the year one million          | one in 38880
+6     | to meet the mark, about one coin in 3,000 has to get lost every year                               | 1 in 2966
+B     | if the curve without a square simply stopped after 411 years, the miners would lose a tenth of their pay on that day | 10.1%
+B     | without any fees, the miners would earn 2% less in the long run                                    | 2.1%
+S     | a sixteenth for the prizes lowers the pay by 2% at most                                            | 2.1%, in year 177
+B     | a young ledger lacks less than $16 for every $1,000 that comes, once. (If 0.13%, half of that, or one coin in 2,500 gets lost each year) | $12.68, $13.99, $15.17
+6     | Bitcoin's miners get 0.8% of its coins a year, and our mark is about a twentieth of that           | 0.82%, 1 in 23
+6     | at the same worth, our miners earn nine times as much in the tenth year as Bitcoin's do now, four times at Bitcoin's age, and more until about the 46th year | 9.4 times, 4.0 times (year 18), until year 46
+6     | Bitcoin's new coins fall below our mark in about 2044                                              | 2044 (0.049% before, 0.025% after)
+7     | 1,024 blocks are an hour and three quarters                                                        | 103.2 minutes
+B     | to out-mine all of Bitcoin's miners for that long costs about $1.6 million, at some $50,000 a bitcoin | $1.62 million
+B     | at the same age and the same worth, it would be four times as much on our chain                    | 4.0 times
+11    | at Bitcoin's age and worth, ours could use up to four times as much electricity, if its miners spend as large a part of their pay on it | 4.0 times
+11    | in the long run it would be less than a fifth of what Bitcoin uses today                           | 16%
+2     | all of Earth's cashless payments: some 62,000 a second                                             | 62235
+4, 8  | signatures are 40 to 120 times as large as Bitcoin's 64 bytes, and the second kind takes about a third of the first | 39 or 44, and 123 times; 32% or 36%
+9     | between 60 and 440 blocks follow before Mars can answer                                            | 60, 442
+9     | a small sum gets to Mars in about 26 minutes on average, and to Pluto in five hours (Figure 4)     | 26 minutes, 5.3 hours
+9     | from the nearest star beyond the Sun (4.25 light-years), an answer takes more than eight years     | 8.5 years
+9     | deals reach no farther than 13 light-years, and heartbeats 26                                      | 12.9 and 25.7
+9     | twice the reach covers eight times as many stars                                                   | 8
+9     | from the far side of our galaxy, the way home leads through almost 4,000 ledgers. If one in a thousand has failed, it is closed in 98 cases out of 100 | 3888; 98%
+B     | with half of the miners of a shared chain on Pluto, a payment takes ten crossings of the light: about two days | 2.1 days
+
+Not done again here:
+ - from bigger simulations of ours (simulation_checks.py): how many blocks go stale, how many payments a second the chain could carry with the internet
+   lines that homes have today, how long to wait until a payment is safe (7, Table B3), what a slow line costs a miner, that two worlds whose miners share a
+   chain need about ten crossings of the light (B), and how far cheats could move the size of blocks (14)
+ - from public data (silent_bitcoins.py): how long bitcoins stay silent before they move (6)
+ - from a catalog of stars (star_network.py): how many star systems hang together at 6 and at 13 light-years (6, Table 4)
+ - from programs of their own: what miners on other worlds earn from new coins (new_coins.py: 9, B), boxes and heartbeats (boxes.py: 9),
+   the four numbers of the near misses (near_misses.py: S), and the money rules (money_ref.py, slow_model.py, test_money.py: S)
+ - from reading alone: how many of nine proof systems had a flaw (7), and everything with a source beside it

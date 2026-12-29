@@ -1,0 +1,42 @@
+One period is 25.72 years
+
+1. How long does a box wait? (Rule 4.5, and Part 7, How far does one step reach?)
+   Light-years away | the longest pause between two messages, by the formula | what is left after 600 years with that pause | with one that is a year longer
+               4.25 |                                                     25.7 |                                            100% |                            97%
+                 10 |                                                     25.7 |                                            100% |                            97%
+              12.86 |                                                     25.7 |                                            100% |                            97%
+                 15 |                                                     21.4 |                                            100% |                            96%
+                 20 |                                                     11.4 |                                            100% |                            93%
+                 25 |                                                      1.4 |                                            100% |                            71%
+               25.7 |                                                      0.0 |                                            100% |                            45%
+   A little farther away, a box that hears from its world every day loses 0.2% a year at 26 light-years, 0.8% a year at 27 light-years, 1.4% a year at 28 light-years, 2.9% a year at 30 light-years
+   A first gift, if nobody here renews the box: 100% is left at 12.8 light-years, 97% at 15, 69% at 20, and nothing from 26 on
+
+2. How long can somebody keep his coins awake with what he writes in one evening, if a small program hands it in as late as it counts? (Rules 4.4 and 9.3)
+   a coin on the ledger itself: 2.0 periods (by a renewal that is signed today, and that somebody hands in a period later, see rule 4.4)
+   a stack of messages from a world of his own: 2.0 periods. Without the second limit: no end
+   a hundred worlds of his own, one after the other: 2.0 periods. If a gift that goes on by itself could open a new box, and that went by the block in which it was opened: 200
+
+3. Does an honest world ever lose anything, even if many messages get lost? (Rules 9.2 to 9.4)
+   30 histories of 300 years, with three worlds up to 24 light-years away, and 40% of all messages lost: no box ever began to run out, and a box held less than its world had given away 0 times
+
+4. From neighbor to neighbor: does the way home stay open behind a world that has died out? (Section 9, and Part 7, Farther out)
+   Earth keeps a box for B, and B one for C. Then B dies out. (The coins on C stay as good as before over there)
+   In a line, 24 light-years from step to step: without help, B's box begins to run out 28 years later, and in the end 0% of the coins behind it can still come home. If C carries B's ledger on, it is 0%
+   In a line, 12.8 light-years from step to step: without help, B's box begins to run out 38 years later, and in the end 0% of the coins behind it can still come home. If C carries B's ledger on, it is 100%
+   20 light-years, and C is 24.5 from Earth: without help, B's box begins to run out 32 years later, and in the end 0% of the coins behind it can still come home. If C carries B's ledger on, it is 74%
+   16 light-years, and C is 19 from Earth: without help, B's box begins to run out 36 years later, and in the end 0% of the coins behind it can still come home. If C carries B's ledger on, it is 100%
+   So the way home stays open for all of them if the way from Earth to B, on to C and back is no longer than 51.4 light-years. With steps of up to 12.9, that is always so
+
+5. How many worlds lie between us and a far one, and how long does the way home last? (Section 9, and Part 7, Farther out)
+   one star system in 8 inhabited: 4.7 on average, over 1166 worlds between 90 and 110 light-years away
+   if a world lasts 1000 years on average, and nobody carries on the ledger of one that has died out, such a way home closes with a chance of 0.47% a year
+   if a world lasts 10000 years on average, and nobody carries on the ledger of one that has died out, such a way home closes with a chance of 0.05% a year
+   from the far side of our galaxy, 100,000 light-years away, it leads through 3888 ledgers at least. If one ledger in 10,000, 1,000 or 100 has failed, it is open in 68, 2, 0 cases out of 100
+
+6. Can there ever be too many coins? (Section 9, and Part 7)
+   60 histories of 386 years with four worlds whose messages are kept out now and then: never
+   If what runs out in a box paid the miners here, people would hold more coins than were made in 8% of the time, by 10% at most
+
+7. How many star systems lie within one step? (Part 7, Farther out)
+   within 25.7 light-years: 135 systems with a star or a white dwarf, and 36 more that are only brown dwarfs

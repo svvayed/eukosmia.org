@@ -1,0 +1,5 @@
+wallet  bills    left over  paid twice   of a thousand bills    turned away by the ledger    hours until a bill is paid   two copies awake
+notes   116726   0          15825        135.6                  0                            0.3                          6% of the time
+look    116726   0          749          6.4                    0                            0.3                          6% of the time
+purse   116726   0          15819        135.5                  1146                         0.3                          6% of the time
+both    116726   0          0            0.0                    749                          0.3                          6% of the time
