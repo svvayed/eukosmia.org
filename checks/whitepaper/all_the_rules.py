@@ -1,4 +1,4 @@
-"""All the rules of Eukosmia as one program: what the Eukosmia Specification says (version 0.1, as of the night of 29 December 2026), as far as it is about money, blocks or other worlds.
+"""All the rules of Eukosmia as one program: what the Eukosmia Specification says (version 0.1, as of 30 December 2026), as far as it is about money, blocks or other worlds.
 The numbers in the comments are those of the rules. "guess" marks a place where the text leaves a detail to the code.
 
 Left out: signatures, proofs and fingerprints (3.1, 3.4, 5.1, 8.1), and what it costs to check them (6.4), how blocks travel (8.2), which of two chains counts (8.3), which prize a claim is for (10.2), and new versions (11).
@@ -176,18 +176,18 @@ class Ledger:
             short = {n for n in ns if n not in Y and purse(n, Y) < X[n]}
         for m in messages:
             if Y.get(m.box, X[m.box]) < X[m.box]:
-                if any(k in s.boxes and there > max(height.get(k, -1), come.get(k, -1)) for k, there in m.known.items()): s.count["payments with messages whose sums had to wait"] += 1; return
+                if any(k in s.before[0] and there > max(height.get(k, -1), come.get(k, -1)) for k, there in m.known.items()): s.count["payments with messages whose sums had to wait"] += 1; return
                 s.count["messages with more gifts than there was in the box"] += 1; assert s.count["run out in boxes"] or s.count["box gone"], "9.4 a box holds less than its world has given away, although nothing has run out"
         moves = [(m, to, line, (line[1] - line[0]) * Y.get(m.box, X[m.box]) // X[m.box]) for m in messages for to in x[m.box] for line in m.lines(to, *gave(m.box, to))]
         for m, to, _, y in moves: s.boxes[m.box].coins -= y                         # all at once
         for m, to, (g0, g, i, j), y in moves:
             b = s.boxes[m.box]; z = m.sums[to][2]; b.gave[to] = g, j, z
             if to == 0: s.lots.append(Lot(b.number, z, i, j, g0, g, y, t, h)); s.lay(t, y); s.count["gifts that came home"] += j - i
-            elif to in s.boxes: c = s.boxes[to]; c.coins += y; c.came[b.number] = c.came.get(b.number, 0) + y; c.anew(t); s.count["gifts from box to box"] += j - i
+            elif to in s.before[0]: c = s.boxes[to]; c.coins += y; c.came[b.number] = c.came.get(b.number, 0) + y; c.anew(t); s.count["gifts from box to box"] += j - i
             else: s.expired += y; s.count["gifts into a box that is gone"] += j - i         # 9.4: the coins are over there already
         for m in messages: b = s.boxes[m.box]; b.height = max(b.height, m.there); assert b.coins >= 0, "2.3 a box pays more than it holds"
     def earn(s, t, b, work, day):                                                   # 5.5, 5.6
-        if s.home is not None or work is None or t < s.r.ALONE: return               # 5.4: for the first ten years, nobody looks at work from elsewhere. (And a message doesn't have to name its work)
+        if s.home is not None or work is None or day < s.r.ALONE: return             # 5.4: work of the first ten years doesn't count, by the day that its message names. (And a message doesn't have to name its work)
         if b.mark is None: b.mark, b.since = work, day; return
         if work <= b.mark: return
         a, w = s.rate(t, b.since)
@@ -347,7 +347,7 @@ class Ledger:
             assert all(v <= s.idle.get(d, 0) for d, v in by.items()), "more coins of a date than its sum"
         assert s.s >= 0 and s.aim >= r.AIM and min([s.prizes, s.wages] + [b.coins for b in s.boxes.values()]) >= 0, "7.5 a size below the first one, or less than nothing somewhere"
         assert 1024 <= s.BLOCK <= r.DAY // 4 and r.DAY % s.BLOCK == 0, "7.1 or 7.4 a block that is too short, or longer than a quarter of a day"
-        assert t >= r.ALONE or all(b.mark is None for b in s.boxes.values()), "5.4 work from elsewhere has been written down too early"
+        assert all(b.mark is None or b.since >= r.ALONE for b in s.boxes.values()), "5.4 work of the first ten years has been written down"
         assert all(t <= b.named + 2 * r.P + 1 for b in s.boxes.values() if b.whole(t)), "4.5 a box is awake for longer than two periods after the newest block named"
 
 class Found:                                                                        # a near miss or a stale block

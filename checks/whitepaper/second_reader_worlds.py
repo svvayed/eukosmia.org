@@ -1,6 +1,6 @@
 """A second program for steps 11 to 22 in Part 3 of the Eukosmia Specification, written from that text only, to replay a story and compare the whole state after each block. It shares no code with worlds_ref.py.
 usage: python3 second_reader_worlds.py numbers_worlds.json
-Written by Claude, a model made by Anthropic (28 and 29 December 2026). No person has checked it yet. (On the 29th, other copies of Claude added `allowed`, so that it refuses payments, the new step 18, the end of the new coins, and boxes that pay nobody when they run out.)"""
+Written by Claude, a model made by Anthropic (28 to 30 December 2026). No person has checked it yet. (On the 29th and 30th, other copies of Claude added `allowed`, so that it refuses payments, the new step 18, the end of the new coins, boxes that pay nobody when they run out, and what goes into the prizes and comes out of them.)"""
 import json,sys
 d=json.load(open(sys.argv[1])); R=d['rules']; CAP,DAY,P,HALF,END,FINDER,PRIZE,BACK,START,SHARE,WEEK,LONG=(R[k] for k in('CAP','DAY','P','HALF','END','FINDER','PRIZE','BACK','START','SHARE','WEEK','LONG')); STEPS=DAY//R['BLOCK']
 still=lambda c:CAP*HALF*(END-c)**2//((c+HALF)*END**2) if c<END else 0
@@ -39,7 +39,7 @@ def begin(t):
     wages-=gone;to_home=new(t)-gone
 def work_there(b,m,t):
     w=m['work']
-    if w is None or t<START:return
+    if w is None or m['day']<START:return
     if b['work'] is None:b['work'],b['work_day']=w,m['day']
     elif w>b['work']:
         i=len(pay)-1
@@ -74,7 +74,7 @@ def messages(M,t):
     for n in M:Y.setdefault(n,X[n])
     for n,m in M.items():
         for k,h in m['knows']:
-            if Y[n]<X[n] and k in box and h>max(before[k][0] if k in before else -1,M[k]['height'] if k in M else -1):return False
+            if Y[n]<X[n] and k in before and h>max(before[k][0] if k in before else -1,M[k]['height'] if k in M else -1):return False
     for (n,r),v in x.items():
         g0=box[n]['given'].get(r,0);box[n]['given'][r]=g0+v
         if r==0:
@@ -83,7 +83,7 @@ def messages(M,t):
             assert g0==box[n]['given'][0]
             continue
         y=v*Y[n]//X[n];box[n]['coins']-=y
-        if r in box:box[r]['coins']+=y;anew(box[r],t)
+        if r in before:box[r]['coins']+=y;anew(box[r],t)
         else:expired+=y
     for n,m in M.items():box[n]['height']=max(box[n]['height'],m['height'])
     return True
@@ -99,7 +99,8 @@ def allowed(q,t):                                                  # may this pa
             if not L:return False
             dd=L[0]['d'];v=v*L[0]['y']//(L[0]['b']-L[0]['a'])
         if any((n not in box or n not in before) and n not in opens for n in gives) or any(n not in gives or not q0<t or age(t,q0)>P for n,q0 in y['opens']):return False
-        return v*f(age(t,dd))//P**2==sum(x for _,x in y['gives'])+sum(x for x,_ in y['makes'])
+        if any(not 1<=x<=CAP for x in [x for _,x in y['gives']]+[x for x,_ in y['makes']]) or y.get('claims',0)>free:return False
+        return v*f(age(t,dd))//P**2+y.get('claims',0)==sum(x for _,x in y['gives'])+sum(x for x,_ in y['makes'])+y.get('into_prizes',0)
     M=[m['box'] for m in q['messages']]
     return len(set(M))==len(M) and all(n in before and n not in heard for n in M) and all(m['day']<=t and all(a<b for a,b in zip(m['lists'],m['lists'][1:])) for m in q['messages'])
 refused=0
@@ -111,7 +112,7 @@ for B in d['story']:
         if s==B['stale']:
             before={n:(b['height'],b['coins']) for n,b in box.items()}
             for l in lots:l.pop('new',0)
-            c+=1;n_+=2;book.setdefault('f',[0,0,0])[0]+=1;book.setdefault('a',[0,0,0])[1]+=1;book.setdefault('b',[0,0,0])[1]+=1
+            c+=1;n_+=2;free=prizes;book.setdefault('f',[0,0,0])[0]+=1 if B['block'] else 0;book.setdefault('a',[0,0,0])[1]+=1;book.setdefault('b',[0,0,0])[1]+=1
             for q in B['does']:
                 if allowed(q,t)==('void' in q):bad+=1;print('block',B['block'],'does this payment count?',allowed(q,t),q)
                 if not allowed(q,t):refused+=1;continue
@@ -121,6 +122,7 @@ for B in d['story']:
                     else:
                         n,s0,v=y['spends_gift'];L=[l for l in lots if l['n']==n and l['a']<=s0 and s0+v<=l['b'] and 'new' not in l][0];assert s0 not in L['bits'];L['bits'].append(s0);dd=L['d'];v=v*L['y']//(L['b']-L['a'])
                     a=age(t,dd);w=v*f(a)//P**2;idle[dd]=idle.get(dd,0)-v;dust+=(v-w)*P**2-v*max(0,a-P)**2
+                    x=y.get('claims',0);w+=x;prizes-=x;free-=x;x=y.get('into_prizes',0);w-=x;prizes+=x
                     for nn,q0 in y['opens']:opened+=1;assert nn==opened;box[nn]=dict(date=min(t,q0+P),named=q0,coins=0,into=0,given={},height=-1,work=None,work_day=None,booked=0,least=0,room=[])
                     for nn,x in y['gives']:b=box[nn];b['coins']+=x;b['into']+=x;anew(b,t);w-=x
                     for x,l in y['makes']:place(x,t,l);add(t,x);w-=x

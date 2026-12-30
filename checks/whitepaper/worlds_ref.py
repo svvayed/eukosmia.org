@@ -1,6 +1,6 @@
 """Boxes and other worlds, by the rules of 1 January 2027 (the Eukosmia Specification, 2.3 to 2.5, 4.5, 5.4 to 5.7 and 9.1 to 9.4), in whole numbers. The reference program to steps 11 to 22 in its Part 3, which it follows step by step.
 It stands on `money_ref.py`, the program for the money itself. No cryptography, no network: whether a message is genuine, and whether a gift stands on a list, is somebody else's business.
-Python 3.8 or later, nothing to install. Written by Claude, a model made by Anthropic (28 and 29 December 2026). No person has checked it yet."""
+Python 3.8 or later, nothing to install. Written by Claude, a model made by Anthropic (28 to 30 December 2026). No person has checked it yet."""
 from money_ref import Rules, Money
 
 class Box:
@@ -58,7 +58,7 @@ class Worlds(Money):
         if any(n not in s.before or n in s.heard or m["day"] > t or list(m.get("lists") or ends[n]) != sorted(set(ends[n])) for n, m in those.items()): return None
         for n, m in those.items():                               # each is a sign of life, and its work counts
             b = s.boxes[n]; s.heard.add(n); b.named = max(b.named, m["day"]); s.touch(b, t)
-            if m.get("work") is not None and t >= s.START: s.count_work(b, m["day"], m["work"])
+            if m.get("work") is not None and m["day"] >= s.START: s.count_work(b, m["day"], m["work"])
         those = {n: m for n, m in those.items() if m.get("given")}                 # one that names no sums at all is nothing more than that
         found = s.count(those)
         if found is None: return False
@@ -70,7 +70,7 @@ class Worlds(Money):
                 for end in ([e for e in ends[n] if e > was] if to == 0 else [was + x]):             # for our own ledger, one lot for each list that's new
                     y = (end - was) * paid[n][0] // paid[n][1]; b.coins -= y
                     if to == 0: s.lots[n, end] = [was, y, t, set()]; s.add(t, y); was = end
-                    elif to in s.boxes: s.boxes[to].coins += y; s.touch(s.boxes[to], t)
+                    elif to in s.before: s.boxes[to].coins += y; s.touch(s.boxes[to], t)
                     else: s.expired += y                         # that world has no box here anymore
         return True
     def message(s, n, height, day, given=None, knows=None, work=None, lists=None): return s.messages({n: dict(height=height, day=day, given=given or {}, lists=lists, knows=knows or {}, work=work)})
@@ -79,7 +79,7 @@ class Worlds(Money):
         """What's new in these messages, and how much of it can be paid? Returns None if the sums have to wait: somebody can't pay all that's new, and something on which his message builds isn't here."""
         new = {n: {to: g - s.boxes[n].given.get(to, 0) for to, g in m.get("given", {}).items() if g > s.boxes[n].given.get(to, 0)} for n, m in those.items()}
         paid = s.shared(new, {n: s.before[n][1] for n in those}); here = lambda k: max(s.before.get(k, (-1,))[0], those[k]["height"] if k in those else -1)
-        if any(k in s.boxes and here(k) < h for n, m in those.items() if paid[n][0] < paid[n][1] for k, h in m.get("knows", {}).items()): return None
+        if any(k in s.before and here(k) < h for n, m in those.items() if paid[n][0] < paid[n][1] for k, h in m.get("knows", {}).items()): return None
         return new, paid
 
     @staticmethod

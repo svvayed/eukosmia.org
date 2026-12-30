@@ -1,4 +1,5 @@
 {
+ "what": "Numbers to check a program against, for steps 1 to 10 of Part 3 of the Eukosmia Specification. 'out', 'new' and 'left' hold values of the formulas with the real numbers (by day, or by age), 'left_small' the same for tiny amounts ('amount,age'), and 'shares' what a day pays. 'small_story' is a story with the small numbers of 'small_rules'. Its blocks are counted from 1. 'finder' is the lock of whoever found the block (nobody's for the first one). 'named' holds the locks of all near misses and stale blocks that it names, together, and 'stale' says how many of them are stale blocks. 'contents' are its payments: 'spends' the places of the coins that go, 'worth' what each of them brings on that day, 'to_nobody' what comes to belong to nobody (such as the base fee), 'makes' the new coins, and 'places' the places that they get. 'after' is the whole state after the block. A day's pay still lies in 'wages' after its last block.",
  "rules": {
   "CAP": "110427941548649020598956093796432407239217743554726184882600387580788736",
   "BLOCK": 8589934592,

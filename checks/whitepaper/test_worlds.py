@@ -1,6 +1,6 @@
 """Tests for worlds_ref.py. (1) Beside a second model that works quite differently: it does nothing from day to day, works in exact fractions, and looks at an amount only when something happens to it. Each block's contents are also done once more in another order, and it makes no difference. (2) Made-up histories of three worlds, near and far, that hear from each other all the time and give each other coins, with messages that get lost: nobody who writes regularly ever loses anything, no box ever holds less than its world gives away, every gift that comes home is worth all of its amount if it's fetched in time, and every electron is accounted for after every block. Then the same without one part of the rule or another, to see that they're needed. (3) A world that sleeps for longer than a period, and wakes up, and whoever takes its gifts. And what if our ledger is gone one day? (4) The figures of the whitepaper on the pay of far miners.
 usage: python3 test_worlds.py [how many histories]
-Written by Claude, a model made by Anthropic (28 and 29 December 2026). No person has checked it yet."""
+Written by Claude, a model made by Anthropic (28 to 30 December 2026). No person has checked it yet."""
 import copy, math, multiprocessing, random, sys
 from fractions import Fraction as F
 from worlds_ref import *
@@ -62,11 +62,12 @@ def beside(seed, days=260):
                 does.append(("messages", those)); was = {(n, to): E.boxes[n].given.get(to, 0) for n, m in those.items() for to in m["given"]}
                 fresh = {n: {to: x - was[n, to] for to, x in m["given"].items() if x > was[n, to]} for n, m in those.items() if m["given"]}; part = S.parts(fresh, lay)
                 for n, m in those.items(): S.happens(n, t, day=m["day"])
-                if any(n in part and part[n] < 1 and k in S.box and h > max(E.before[k][0] if k in E.before else -1, those[k]["height"] if k in those and those[k]["given"] else -1) for n, m in those.items() for k, h in m["knows"].items()): waits += 1; continue
+                if any(n in part and part[n] < 1 and k in E.before and h > max(E.before[k][0], those[k]["height"] if k in those and those[k]["given"] else -1) for n, m in those.items() for k, h in m["knows"].items()): waits += 1; continue
                 for n, x in sorted(fresh.items()):
                     for to, v in sorted(x.items()):
                         y = v * part[n]; S.happens(n, t, -y, renews=False)
-                        if to: S.happens(to, t, y)
+                        if to in E.before: S.happens(to, t, y)
+                        elif to: pass                                # a box that was opened in this very block gets nothing
                         else:
                             start = was[n, 0]
                             for end in [e for e in those[n]["lists"] if e > start]: S.home[n, end] = ((end - start) * part[n], t); a = r.randint(start, end - 1); back.append((t + r.randint(0, 2 * P + 3), n, a, r.randint(1, end - a), end, start, i)); start = end
