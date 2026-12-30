@@ -118,6 +118,10 @@ main[hidden]{display:none}
 <p class="meta">Python 3 with NumPy and pandas, a few seconds</p>
 <p>It rebuilds the stock of bitcoins by the day on which each last moved, and counts how many of those that had lain still for a year, two years and so on moved within the next one. It needs four files of <a href="https://github.com/diegorllanos/open-bitcoin-metrics">Open Bitcoin Metrics</a>, which are free.</p>
 <p><a href="silent_bitcoins.py">The program</a>, and <a href="silent_bitcoins.txt">what it prints</a></p></article>
+<article class="paper"><h3>How long should a block take?</h3>
+<p class="meta">Python 3 with NumPy, two minutes. It needs simulation_checks.py beside it</p>
+<p>Quick blocks bring a payment onto the chain sooner, but more of them lose their race against another one. The program compares seven block times, from 0.76 to 48 seconds, on a quick, a middling and a slow network, against somebody with 30%, 40% or 45% of the hash power. Six seconds is the shortest with which a large payment gets safe in all nine cases. The program also shows why the puzzle has to go by blocks, and not by minutes, if another world chooses another pace.</p>
+<p><a href="block_time.py">The program</a>, and <a href="block_time.txt">what it prints</a></p></article>
 <article class="paper"><h3>How the dormancy period limits trade between stars</h3>
 <p class="meta">Python 3, no packages, a few seconds</p>
 <p>For periods from 13 to 103 years: how far apart two stars can deal, and how many of the star systems around us hang together. It needs <a href="https://gruze.org/10pc/">the catalog of everything known within 33 light-years</a>, which is free.</p>
@@ -128,8 +132,8 @@ main[hidden]{display:none}
 <p><a href="new_coins.py">The program</a>, and <a href="new_coins.txt">what it prints</a></p></article>
 <article class="paper"><h3>Does a tree or a network of worlds hold together better?</h3>
 <p class="meta">Python 3 with NumPy and SciPy, a few seconds</p>
-<p>A hundred thousand worlds lie at random in space, and some of their ledgers fail. In a tree, each world is connected to the one that founded it. In a network, each is connected to its nearest neighbors. The program counts how many of the others a typical world can still reach. When one ledger in ten has failed, every tree lies in pieces. A network in which everybody has six neighbors holds together even after half of them have failed.</p>
-<p><a href="network_of_worlds.py">The program</a>, and <a href="network_of_worlds.txt">what it prints</a></p></article>
+<p>A hundred thousand worlds lie at random in space, and some of their ledgers fail. In a tree, each world is connected to the one that founded it. In a network, each is connected to its nearest neighbors. The program counts how many of the others a typical world can still reach. When one ledger in ten has failed, every tree lies in pieces. A network in which everybody has six neighbors holds together even after half of them have failed. The program then does the same with the real map of the 268 star systems around us, which stands in the whitepaper. No connection is longer than 26 light-years.</p>
+<p><a href="network_of_worlds.py">The program</a>, <a href="stars_within_33_light_years.csv">the places of the stars</a>, and <a href="network_of_worlds.txt">what it prints</a></p></article>
 <article class="paper"><h3>Boxes for other worlds, and the way home</h3>
 <p class="meta">Python 3, no packages, half a minute</p>
 <p>Coins that go to another world are crossed off here, and a box on the ledger that they left notes how many may still come back. That box ages like a coin, but what runs out in it pays nobody. The program plays this by the rules of the Specification: worlds at every distance, somebody who makes up a hundred worlds to keep his coins awake, worlds whose messages get lost on their way, one in between that dies out, and others whose messages are kept out. It also counts how many worlds would lie between us and a far one, and how many star systems lie within one step. Only for that last count does it need <a href="https://gruze.org/10pc/">the catalog of everything known within 33 light-years</a>, which is free.</p>

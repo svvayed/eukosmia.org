@@ -1,0 +1,27 @@
+1. How many blocks go stale?
+seconds for a block                                      0.76     1.51     3.02     6.05    12.10    24.19    48.38
+the typical miner hears of a block after 0.25 s         25.2%    15.1%     8.6%     4.9%     2.9%     1.9%     1.3%
+the typical miner hears of a block after 0.50 s         38.8%    25.2%    15.1%     8.6%     4.9%     2.9%     1.9%
+the typical miner hears of a block after 1.00 s         53.6%    38.8%    25.2%    15.1%     8.6%     4.9%     2.9%
+
+2. How long until a payment of a millionth of all the money in use is safe, in minutes? (In brackets: after how many blocks. "no": not within 1,024 blocks)
+seconds for a block                               0.76          1.51          3.02          6.05         12.10         24.19         48.38
+against 30%, a delay of 0.25 s                1.4 (81)      1.7 (58)      2.6 (47)      4.3 (41)      7.3 (35)     12.7 (31)     22.1 (27)
+against 30%, a delay of 0.50 s               2.7 (132)      2.5 (74)      3.1 (53)      4.7 (43)      7.6 (36)     12.9 (31)     22.2 (27)
+against 30%, a delay of 1.00 s              11.2 (413)     4.9 (119)      4.5 (67)      5.7 (48)      8.6 (39)     13.6 (32)     23.3 (28)
+against 40%, a delay of 0.25 s               7.9 (468)     7.2 (244)     9.5 (173)    14.5 (137)    23.5 (113)     38.6 (94)     63.8 (78)
+against 40%, a delay of 0.50 s                      no    13.9 (412)    12.8 (216)    16.8 (152)    25.0 (118)     39.9 (96)     64.9 (79)
+against 40%, a delay of 1.00 s                      no            no    24.1 (358)    22.3 (188)    28.9 (131)    42.8 (101)     66.5 (80)
+against 45%, a delay of 0.25 s                      no            no    33.0 (598)    43.9 (414)    65.2 (314)   100.2 (244)   155.3 (190)
+against 45%, a delay of 0.50 s                      no            no    55.3 (931)    54.9 (498)    72.1 (340)   105.5 (254)   159.4 (194)
+against 45%, a delay of 1.00 s                      no            no            no    89.7 (755)    89.4 (405)   116.2 (274)   167.0 (201)
+at worst, times the best of the seven               no            no            no           3.2           5.3           9.3          16.2
+So 6.05 seconds is the shortest of them with which the payment gets safe in all nine cases.
+
+3. The puzzle on a world whose blocks take longer than ours. If it gets easier by half for every 52 minutes that the chain is behind, as many blocks fit into that time as the first column says:
+   512.000 blocks, as on Earth, with blocks of 6 seconds:   the puzzle swings by   3% as a rule, and the time between two blocks by 100% of its mean
+    16.000 blocks, with blocks of 3 minutes:                the puzzle swings by  16% as a rule, and the time between two blocks by 98% of its mean
+     4.000 blocks, of 13 minutes:                           the puzzle swings by  34% as a rule, and the time between two blocks by 93% of its mean
+     1.000 blocks, of 52 minutes:                           the puzzle swings by  77% as a rule, and the time between two blocks by 78% of its mean
+     0.125 blocks, of 7 hours, a quarter of a day:          the puzzle swings by 244% as a rule, and the time between two blocks by 31% of its mean
+   If it counts 512 blocks' time instead, every world is like the first line. And because the time between two blocks counts for at most two days (rule 7.2), the clock of a world runs slow by 25.3% with blocks of a whole day, by 2.0% with half a day, and by 0.01% with a quarter.

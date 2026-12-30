@@ -80,18 +80,19 @@ def middle(values, weights):                 # the weighted median
         run += w
         if run >= total / 2: return v
 
-def race(seed, contents, blocks=60000):
+def race(seed, contents, blocks=60000, power=1.0):
     """HOW OFTEN DO TWO BLOCKS MEET?
     It shows how many blocks have another one beside them for a moment, and how many end up dropped, because only one of the two can stay.
     Blocks are found at random moments, six seconds apart on average. Everybody is honest and works on the longest chain that it knows, and on the one it
     knew first if two are equally long. `contents`: how long the typical miner takes to fetch and check a block, as a share of the time between blocks. (Our
-    rule aims at a twentieth, for a block whose payments nobody has seen before. Most payments make the rounds before the block does, and then it's less.)
+    rule aims at a twentieth, for a block whose payments nobody has seen before. Most payments make the rounds before the block does, and then it's less.) `power`: the part
+    of the hash power that takes part.
     Assumes: the network above, which is invented. Leaves out: blocks of different size."""
     rnd = random.Random(seed); size, far, slow = network(rnd); n = len(size); cum = []; run = 0.0
     for s in size: run += s; cum.append(run)
     when, who, parent, height = [0.0], [0], [-1], [0]; t = 0.0; met = [False]
     for b in range(1, blocks):
-        t += rnd.expovariate(1 / BLOCK); j = rnd.choices(range(n), cum_weights=cum)[0]; best = 0; since = -1.0
+        t += rnd.expovariate(power / BLOCK); j = rnd.choices(range(n), cum_weights=cum)[0]; best = 0; since = -1.0
         for q in range(max(0, b - 25), b):   # which of the newest blocks does this miner know, and which is the one to build on?
             known = when[q] if who[q] == j else when[q] + (far[who[q]] + far[j]) / 2 + contents * BLOCK * slow[j]
             if known <= t and (since < 0 or height[q] > height[best] or (height[q] == height[best] and known < since)): best, since = q, known
@@ -118,7 +119,8 @@ def surplus(b, V, z, paid=1, more=0.01, head=50, tail=160, below=45, above=70):
     block that it looks for costs what honest mining would have earned. If it wins, its blocks are paid like any others, and if it loses, only the
     first `paid` of them. (One, because near misses that it found while it was still working on the public chain count as usual.) Returns what one try earns beyond honest mining and `more` (1%) on top. The payment is safe once that's not above nothing.
     (The last four numbers say how far the program looks ahead. Larger ones change nothing.)
-    Assumes: a stale block counts when the difficulty is set, so every block that anybody finds moves the schedule on by one step.
+    Assumes: a stale block counts when the difficulty is set, so every block that anybody finds moves the schedule on by one step. (The others lose some of their blocks in races against
+    each other, and he loses none against himself. So `b` is his share of the blocks that count, which is a little more than his share of the hash power.)
     Leaves out: somebody who rents more than half of the hash power. Against that no wait of minutes helps, as the paper says."""
     cost = b * (1 + more); a = 1 - b; no = -1e300
     back = [min(n, paid) for n in range(2 * (z + head + tail + above) + 10)]
@@ -146,17 +148,18 @@ def surplus(b, V, z, paid=1, more=0.01, head=50, tail=160, below=45, above=70):
     return b * val[0][1] + a * val[1][0] - cost
 
 def part_wait(share=0.40):
+    lost = sum(race(seed, 0.005, power=1 - share)[1] for seed in range(8)) / 8; counts = share / (share + (1 - share) * (1 - lost))      # nine in ten payments have made the rounds before their block does
     def blocks(sum_of_money):                # its worth in blocks' pay, if miners earn 0.13% of the money in use a year
         V = sum_of_money / (0.0013 * BLOCK / YEAR); lo, hi = 0, 240
         while hi - lo > 1:
             mid = (lo + hi) // 2
-            if surplus(share, V, mid) > 1e-9: lo = mid
+            if surplus(counts, V, mid) > 1e-9: lo = mid
             else: hi = mid
         return hi
     a, b = blocks(1e-6), blocks(1e-5)
-    show("Specification, Part 7", "after some 120 blocks it hardly pays to reverse a payment of a millionth of the money in use, for somebody with 40% of the hash power, and ten times as much takes some 55 more",
+    show("Specification, Part 7", "after some 140 blocks it hardly pays to reverse a payment of a millionth of the money in use, for somebody with 40% of the hash power, and ten times as much takes some 60 more",
          "after %d blocks, or %.0f minutes at the usual pace, and %d more" % (a, a * BLOCK / 60, b - a))
-    show("Specification, Part 7", "a tenth of that takes 50 blocks fewer, and a thousandth of it only 13 in all",
+    show("Specification, Part 7", "a tenth of that takes 60 blocks fewer, and a thousandth of it only 14 in all",
          "%d fewer, and %d in all" % (a - blocks(1e-7), blocks(1e-9)))
     COINS, DOLLARS, PAID = 20.05e6, 49000, 3.14              # Bitcoin at the end of December 2026: its coins, the price of one, and what a block brings its finder, in coins (mempool.space)
     def bitcoin(dollars):                    # the same question for Bitcoin, where a block that loses its race brings nothing
@@ -166,7 +169,7 @@ def part_wait(share=0.40):
             if surplus(share, dollars / (PAID * DOLLARS), mid, 0) > 1e-9: lo = mid
             else: hi = mid
         return hi
-    show("Appendix B, Table B3", "a cent, $10, $1,000, $100,000 and $1 million are safe after 1, 2, 13, 71 and 121 blocks with ours, if all our coins are worth as much as Bitcoin's, and after 1, 1, 1, 2 and 7 with Bitcoin",
+    show("Appendix B, Table B3", "a cent, $10, $1,000, $100,000 and $1 million are safe after 1, 2, 14, 79 and 137 blocks with ours, if all our coins are worth as much as Bitcoin's, and after 1, 1, 1, 2 and 7 with Bitcoin",
          ", ".join("%d" % blocks(x / (COINS * DOLLARS)) for x in (0.01, 10, 1e3, 1e5, 1e6)) + "; " + ", ".join("%d" % bitcoin(x) for x in (0.01, 10, 1e3, 1e5, 1e6)))
 
 
@@ -243,8 +246,8 @@ def sizes(seed, cheats=0.0, say="late", by="middle"):
 def part_sizes(networks=101):
     def typical(*x): r = sorted(sizes(s, *x) for s in range(networks)); return r[networks // 2], r[networks // 20], r[-1 - networks // 20]
     words = lambda share: "%.2f of the right size if they always say late (%.2f to %.2f on nine networks in ten), %.2f if early (%.2f to %.2f)" % (*typical(share, "late"), *typical(share, "early"))
-    show("Section 14", "cheats with a tenth of the hash power could change the size of blocks by about a tenth", words(0.10) + ". If the size went by how many near misses come too late, always saying late would bring it down to %.2f" % typical(0.10, "late", "share")[0])
-    show("Section 14", "with 40% of the hash power, cheats could double or halve the size of blocks", words(0.40))
+    show("Appendix B, on section 7", "cheats with a tenth of the hash power could change the size of blocks by about a tenth", words(0.10) + ". If the size went by how many near misses come too late, always saying late would bring it down to %.2f" % typical(0.10, "late", "share")[0])
+    show("Appendix B, on section 7", "with 40% of the hash power, cheats could double or halve the size of blocks", words(0.40))
 
 
 # ======================================================================================================== 6. lines

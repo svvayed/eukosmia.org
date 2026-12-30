@@ -5,6 +5,7 @@ a tree, nearest neighbors        97%     64%    0.1%   0.04%   0.01%   0.01%   0
 a tree, longest steps          99.2%     84%    0.4%   0.07%   0.02%   0.01%   0.01%   0.01%   0.00%
 a network, 3 neighbors each    99.9%   99.8%   99.7%   99.0%     95%     77%   0.02%   0.01%   0.01%
 a network, 4 neighbors each     100%    100%    100%   99.9%   99.5%     97%    0.1%   0.02%   0.01%
-a network, 6 neighbors each     100%    100%    100%    100%    100%   99.9%     96%     74%   0.04%
-a network, 8 neighbors each     100%    100%    100%    100%    100%    100%   99.3%     96%     59%
-Figure 5, a small map of 120 worlds, twelve of them with a failed ledger: 47 others are cut off from Earth in the tree, and 0 in the network
+a network, 6 neighbors each     100%    100%    100%    100%    100%   99.9%     96%     73%   0.04%
+a network, 8 neighbors each     100%    100%    100%    100%    100%    100%   99.2%     96%     55%
+Figure 5, the real map: 268 star systems within 33 light-years, 27 of them with a failed ledger. The longest connection is 13.0 light-years in the tree, and 16.3 in the network (which has 988 of them)
+In the usual one of 1,000 draws, 103 others are cut off from Earth in the tree (in the middle half of the draws, 80 to 126), and 0 in the network (4 at most). The picture shows draw 34

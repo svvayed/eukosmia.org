@@ -1,9 +1,9 @@
 pay: done in 0 seconds
-rivals: done in 10 seconds
-wait: done in 21 seconds
-worlds: done in 4 seconds
+rivals: done in 9 seconds
+wait: done in 22 seconds
+worlds: done in 3 seconds
 sizes: done in 1 seconds
-lines: done in 45 seconds
+lines: done in 33 seconds
 
 Section 6 says: in the long run the miners earn what gets lost (0.13% of the coins in use a year, and the fees), and on the way there their pay never falls below that.
     Here: 7.2% in year 10, 0.75% in year 50, 0.188% in year 200, 0.135% in year 10,000, and never less.
@@ -23,22 +23,22 @@ Section 7 says: about one block in twenty-five goes stale while blocks are nearl
 Section 7 says: at most one in six goes stale once blocks are as full as the rules aim at.
     Here: 10.0%, or one in 10, if nobody has seen their payments before (19.5% have another beside them for a moment), and 4.8%, or one in 21, if nine in ten have made the rounds already.
 
-Specification, Part 7 says: after some 120 blocks it hardly pays to reverse a payment of a millionth of the money in use, for somebody with 40% of the hash power, and ten times as much takes some 55 more.
-    Here: after 121 blocks, or 12 minutes at the usual pace, and 54 more.
+Specification, Part 7 says: after some 140 blocks it hardly pays to reverse a payment of a millionth of the money in use, for somebody with 40% of the hash power, and ten times as much takes some 60 more.
+    Here: after 136 blocks, or 14 minutes at the usual pace, and 63 more.
 
-Specification, Part 7 says: a tenth of that takes 50 blocks fewer, and a thousandth of it only 13 in all.
-    Here: 50 fewer, and 13 in all.
+Specification, Part 7 says: a tenth of that takes 60 blocks fewer, and a thousandth of it only 14 in all.
+    Here: 57 fewer, and 14 in all.
 
-Appendix B, Table B3 says: a cent, $10, $1,000, $100,000 and $1 million are safe after 1, 2, 13, 71 and 121 blocks with ours, if all our coins are worth as much as Bitcoin's, and after 1, 1, 1, 2 and 7 with Bitcoin.
-    Here: 1, 2, 13, 71, 121; 1, 1, 1, 2, 7.
+Appendix B, Table B3 says: a cent, $10, $1,000, $100,000 and $1 million are safe after 1, 2, 14, 79 and 137 blocks with ours, if all our coins are worth as much as Bitcoin's, and after 1, 1, 1, 2 and 7 with Bitcoin.
+    Here: 1, 2, 14, 79, 137; 1, 1, 1, 2, 7.
 
 Appendix B, on section 9 says: if two worlds that mine equally share a chain, a payment takes about ten crossings of the light.
     Here: 10 with a block every 0.5 crossings, 12 with a block every 1 crossings, 17 with a block every 2 crossings. If one world has nine tenths of the hash power: 5 there and 8 on the other, whose miners win 0.23 of what their work deserves.
 
-Section 14 says: cheats with a tenth of the hash power could change the size of blocks by about a tenth.
+Appendix B, on section 7 says: cheats with a tenth of the hash power could change the size of blocks by about a tenth.
     Here: 0.89 of the right size if they always say late (0.80 to 1.00 on nine networks in ten), 1.10 if early (1.00 to 1.25). If the size went by how many near misses come too late, always saying late would bring it down to 0.00.
 
-Section 14 says: with 40% of the hash power, cheats could double or halve the size of blocks.
+Appendix B, on section 7 says: with 40% of the hash power, cheats could double or halve the size of blocks.
     Here: 0.47 of the right size if they always say late (0.33 to 0.63 on nine networks in ten), 2.10 if early (1.58 to 3.04).
 
 Section 7 and Appendix B says: with the internet lines that homes have today, the chain could carry between 5 and 11 payments a second, and with two gigabits a second some 180.

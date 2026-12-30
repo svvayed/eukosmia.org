@@ -17,11 +17,10 @@ B     | of those, new in that year: 100, 48, 17, 7.4, 1.9, 0.7, 0.2%            
 B     | whoever holds coins from the tenth year to the sixtieth gives up 1.8% of their share a year, on average | 1.81%
 B     | with 13, 26 or 51 years in the formula: 1.3, 1.8 and 2.4%, and on Bitcoin's schedule 0.4%          | 1.26%, 1.81%, 2.36%, 0.41%
 B     | after ten years, with 13, 26 or 51 years: 45, 30 and 18% are out, and 81% on Bitcoin's schedule    | 45.1%, 29.7%, 18.3%, 81.2%
-11    | from the first anniversary to the tenth, our supply grows to 7.5 times its size, and Bitcoin's grew to 10.6 times | 7.48 and 10.6 times
 11    | at the age that Bitcoin has today, ours still grows by 3.5% a year, and Bitcoin's by 0.8%          | 3.5% (year 18) and 0.8%
-13    | two years of mining alone would bring some eight and a half billion coins, 7.7% of all that there will ever be | 8.46 billion, 7.7%
+12    | in the first two years, some eight and a half billion coins come out, 7.7% of all that there will ever be | 8.46 billion, 7.7%
 6     | ten years late, 15% is gone, twenty years late 60%                                                 | 15.1%, 60.5%
-6     | five years late, 96% is left, and 51 years after its last payment the coin is gone                 | 96.2%, 51.4 years
+6     | one year late, 0.15% is gone, after 2.6 years 1%, after 8.1 years 10%, and after 18.2 years half (Figure 2). 51 years after its last payment the coin is gone | 0.15%, 1.0%, 9.9%, 50.1%, 51.4 years
 6     | until the last coin is lost: more than 100,000 years (if one in a thousand gets lost every year)   | 163583 years
 B     | with 13 years, whoever forgets a wallet for twenty would lose almost a third of it                 | 30.8% (and 0% with 26)
 6     | whoever is away for 51 years loses some 7% of their share to a tail that pays the miners the same (0.14% a year), and all of it to decay | 6.8% and 100.0%
@@ -58,12 +57,12 @@ B     | a young ledger lacks less than $16 for every $1,000 that comes, once. (I
 7     | 1,024 blocks are an hour and three quarters                                                        | 103.2 minutes
 B     | to out-mine all of Bitcoin's miners for that long costs about $1.6 million, at some $49,000 a bitcoin | $1.59 million
 B     | at the same age and the same worth, it would be four times as much on our chain                    | 4.0 times
-11    | at Bitcoin's age and worth, ours could use up to four times as much electricity, if its miners spend as large a part of their pay on it | 4.0 times
-11    | in the long run it would be less than a fifth of what Bitcoin uses today                           | 16%
+B 11  | at Bitcoin's age and worth, ours could use up to four times as much electricity, if its miners spend as large a part of their pay on it | 4.0 times
+B 11  | in the long run it would be less than a fifth of what Bitcoin uses today                           | 16%
 2     | all of Earth's cashless payments: some 62,000 a second                                             | 62235
 4, 8  | signatures are 40 to 120 times as large as Bitcoin's 64 bytes, and the second kind takes about a third of the first | 39 or 44, and 123 times; 32% or 36%
 9     | between 60 and 440 blocks follow before Mars can answer                                            | 60, 442
-9     | a small sum gets to Mars in about 26 minutes on average, and to Pluto in five hours (Figure 4)     | 26 minutes, 5.3 hours
+9     | a small sum gets to Mars in about 28 minutes on average, and to Pluto in five hours (Figure 4)     | 28 minutes, 5.3 hours
 9     | from the nearest star beyond the Sun (4.25 light-years), an answer takes more than eight years     | 8.5 years
 9     | deals reach no farther than 13 light-years, and heartbeats 26                                      | 12.9 and 25.7
 9     | twice the reach covers eight times as many stars                                                   | 8
@@ -73,7 +72,8 @@ B     | with half of the miners of a shared chain on Pluto, a payment takes ten 
 Not done again here:
  - from bigger simulations of ours (simulation_checks.py): how many blocks go stale, how many payments a second the chain could carry with the internet
    lines that homes have today, how long to wait until a payment is safe (7, Table B3), what a slow line costs a miner, that two worlds whose miners share a
-   chain need about ten crossings of the light (B), and how far cheats could move the size of blocks (14)
+   chain need about ten crossings of the light (B), and how far cheats could move the size of blocks (B)
+ - from another simulation (block_time.py): why a block comes every six seconds (4, S)
  - from public data (silent_bitcoins.py): how long bitcoins stay silent before they move (6)
  - from a catalog of stars (star_network.py): how many star systems hang together at 6 and at 13 light-years (6, Table 4)
  - from programs of their own: what miners on other worlds earn from new coins (new_coins.py: 9, B), boxes and heartbeats (boxes.py: 9),

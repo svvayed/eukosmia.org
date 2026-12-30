@@ -57,6 +57,7 @@ def say(what, a):
           % (what, len(a), d[0], t[0], t[1], n[0], n[1], 100 * sum(x[4] < x[3] for x in a) / len(a)))
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2: sys.exit("Usage: python3 near_witnesses.py The10pcSample_v2.csv. That is the list of all known stars within 10 parsecs, free at https://gruze.org/10pc/. Save it in this folder.")
     S = systems(sys.argv[1]); print("%d star systems within 32.6 light-years, %d of them within %.1f" % (len(S), sum(math.hypot(*p) <= T for p in S), T))
     for names, enough in ((4, 3), (7, 5)):
         print("\n%d of %d" % (enough, names)); a = waits(S, T, names, enough); say("Every one of these is inhabited, pairs within 25.7", a)

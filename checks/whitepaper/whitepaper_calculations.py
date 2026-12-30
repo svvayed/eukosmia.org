@@ -55,14 +55,13 @@ show("B",  "whoever holds coins from the tenth year to the sixtieth gives up %s 
 show("B",  "with 13, 26 or 51 years in the formula: 1.3, 1.8 and 2.4%, and on Bitcoin's schedule 0.4%", ", ".join(pct(gives(lambda t, h=h: out(t, h)), 2) for h in (T / 2, T, 2 * T)) + ", " + pct(gives(bitcoin_out), 2))
 show("B",  "after ten years, with 13, 26 or 51 years: 45, 30 and 18% are out, and 81% on Bitcoin's schedule", ", ".join(pct(out(10, h)) for h in (T / 2, T, 2 * T)) + ", " + pct(bitcoin_out(10)))
 MINED = (1646900, 17461305)                   # bitcoins that were out on 3 January 2010 and on 3 January 2019, by the chain itself (blockchair.com)
-show("11", "from the first anniversary to the tenth, our supply grows to %s times its size, and Bitcoin's grew to 10.6 times" % W["grow"], "%.2f and %.1f times" % (out(10) / out(1), MINED[1] / MINED[0]))
 show("11", "at the age that Bitcoin has today, ours still grows by %s a year, and Bitcoin's by 0.8%%" % W["age"], "%s (year 18) and %s" % (pct(out(18) / out(17) - 1), pct(52582 * 3.125 / 20.05e6)))
-show("13", "two years of mining alone would bring some %s billion coins, 7.7%% of all that there will ever be" % W["two"], "%.2f billion, %s" % (out(2) * 2**236 / 1e69, pct(out(2))))
+show("12", "in the first two years, some %s billion coins come out, 7.7%% of all that there will ever be" % W["two"], "%.2f billion, %s" % (out(2) * 2**236 / 1e69, pct(out(2))))
 
 # ---------------------------------------------------------------- decay (section 6, Figure 2, Table 4)
 def left(late, term=T): return 1 - min(max(late, 0) / term, 1)**2      # what is left of a coin that is so many years late
 show("6",  "ten years late, 15% is gone, twenty years late 60%", ", ".join(pct(1 - left(x)) for x in (10, 20)))
-show("6",  "five years late, 96% is left, and 51 years after its last payment the coin is gone", "%s, %.1f years" % (pct(left(5)), 2 * T))
+show("6",  "one year late, 0.15% is gone, after 2.6 years 1%, after 8.1 years 10%, and after 18.2 years half (Figure 2). 51 years after its last payment the coin is gone", "%s, %s, %s, %s, %.1f years" % (pct(1 - left(1), 2), pct(1 - left(2.6)), pct(1 - left(8.1)), pct(1 - left(18.2)), 2 * T))
 show("6",  "until the last coin is lost: more than 100,000 years (if one in a thousand gets lost every year)", "%.0f years" % (math.log(2**236) / 0.001))
 TERMS = (T / 2, T, 2 * T, 4 * T)
 show("B",  "with 13 years, whoever forgets a wallet for twenty would lose almost a third of it", "%s (and %s with 26)" % (pct(1 - left(20 - T / 2, T / 2)), pct(1 - left(20 - T), 0)))
@@ -176,9 +175,9 @@ show("7",  "1,024 blocks are an hour and three quarters", "%.1f minutes" % (HOUR
 show("B",  "to out-mine all of Bitcoin's miners for that long costs about $1.6 million, at some $49,000 a bitcoin", "$%.2f million" % (BITCOIN * COINS * 49000 / 365.25 / 24 * HOURS / 1e6))
 show("B",  "at the same age and the same worth, it would be %s times as much on our chain" % W["five"], "%.1f times" % (at(fine, 17.99)[1] / BITCOIN))
 
-# ---------------------------------------------------------------- electricity (section 11)
-show("11", "at Bitcoin's age and worth, ours could use up to %s times as much electricity, if its miners spend as large a part of their pay on it" % W["watts"], "%.1f times" % (at(fine, 17.99)[1] / BITCOIN))
-show("11", "in the long run it would be less than a fifth of what Bitcoin uses today", pct(full[-1][1] / BITCOIN, 0))
+# ---------------------------------------------------------------- electricity (Appendix B, on section 11)
+show("B 11", "at Bitcoin's age and worth, ours could use up to %s times as much electricity, if its miners spend as large a part of their pay on it" % W["watts"], "%.1f times" % (at(fine, 17.99)[1] / BITCOIN))
+show("B 11", "in the long run it would be less than a fifth of what Bitcoin uses today", pct(full[-1][1] / BITCOIN, 0))
 
 # ---------------------------------------------------------------- sizes (sections 2, 4, 8 and 11)
 PAYMENTS = 1964e9 / YEAR                      # payments without cash a second on Earth in 2025 (Capgemini)
@@ -190,9 +189,9 @@ show("4, 8", "signatures are 40 to 120 times as large as Bitcoin's 64 bytes, and
 light = lambda km: km / (C / 1000) / 60       # minutes
 MARS  = [54.6e6, 257e6, 401e6]                # kilometers: nearest, on average, farthest
 PLUTO = 5.06 * 60                             # minutes of light, December 2026
-SMALL = 120 * BLOCK / 60                      # minutes until a small payment is safe while the currency is small (Table B3)
+SMALL = 140 * BLOCK / 60                      # minutes until a small payment is safe while the currency is small (Table B3)
 show("9",  "between 60 and 440 blocks follow before Mars can answer", ", ".join("%.0f" % (2 * light(km) * 60 / BLOCK) for km in (MARS[0], MARS[2])))
-show("9",  "a small sum gets to Mars in about 26 minutes on average, and to Pluto in five hours (Figure 4)", "%.0f minutes, %.1f hours" % (SMALL + light(MARS[1]), (SMALL + PLUTO) / 60))
+show("9",  "a small sum gets to Mars in about 28 minutes on average, and to Pluto in five hours (Figure 4)", "%.0f minutes, %.1f hours" % (SMALL + light(MARS[1]), (SMALL + PLUTO) / 60))
 show("9",  "from the nearest star beyond the Sun (4.25 light-years), an answer takes more than eight years", "%.1f years" % (2 * 4.2465))
 show("9",  "deals reach no farther than 13 light-years, and heartbeats 26", "%.1f and %.1f" % (T / 2, T))
 show("9",  "twice the reach covers eight times as many stars", "%d" % 2**3)
@@ -207,7 +206,8 @@ print("""
 Not done again here:
  - from bigger simulations of ours (simulation_checks.py): how many blocks go stale, how many payments a second the chain could carry with the internet
    lines that homes have today, how long to wait until a payment is safe (7, Table B3), what a slow line costs a miner, that two worlds whose miners share a
-   chain need about ten crossings of the light (B), and how far cheats could move the size of blocks (14)
+   chain need about ten crossings of the light (B), and how far cheats could move the size of blocks (B)
+ - from another simulation (block_time.py): why a block comes every six seconds (4, S)
  - from public data (silent_bitcoins.py): how long bitcoins stay silent before they move (6)
  - from a catalog of stars (star_network.py): how many star systems hang together at 6 and at 13 light-years (6, Table 4)
  - from programs of their own: what miners on other worlds earn from new coins (new_coins.py: 9, B), boxes and heartbeats (boxes.py: 9),
