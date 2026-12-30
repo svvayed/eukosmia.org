@@ -1,6 +1,6 @@
 """Makes `numbers_worlds.json`: a story with small numbers in which everything happens that steps 11 to 22 in Part 3 of the Eukosmia Specification speak of, with the whole state after each block. Whoever writes a program from the text can hold it against this.
 Some payments in it break one rule each, and don't count. A program that never refuses anything would play a story without them just as well.
-    python3 story_worlds.py 12436        begins the search with that number, and finds a story there (without a number, it takes a minute or two)
+    python3 story_worlds.py 10975 70     makes the story: the first half by the luck of one number, the second by that of the other (with one number or none, it looks for another story, which can take more than an hour)
 Written by Claude, a model made by Anthropic (28 and 29 December 2026). No person has checked it yet."""
 import json, random, sys
 from fractions import Fraction
@@ -11,6 +11,14 @@ def state(E):
     return dict(clock=E.clock, coins={str(k): list(c) for k, c in sorted(E.coins.items())}, idle={str(d): x for d, x in sorted(E.idle.items()) if x}, dust=E.dust, prizes=E.prizes, wages=E.wages, expired=E.expired,
                 boxes={str(n): dict(date=b.date, named=b.named, coins=b.coins, into=b.into, given={str(m): x for m, x in sorted(b.given.items())}, height=b.height, work=b.work, work_day=b.work_day, booked=b.booked, least=b.least, room=b.room) for n, b in sorted(E.boxes.items())},
                 lots=[[n, l[0], end, l[1], l[2], sorted(l[3])] for (n, end), l in sorted(E.lots.items())], pay=E.pay[-1], done=E.done[-1])
+
+class Story(Worlds):                                             # step 14 read wrongly: as if a day's new coins made a box's time begin anew. Does it ever matter?
+    def __init__(s, rules): Worlds.__init__(s, rules); s.renewed, s.matters = {}, False
+    def begin_day(s, t):
+        lost = lambda b, d: s.older(b.coins, s.age(t - 1, d), s.age(t, d)); into = {n: b.into for n, b in s.boxes.items()}
+        s.matters |= any(lost(b, b.date) != lost(b, max(b.date, s.renewed.get(n, 0))) for n, b in s.boxes.items()); Worlds.begin_day(s, t)
+        for n, b in s.boxes.items():
+            if b.into > into[n]: s.renewed[n] = min(t, b.named + s.r.P)
 
 def by_turns(new, coins):                                        # step 16 read wrongly: those who fall short are worked out one after the other, and not all at once
     whole = {n: sum(x.values()) for n, x in new.items()}; short = {}
@@ -23,9 +31,10 @@ def by_turns(new, coins):                                        # step 16 read 
         if not more: return {n: (short.get(n, whole[n]), whole[n]) for n in new}
         short.update({n: 0 for n in more})
 
-def tell(seed, blocks=96, hurry=False):
-    r = random.Random(seed); E = Worlds(Rules(**RULES)); E.START, E.WEEK, E.LONG = START, WEEK, LONG; story = []; seen = set(); home = []; fetched = []; hush = {}; gone_coins = {}
+def tell(seed, blocks=96, hurry=False, again=None):                # again: from block 48 on, go on with the luck of this number
+    r = random.Random(seed); E = Story(Rules(**RULES)); E.START, E.WEEK, E.LONG = START, WEEK, LONG; story = []; seen = set(); home = []; fetched = []; hush = {}; gone_coins = {}
     for i in range(blocks):
+        if i == 48 and again is not None: r.seed(again)
         if i == 24 and hurry and not EARLY <= seen: break        # these can only happen at the beginning, so don't go on without them
         does = []; first = E.places; newest = max(0, (E.clock - 1) // E.r.DAY)        # what comes onto the list with this block, yesterday's pay included, can't be spent in it (rule 2.2). And no message can name a day of which there is no block yet
         had = {n: (b.coins, b.date) for n, b in E.boxes.items()}
@@ -100,6 +109,7 @@ def tell(seed, blocks=96, hurry=False):
                     if not ok and all(E.boxes[k].height < x <= those[k]["height"] and not those[k]["given"] if k in those else k not in E.boxes or E.before[k][0] >= x for n, m in those.items() if m["given"] for k, x in m["knows"].items()): seen.add("sums that wait for those of a message that names none")
                     every = those; those = {n: m for n, m in every.items() if m["given"]}          # (one without sums is only a sign of life)
                     new = {n: {to: x - was[n][3].get(to, 0) for to, x in m["given"].items() if x > was[n][3].get(to, 0)} for n, m in those.items()}; paid = E.shared(new, {n: was[n][0][1] for n in those}); short = [n for n in those if paid[n][0] < paid[n][1]]
+                    if ok and E.shared(new, {n: had[n][0] for n in those}) != paid: seen.add("a day begins with this block, and it matters what a box has lost or got that morning")
                     if ok and by_turns(new, {n: was[n][0][1] for n in those}) != paid: seen.add("two that fall short, and it matters that both are worked out at once")
                     lacks = lambda n, k, x: k in E.boxes and x > E.before.get(k, (-1,))[0] and k not in those          # what would be missing if any message in the same payment did
                     if not ok and not any(lacks(n, k, x) for n in short for k, x in those[n]["knows"].items()): seen.add("a message that builds on a newer block than the one of which the message beside it speaks")
@@ -143,6 +153,7 @@ def tell(seed, blocks=96, hurry=False):
         boxes = set(E.boxes); lots = set(E.lots); swing = r.choice((1, 2, 5)) if i % 4 == 0 else swing; work = r.randint(10, 100) * swing; stale = int(r.random() < .15)
         E.block(stale=stale, finder="f", named=["a", "b"], contents=contents, work=work); assert E.check(), i
         if boxes - set(E.boxes): seen.add("a box leaves the list")
+        if E.matters: seen.add("a box runs out although new coins have come into it")
         if lots - set(E.lots): seen.add("a lot leaves the list")
         story.append(dict(block=i, work=work, stale=stale, does=does, then=state(E)))
     return story, seen
@@ -150,15 +161,17 @@ def tell(seed, blocks=96, hurry=False):
 WHAT = "A story with small numbers. Each block is found by the lock 'f' (the very first one, too, in this story), names one near miss each of the locks 'a' and 'b' (where 'stale' is 1, that of 'a' is the stale block), and holds the payments under 'does', in this order. 'messages' are those that come in one payment, and sums_count says whether their sums count. A payment with 'void' doesn't count at all, and says which rule it breaks. 'then' is the whole state after the block. spends_gift: [box, where it begins in that world's count, amount]. gives: [box, amount]. given: [receiver, sum]. lists: where the lists of gifts to our own ledger end. knows: [box, height]. lots: [box, from, to, what left the box for it, day, where the gifts begin that have been spent]. pay and done: up to the end of the last whole day."
 NUMBERS = dict(CAP=RULES["cap"], BLOCK=1, DAY=4, P=3, HALF=24, END=48, FINDER=20, PRIZE=16, BACK=8, START=START, SHARE=16, WEEK=WEEK, LONG=LONG)
 EVERYTHING = {"a gift from another world is spent", "a gift of which there was less in the box", "a gift that was fetched late", "sums that have to wait", "messages that need each other", "a message that builds on something that isn't here, and counts because the box can pay", "a box that can pay only because of what comes in with the same payment", "two that fall short in one payment", "a sum that is smaller than what has been booked", "something for a box that isn't there", "less in the box than was given", "straight from one world to another", "work is booked",
-              "a box that had begun to run out is heard from", "a message that is too old to keep the box whole", "a box leaves the list", "a lot leaves the list", "a message with more than one new list",
+              "a box that had begun to run out is heard from", "a message that is too old to keep the box whole", "a box runs out although new coins have come into it", "a day begins with this block, and it matters what a box has lost or got that morning", "a box leaves the list", "a lot leaves the list", "a message with more than one new list",
               "a message that names no sums", "sums that wait for those of a message that names none",
               "a box runs out for more than one day in a row", "a message that builds on a world whose box is gone, and doesn't wait for it", "a message that builds on a newer block than the one of which the message beside it speaks", "a list that has been booked before, beside a new one", "one falls short, and something is missing only for another message beside it", "the same work once more, on a later day", "less work than before, on a later day", "two that fall short, and it matters that both are worked out at once", "fewer than LONG days would have been cheaper", "LONG days that ended too early would have been cheaper", "work that is named too early, and doesn't count", "a message that builds on one that has come in with another payment of the same block",
               "2.2: a coin that comes onto the list with this very block", "2.2: a coin that has been spent before", "4.4: a payment that names a day that isn't over", "4.4: a payment that names a day too long ago", "a box that a payment opens on the last day on which it counts", "step 7: it makes more than it brings", "step 15: a box that isn't on the list", "step 17: a gift whose message has come with this very block", "step 17: a gift that has been fetched before",
               "step 16: a box that isn't on the list", "step 15: a box that another payment of this block has opened", "step 16: a box that has only been opened in this block", "step 16: a day later than today", "step 16: lines that don't grow", "step 16: a second message from the same world in this block", "a wrong message that spoils another one with it"}
 EARLY = {"work that is named too early, and doesn't count", "fewer than LONG days would have been cheaper"}
 if __name__ == "__main__":
-    for seed in range(int(sys.argv[1]) if len(sys.argv) > 1 else 0, 10**7):              # (python3 story_worlds.py SEED begins the search there)
-        story, seen = tell(seed, hurry=True)
-        if EVERYTHING <= seen: break
+    if len(sys.argv) > 2: seed = int(sys.argv[1]); story, seen = tell(seed, again=int(sys.argv[2])); assert EVERYTHING <= seen, EVERYTHING - seen
+    else:
+        for seed in range(int(sys.argv[1]) if len(sys.argv) > 1 else 0, 10**7):          # (python3 story_worlds.py SEED begins the search there)
+            story, seen = tell(seed, hurry=True)
+            if EVERYTHING <= seen: break
     json.dump(dict(what=WHAT, rules=NUMBERS, story=story), open("numbers_worlds.json", "w"), separators=(",", ":"))
     print("seed %d, %d blocks: %s" % (seed, len(story), "; ".join(sorted(seen))))
