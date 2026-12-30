@@ -2,7 +2,7 @@
 that the paper takes from them, and a second look at what it says of the miners' pay. (What a pot does for a small world is in new_coins.py.)
 
 Plain Python 3, no packages.
-    python3 simulation_checks.py             runs all six parts, one after the other, in less than a minute
+    python3 simulation_checks.py             runs all six parts, one after the other, in some two minutes
     python3 simulation_checks.py rivals      runs one of them: pay, rivals, wait, worlds, sizes or lines
 Each part says what it shows, what it assumes and what it leaves out. The paper's other figures are worked out in
 whitepaper_calculations.py. Free for anyone to use, copy and change.
@@ -334,8 +334,8 @@ def part_lines(networks=3):
     def mean(x, s, new): r = [goes_stale(Homes(*x[:2], seed=k), s * new) for k in range(networks)]; return [sum(a) / networks for a in zip(*r)]
     a, b = mean(kinds[0], size[0], 1), mean(kinds[1], size[1], 1); c, d = mean(kinds[0], size[0], 0.1), mean(kinds[1], size[1], 0.1)
     show("Section 7 and Appendix B", "with the internet lines that homes have today, the chain could carry between 5 and 11 payments a second, and with two gigabits a second some 180",
-         "blocks never aim at less than %.0f kilobytes, or %.1f payments a second. The miner in the middle names %.0f if his line sends 14 megabits a second (like Bitcoin's public nodes, Lopp 2023), and %.0f to %.0f, or %.1f to %.1f payments, if it sends 71 (like the world's homes, Ookla 2026), with one core and with eight, and %.0f payments a second with two gigabits and eight cores"
-         % (size[0] / 1024, rate(size[0]), names(*kinds[0]) / 1024, size[1] / 1024, size[2] / 1024, rate(size[1]), rate(size[2]), rate(names(2000, 8000, 8))))
+         "blocks never aim at less than %.0f kilobytes, or %.1f payments a second. The miner in the middle names %.0f if his line sends 14 megabits a second (like Bitcoin's public nodes, Lopp 2023), and %.0f to %.0f, or %.1f to %.1f payments, if it sends 71 (like the world's homes, Ookla 2026), with one core and with eight, and %.0f payments a second with two gigabits and eight cores. By rule 7.5, blocks grow until a quarter of all mining cannot follow. So the line in the middle of the homes sets the pace if half of all mining is done at home. If all of it is, the slowest quarter does, and it's %.1f to %.1f payments a second"
+         % (size[0] / 1024, rate(size[0]), names(*kinds[0]) / 1024, size[1] / 1024, size[2] / 1024, rate(size[1]), rate(size[2]), rate(names(2000, 8000, 8)), rate(256 * 1024), rate(names(71 * math.exp(-.6745 * .85), 142 * math.exp(-.6745 * .85), 8))))
     show("Section 7", "at most one block in six goes stale once blocks are as full as the rules aim at", "in this network, %s and %s on these two kinds of line if nobody has seen their payments before, and %s and %s if nine in ten have made the rounds (a home sent each block on %.1f times)"
          % (pct(a[0]), pct(b[0]), pct(c[0]), pct(d[0]), (a[1] + b[1]) / 2))
     show("Appendix B, on section 7", "races cost the quarter of the miners with the slowest lines at most 1% of their pay, and if only the finder of a block were paid, it would be twenty times as much",

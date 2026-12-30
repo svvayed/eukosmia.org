@@ -1,8 +1,8 @@
 """How many new coins may a block add to the list of unspent coins (rule 6.4 of the Eukosmia Specification)? Why a limit and a price of their own, and why 64 at first?
 Part 1. Payments with the shapes of real ones, from five of Bitcoin's blocks. Four rules side by side: a payment counts for its size, or for 4,096 bytes for each coin that it adds, whichever is more (one number for both); a limit of 64 with a price of its own, and each payment counts by itself; the same, but the block counts as a whole, so that what one payment takes off the list makes room for another (this is rule 6.4); and no limit at all.
 Part 2. Made-up payments, and limits from 16 to 128, each with the block counted as a whole. Payments to new owners need new coins. Wallets merge their coins when they pay, always or only when places on the list are dear.
-In both parts, more or less is asked for than fits, both prices follow rule 6.1, and whoever finds a block takes what offers the most beyond the two prices. Served is whoever gets in within some 20 minutes.
-usage: python3 coin_list.py [1 or 2]        (some three minutes. Python 3.8 or later, nothing to install)
+In both parts, more or less is asked for than fits, both prices follow rule 6.1, and whoever finds a block takes what offers the most beyond the two prices. Served is whoever gets in within some 20 minutes. It counts only once both prices have settled (from block 1,500 on in part 1, and 3,800 in part 2). Before that, blocks are fuller than they aim at, because a price has to climb first.
+usage: python3 coin_list.py [1 or 2]        (some ten minutes. Python 3.8 or later, nothing to install)
 Assumes: the short signature (2,440 bytes for a payment, 68 more for each coin that it spends and 96 for each that it makes), and invented numbers for what a payment is worth to people. Leaves out: channels and second layers, which need fewer payments on the chain.
 Written by Claude, a model made by Anthropic (30 December 2026). No person has checked it yet. Counting the block as a whole is how a proposal for Ethereum does it (EIP-8075, Elowsson, D'Amato and Silva 2025)."""
 import math, random, sys, time
@@ -27,7 +27,7 @@ def fill(offers, rule, limit):
     return bytes_, coins, inside
 def climb(s, used, dt): return max(0.0, s + used - dt)                              # rule 6.1, and once more for the list
 
-def real(shape, rule, load, blocks=1300, warm=200, seed=1):
+def real(shape, rule, load, blocks=2600, warm=1500, seed=1):
     """rule: "one" number for both, a limit of 64 for each "payment", a limit of 64 for the whole "block", or "none". Returns the part of the payments that got in, how many did for each block, and how much longer each block made the list."""
     r = random.Random(seed); s = z = 0.0; pool = []; asked = served = longer = 0; limit = 64 if rule in ("payment", "block") else 1e18
     shape = [x for x in shape if size(*x) <= 2 * AIM]; rate = load * AIM * len(shape) / sum(size(*x) for x in shape)
@@ -40,11 +40,11 @@ def real(shape, rule, load, blocks=1300, warm=200, seed=1):
             v, _, y, e = x; y = max(y, PLACE * e) if rule == "one" else y; fee = a * y + b * max(0, e)
             if v >= fee: offers.append(((v - fee) / y, y, e, x))                    # (blocks are full of bytes far more often than of coins, so by the byte)
         used, coins, inside = fill(offers, rule, limit); s = climb(s, used / AIM, dt); z = climb(z, coins / limit, dt)
-        served += sum(x[1] >= warm for _, x in inside); longer += sum(e for e, _ in inside); gone = {id(x) for _, x in inside}
+        served += sum(x[1] >= warm for _, x in inside); longer += (h >= warm) * sum(e for e, _ in inside); gone = {id(x) for _, x in inside}
         pool = [x for x in pool if id(x) not in gone and h - x[1] < WAIT]
-    return 100 * served / asked, served / (blocks - warm), longer / blocks
+    return 100 * served / asked, served / (blocks - warm), longer / (blocks - warm)
 
-def made_up(limit, load=.9, new=.1, never=0.0, many=0.0, base=2440, junk=0, blocks=1500, warm=300, seed=1):
+def made_up(limit, load=.9, new=.1, never=0.0, many=0.0, base=2440, junk=0, blocks=5000, warm=3800, seed=1):
     """new: the part of the payments that go to somebody who has no coin yet. never: the part of the wallets that never merge anything. many: the part that pay fifty people at once. base: 2,440 bytes, or less if signatures get smaller. junk: how many useless coins somebody offers to make for each block, for a tenth of what a payment is worth, a hundred at a time."""
     r = random.Random(seed); s = z = 0.0; pool = []; purse = [1] * 4000; asked = served = longer = rubbish = 0; rate = load * AIM / (base + 68 * 2 + 96 * 2 + many * 96 * 48)
     for h in range(blocks):

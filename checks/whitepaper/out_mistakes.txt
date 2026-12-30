@@ -26,6 +26,7 @@ step 7: a payment may make more than it brings                                  
 step 7: a coin of nothing is a coin                                                                  | block 4 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[54526, 'p'], [0, 'p']]
 step 7: a claim can bring more than the prizes hold                                                  | block 16 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[39910, 'p']], 'spends
 step 7: a claim can also bring what has been paid into the prizes in the same block                  | block 44 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[82623, 'p']], 'spends
+step 7: each claim by itself can bring all that the prizes held before the block                     | block 17 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[60456, 'p']], 'spends
 step 7: a claim is not taken out of the prizes                                                       | block 17 prizes differs
 step 7: what is paid into the prizes is taken for nobody's money                                     | block 44 idle differs
 step 7: what has decayed of a coin is not kept for the next morning                                  | block 34 dust differs
@@ -99,6 +100,7 @@ step 16: the worlds are worked out one after the other, and not all at once     
 step 16: nobody ever has to wait                                                                     | block 11 do the sums count? True {'messages': [{'box': 1, 'height': 3, 'day': 0, 'given': [], 'lists': [], 'kn
 step 16: everybody waits if something is missing                                                     | block 6 do the sums count? False {'messages': [{'box': 1, 'height': 0, 'day': 2, 'given': [[0, 12474], [2, 184
 step 16: a world without a box here can be missing                                                   | block 50 do the sums count? False {'messages': [{'box': 2, 'height': 13, 'day': 7, 'given': [[0, 22792], [4, 7
+step 16: it waits for a world whose box has only been opened in this block                           | block 50 do the sums count? False {'messages': [{'box': 2, 'height': 13, 'day': 7, 'given': [[0, 22792], [4, 7
 step 16: the very block that he knows is missing, too                                                | block 10 do the sums count? False {'messages': [{'box': 1, 'height': 0, 'day': 0, 'given': [[0, 15285]], 'list
 step 16: what comes in with the same payment is missing                                              | block 21 do the sums count? False {'messages': [{'box': 1, 'height': 0, 'day': 1, 'given': [[0, 70765], [2, 31
 step 16: any message of the other world in the same payment will do                                  | block 13 do the sums count? True {'messages': [{'box': 1, 'height': 4, 'day': 2, 'given': [[0, 21747]], 'lists
@@ -143,4 +145,4 @@ step 18: work there earns as much as here                                       
 step 18: the sixteenth is taken off after the rounding                                               | block 19 boxes differs
 step 18: the rate is rounded before it is multiplied                                                 | block 15 boxes differs
 step 14: `least` is the least at the day's end only                                                  | block 4 boxes differs
-145 mistakes, 0 not noticed
+147 mistakes, 0 not noticed

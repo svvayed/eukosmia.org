@@ -1,21 +1,21 @@
 Part 1. Payments like Bitcoin's, half more than fits. In each box: payments in a block, and how many coins longer each block makes the list
                                    one number for both  64, each by itself   64, the whole block  no limit
-block 413,567, 26 May 2016         68, -113             98, -140             98, -86              98, -86             
-block 702,861, 30 September 2021   70, -73              100, -92             100, -24             100, -24            
-block 815,000, 2 November 2023     75, -35              105, -33             101, +79             101, +97            
-block 822,000, 19 December 2023    82, +17              102, +67             102, +77             99, +133            
-block 929,000, 22 December 2025    69, -89              102, -124            98, +45              98, +45             
-With two prices, and the block counted as a whole, full blocks carry 23% to 45% more payments than with one number for both, 37% on average.
-With room to spare (nine tenths of what fits is asked for), part of the payments that get in: one number 82%, 81%, 81%, 86%, 76%; 64, each by itself 99%, 97%, 95%, 99%, 90%; 64, the whole block 100%, 100%, 100%, 99%, 100%
+block 413,567, 26 May 2016         67, -125             89, -147             89, -89              89, -89             
+block 702,861, 30 September 2021   72, -70              95, -88              94, -12              94, -12             
+block 815,000, 2 November 2023     76, -45              99, -33              96, +66              96, +85             
+block 822,000, 19 December 2023    89, +10              100, +57             100, +67             98, +123            
+block 929,000, 22 December 2025    65, -92              88, -111             84, +36              84, +36             
+With two prices, and the block counted as a whole, full blocks carry 13% to 33% more payments than with one number for both, 26% on average.
+With room to spare (nine tenths of what fits is asked for), part of the payments that get in: one number 79%, 80%, 80%, 87%, 75%; 64, each by itself 96%, 96%, 95%, 98%, 90%; 64, the whole block 100%, 100%, 100%, 99%, 100%
 Part 2. Made-up payments. In each box: how many of a hundred get in, and how many coins longer each block makes the list (without a limit: how many people would want)
                                                                    16         32         64         128        no limit  
-one payment in ten goes to a new owner                             100, +15   100, +14   100, +14   100, +14   100, +14  
-one in three                                                       98, +20    100, +34   100, +35   100, +35   100, +35  
-two in three                                                       74, +17    100, +32   100, +48   100, +48   100, +48  
-half more is asked for than fits, one in three                     69, +17    70, +34    70, +38    70, +38    70, +38   
-signatures a quarter as large, one in three                        71, +16    87, +37    100, +61   100, +90   100, +90  
-one payment in fifty pays fifty people at once                     98, +16    100, +31   100, +46   100, +47   100, +47  
-half of the wallets never merge anything                           100, +15   100, +27   100, +26   100, +26   100, +26  
-no wallet ever merges anything                                     19, +16    38, +32    89, +78    100, +85   100, +85  
-somebody offers junk without end                                   100, +16   100, +32   100, +64   100, +127  100, +236    (of these, junk: 9, 24, 56, 120, 221)
-(130 seconds)
+one payment in ten goes to a new owner                             100, +14   100, +14   100, +14   100, +14   100, +14  
+one in three                                                       87, +15    100, +32   100, +32   100, +32   100, +32  
+two in three                                                       64, +17    100, +36   100, +47   100, +47   100, +47  
+half more is asked for than fits, one in three                     66, +17    67, +32    67, +39    67, +39    67, +39   
+signatures a quarter as large, one in three                        54, +16    74, +32    100, +63   100, +89   100, +89  
+one payment in fifty pays fifty people at once                     94, +16    100, +30   100, +46   100, +46   100, +47  
+half of the wallets never merge anything                           100, +16   100, +22   100, +24   100, +24   100, +24  
+no wallet ever merges anything                                     19, +16    38, +30    75, +62    100, +84   100, +84  
+somebody offers junk without end                                   100, +16   100, +32   100, +63   100, +126  100, +242    (of these, junk: 8, 24, 56, 119, 228)
+(524 seconds)

@@ -21,7 +21,7 @@ $ python3 broken_rules.py 24 200
 5.3 stale blocks' pay is shared out as well                              noticed in 20 of 24 lives: 5.3 more is paid out than the chain's own blocks stand for
 5.3 the first block pays its finder                                      noticed in 23 of 24 lives: 5.3 more is paid out than the chain's own blocks stand for
 5.4 work of the first ten years counts                                   noticed in 7 of 24 lives: 5.4 work of the first ten years has been written down
-5.5 the work of stale blocks does not count                              noticed in 20 of 24 lives: 5.5 the work of some blocks is missing
+5.5 the work of stale blocks does not count                              noticed in 20 of 24 lives: 7.2 or 5.5 the puzzle's count, or the work of a block
 5.6 what stale blocks stand for counts as if a miner had got it          noticed in 20 of 24 lives: 5.6 the average counts new coins that no miner got
 5.7 the box counts as it is now, and not the least of the day before     noticed in 11 of 24 lives: 5.7 more than the day's new coins
 5.7 no limit                                                             noticed in 9 of 24 lives: 5.7 more than the day's new coins
@@ -31,6 +31,18 @@ $ python3 broken_rules.py 24 200
 6.4 a sum that comes home does not count                                 noticed in 20 of 24 lives: 6.4 the ledger got longer than the payments count for
 6.4 a world that is named for the first time does not count              noticed in 18 of 24 lives: 6.4 the ledger got longer than the payments count for
 6.4 several lists of gifts count as one entry                            noticed in 11 of 24 lives: 6.4 the ledger got longer than the payments count for
+6.4 new entries cost nothing                                             noticed in 24 of 24 lives: 6.1 or 6.4 a payment has paid 8488, and both prices come to 8519
+6.4 they cost what a byte costs                                          noticed in 6 of 24 lives: 6.1 or 6.4 a payment has paid 9026, and both prices come to 9023
+6.4 their price never climbs                                             noticed in 20 of 24 lives: 6.1 or 6.4 a price has moved by too much or too little
+6.4 it does not fall when the list gets shorter                          noticed in 9 of 24 lives: 6.1 or 6.4 a price has moved by too much or too little
+6.4 each payment by itself may use up the limit                          noticed in 1 of 24 lives: 6.4 or 7.5 a block holds more than eight times what it aims at
+6.4 no limit on new entries                                              noticed in 1 of 24 lives: 6.4 or 7.5 a block holds more than eight times what it aims at
+6.1 the base fee never climbs                                            noticed in 24 of 24 lives: 6.1 or 6.4 a price has moved by too much or too little
+6.1 the base fee does not fall with time                                 noticed in 24 of 24 lives: 6.1 or 6.4 a price has moved by too much or too little
+7.2 stale blocks do not count for the puzzle                             noticed in 20 of 24 lives: 7.2 or 5.5 the puzzle's count, or the work of a block
+7.2 a wait counts in full, however long                                  noticed in 4 of 68 lives: 7.2 or 5.5 the puzzle's count, or the work of a block
+7.2 for half or twice the puzzle, it takes twice as many blocks          noticed in 24 of 24 lives: 7.2 or 5.5 the puzzle's count, or the work of a block
+7.5 each payment by itself may fill a block                              noticed in 5 of 24 lives: 6.4 or 7.5 a block holds more than eight times what it aims at
 7.4 a block may stand for a whole day                                    noticed in 9 of 24 lives: 7.1 or 7.4 a block that is too short, or longer than a quarter of a day
 7.5 a simple majority lets blocks grow                                   noticed in 18 of 24 lives: 7.5 blocks grow without three quarters of the answers, or shrink without more than half
 7.5 a quarter can make blocks smaller                                    noticed in 18 of 24 lives: 7.5 blocks grow without three quarters of the answers, or shrink without more than half
@@ -41,4 +53,4 @@ $ python3 broken_rules.py 24 200
 9.4 what goes into a box that is gone pays the miners here               noticed in 3 of 112 lives: 4.5, 9.4 there are ... electrons more than have come out
 9.4 sums never wait                                                      noticed among the poor neighbors: 9.4 a box holds less than its world has given away, although nothing has run out
 10.1 what comes back is not taken off the prizes                         noticed in 24 of 24 lives: E: something is lost or made, ...
-42 rules broken on purpose, one at a time. Not noticed: 0
+54 rules broken on purpose, one at a time. Not noticed: 0

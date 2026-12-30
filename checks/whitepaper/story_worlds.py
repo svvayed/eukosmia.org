@@ -64,7 +64,7 @@ def tell(luck, blocks=112, hurry=False):                         # luck: seven n
         for n in had:                                              # now and then, a world falls silent for a while, and nobody gives it anything
             if r.random() < (.12 if E.boxes[n].booked and SILENT not in seen else .02) and hush.get(n, 0) < i: hush[n] = i + r.choice((12, 21, 25))
         def contents(E):
-            t = E.today(); there = sorted(E.boxes); awake = [n for n in there if hush.get(n, 0) <= i]; free = awake[:]; came = []; now = []; E.free = E.prizes; spent_worth = lambda k: E.r.left(gone_coins[k][0], E.age(t, gone_coins[k][1])); gone = [n for n in range(1, E.opened + 1) if n not in E.boxes]; nobody = gone + [E.opened + 7]; fresh = []
+            t = E.today(); there = sorted(E.boxes); awake = [n for n in there if hush.get(n, 0) <= i]; free = awake[:]; came = []; now = []; E.free = E.held = E.prizes; spent_worth = lambda k: E.r.left(gone_coins[k][0], E.age(t, gone_coins[k][1])); gone = [n for n in range(1, E.opened + 1) if n not in E.boxes]; nobody = gone + [E.opened + 7]; fresh = []
             if t > newest and any(x > 9 and E.age(t - 1, d) > E.r.P and E.age(t, d) < 2 * E.r.P for x, d in had.values()): seen.add("a box runs out for more than one day in a row")
             def message(n, b):                                 # what a world may write
                 day = min(newest, max(0, t - r.randint(0, 3 * E.r.P if r.random() < .35 else E.r.P))); old = t - 2 * E.r.P - 2
@@ -147,7 +147,7 @@ def tell(luck, blocks=112, hurry=False):                         # luck: seven n
                     for n in those:
                         free.remove(n); those[n] = message(n, E.boxes[n])
                     for n, m in those.items():
-                        know = {k: (those[k]["height"] + (r.random() < .2) if k in those and r.random() < .7 else E.boxes[k].height + r.choice((-2, -1, 0, 0, 0, 0, 1))) for k in there if k != n and r.random() < .5}; know.update({k: r.randint(0, 9) for k in gone if r.random() < .3}); m["knows"] = {k: x for k, x in know.items() if x >= 0}
+                        know = {k: (those[k]["height"] + (r.random() < .2) if k in those and r.random() < .7 else E.boxes[k].height + r.choice((-2, -1, 0, 0, 0, 0, 1))) for k in there if k != n and r.random() < .5}; know.update({k: r.randint(0, 9) for k in gone if r.random() < .3}); know.update({k: 0 for k in fresh}); m["knows"] = {k: x for k, x in know.items() if x >= 0}
                     was = {n: (E.before[n], E.boxes[n].booked, E.age(t, E.boxes[n].date), dict(E.boxes[n].given)) for n in those}; mark = {n: (E.boxes[n].work, E.boxes[n].work_day) for n in those}; alone = [E.count({n: m}) is not None for n, m in those.items()]; dates = {k: b.date for k, b in E.boxes.items()}; ok = E.messages(those); assert ok is not None
                     does.append(dict(messages=write(those), sums_count=ok))
                     if not ok and all(E.boxes[k].height < x <= those[k]["height"] and not those[k]["given"] if k in those else k not in E.boxes or E.before[k][0] >= x for n, m in those.items() if m["given"] for k, x in m["knows"].items()): seen.add("sums that wait for those of a message that names none")
@@ -160,9 +160,10 @@ def tell(luck, blocks=112, hurry=False):                         # luck: seven n
                     if ok and by_turns(new, {n: was[n][0][1] for n in those}) != paid: seen.add("two that fall short, and it matters that both are worked out at once")
                     lacks = lambda n, k, x: k in E.boxes and x > E.before.get(k, (-1,))[0] and k not in those          # what would be missing if any message in the same payment did
                     if not ok and not any(lacks(n, k, x) for n in short for k, x in those[n]["knows"].items()): seen.add("a message that builds on a newer block than the one of which the message beside it speaks")
-                    lacking = {n for n in those for k, x in those[n]["knows"].items() if k in E.boxes and x > max(E.before[k][0], those[k]["height"] if k in those else -1)}
+                    lacking = {n for n in those for k, x in those[n]["knows"].items() if k in E.before and x > max(E.before[k][0], those[k]["height"] if k in those else -1)}
                     if ok and short and lacking - set(short): seen.add("one falls short, and something is missing only for another message beside it")
                     if not ok and not any(k in E.boxes and x > max(E.boxes[k].height, those[k]["height"] if k in those else -1) for n in short for k, x in those[n]["knows"].items()): seen.add("a message that builds on one that has come in with another payment of the same block")
+                    if ok and any(k in fresh for n in short for k in those[n]["knows"]): seen.add(TOO_NEW)
                     if ok and any(k not in E.boxes for n in short for k in those[n]["knows"]): seen.add("a message that builds on a world whose box is gone, and doesn't wait for it")
                     if ok:
                         gets = {}
@@ -201,7 +202,7 @@ def tell(luck, blocks=112, hurry=False):                         # luck: seven n
                         if not m["given"]: continue
                         if not ok: seen.add("sums that have to wait"); continue
                         new = {to: x - base.get(to, 0) for to, x in m["given"].items() if x > base.get(to, 0)}; comes = sum(max(0, q["given"].get(n, 0) - was[k][3].get(n, 0)) for k, q in those.items())
-                        if any(k in E.boxes and k not in those and E.before[k][0] < x for k, x in m["knows"].items()): seen.add("a message that builds on something that isn't here, and counts because the box can pay")
+                        if any(k in E.before and k not in those and E.before[k][0] < x for k, x in m["knows"].items()): seen.add("a message that builds on something that isn't here, and counts because the box can pay")
                         if any(x < base.get(to, 0) for to, x in m["given"].items()): seen.add("a sum that is smaller than what has been booked")
                         if any(to > 40 for to in new): seen.add("something for a box that isn't there")
                         if sum(new.values()) > coins + comes: seen.add("less in the box than was given")
@@ -215,6 +216,9 @@ def tell(luck, blocks=112, hurry=False):                         # luck: seven n
                                 while a < end: v = r.randint(1, end - a); came.append((n, a, v)); a += v
                     if ok and len(those) > 1 and not any(alone): seen.add("messages that need each other")
                     if ok and len(short) > 1: seen.add("two that fall short in one payment")
+            good = [k for k in sorted(E.coins) if k < first and E.worth(k) > 40]
+            if E.free < E.held and good:                       # somebody has claimed a prize in this block. Now another claims all that the prizes held before it
+                n = good[0]; does.append(dict(payment=dict(opens=[], gives=[], makes=[[E.worth(n) + E.held, "p"]], spends=n, claims=E.held), void=KINDS[13])); seen.add(TOGETHER)
             if came and r.random() < .15: wrong(2)
             home.extend(came)
         boxes = set(E.boxes); lots = set(E.lots); swing = r.choice((1, 2, 5)) if i % 4 == 0 else swing; stale = int(r.random() < .15); work = [r.randint(10, 100) * swing for _ in range(stale + 1)]
@@ -245,6 +249,8 @@ EVERYTHING |= {"step 7: it makes less than it brings", "step 7: a coin of nothin
                "step 7: it claims what has been paid into the prizes with this very block", "somebody joins those who fall short, and it matters that the rounds begin anew", "a gift from another world that brings nothing, and yet the box's time begins anew", "something for a box that another payment of this block has opened", "LONG days that ended before yesterday were the cheapest", "LONG days that ended on `work_day` itself were the cheapest", "LONG days that ended long before `work_day` would have been cheaper still", "it matters that `least` leaves out what has run out this morning", "2.2: a coin that another payment of this block makes", "step 16: a message that names its own box as a receiver", "step 16: two messages for the same box in one payment", "a payment that puts two gifts into the box that it opens", "a payment that opens two boxes",
                "a box is opened after the newest one has left the list", "a coin that is worth nothing anymore is spent", "a message that names only an old sum for another world, whose box's time does not begin anew", "a list that brings nothing, and is written down all the same",
                "three messages, and as many rounds as fall short would be too few", "three messages, and one round less would be too few", "two rates that differ only behind the point"}
+TOGETHER, TOO_NEW = "two claims in one block that bring more than the prizes held, though neither does so by itself", "a message that builds on a world whose box has only been opened in this block, and doesn't wait for it"
+EVERYTHING |= {TOGETHER, TOO_NEW}
 EARLY = {"work that is named too early, and doesn't count", "work of a day before START, in a message that comes in later, and doesn't count"}
 if __name__ == "__main__":
     luck = [int(x) for x in sys.argv[1:8]] or [804433, 35015, 164994, 693055, 369568, 365551, 548218]; story, seen = tell(luck); assert EVERYTHING <= seen, EVERYTHING - seen

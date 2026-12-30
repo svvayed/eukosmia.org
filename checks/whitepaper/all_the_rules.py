@@ -248,7 +248,7 @@ class Ledger:
         if home and home > s.may_pass_on(): raise Void("2.5 this world hasn't received that much")
         for v, target in p.gifts:
             if target[0] == "box" and target[1] not in s.before[0]: raise Void("2.2 that box is gone, or has only been opened in this block")
-        new = sum(target[0] == "new" for _, target in p.gifts) + sum(len(m.lines(0, *s.boxes[m.box].gave.get(0, (0, 0))[:2])) for m in p.messages if 0 in m.sums) + sum(to != 0 and g > 0 and to not in s.boxes[m.box].gave for m in p.messages for to, (g, _, _) in m.sums.items())      # 6.4: boxes, lists of gifts that come home, and worlds that a box's messages name for the first time
+        opens = [x[1] for _, x in p.gifts if x[0] == "new"]; new = opens.count(None) + len({w for w in opens if w is not None and all(b.world != w for b in s.boxes.values())}) + sum(len(m.lines(0, *s.boxes[m.box].gave.get(0, (0, 0))[:2])) for m in p.messages if 0 in m.sums) + sum(to != 0 and g > 0 and to not in s.boxes[m.box].gave for m in p.messages for to, (g, _, _) in m.sums.items())      # 6.4: boxes that it opens, lists of gifts that come home, and worlds that a box's messages name for the first time. guess: they count even if the sums have to wait
         places = len(p.makes) + (p.rest is not None) + new - len(p.spends) - len(p.shows)              # 6.4: by how many entries it makes what every node has to keep longer (or shorter). What is left for the payer counts as a coin, even if it's nothing
         if p.size > room: raise Void("7.5 the block is full")
         if 0 < places > seats: raise Void("6.4 the block has no room for so many new entries")
@@ -286,7 +286,7 @@ class Ledger:
             if z: arrive(m.box, z[2], z[0], z[1])
         if s.careful and page is not None:                                          # otherwise it waits until home has booked them, and goes by what has really moved there
             for n, ((v, j, z), y) in page.booked.items():
-                if v > s.took.get(n, (0, 0, 0))[0]: arrive(n, z, v, j, y - s.took.get(n, (0, 0, 0))[2]); s.count["gifts that waited until home had booked them"] += 1
+                if v > s.took.get(n, (0, 0, 0))[0]: arrive(n, z, v, j, max(0, y - s.took.get(n, (0, 0, 0))[2])); s.count["gifts that waited until home had booked them"] += 1
     def may_pass_on(s):
         g = s.page
         if g is None: return 0
@@ -341,6 +341,7 @@ class Ledger:
     def entries(s): return len(s.coins) + len(s.boxes) + len(s.lots) + sum(len(set(b.gave) - {0}) for b in s.boxes.values())                 # 6.4: what every node has to keep
     # ---- what always holds
     def check(s):
+        assert min(s.idle.values(), default=0) >= 0, "4.3 less than nothing lies still since some day"
         r = s.r; t = s.blocks[-1][1]; PP = r.P**2
         a = sum(v * (PP - max(0, age(t, d) - r.P)**2) for d, v in s.idle.items()) + s.dust + PP * (s.prizes + s.wages + s.expired + sum(b.coins for b in s.boxes.values()))
         assert a == PP * s.total, "%s: something is lost or made, %s" % (s.name, a - PP * s.total)

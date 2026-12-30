@@ -1,7 +1,7 @@
 """A small made-up universe in which all the rules run together: Earth, two to four worlds that have a box there, and C, whose box lies on B's ledger. Each has blocks of its own length. Everybody is honest.
 Payments, renewals, locks, deposits, prizes, layers, gifts, heartbeats and new coins for other worlds, stale blocks and near misses. Letters get lost, come late, twice, or in the wrong order,
 some gifts wait for years, worlds fall silent, miners leave, and wallets make mistakes.
-What is checked, to the last electron. After every block: nothing is lost or made on any ledger, no coin or gift is spent twice, and no lock opens too early. After every eighth of Earth's: every world counts on just what
+What is checked, to the last electron. After every block: nothing is lost or made on any ledger, no coin or gift is spent twice, no lock opens too early, and both prices, the room in a block and the puzzle's count come out the same when they are worked out another way. After every eighth of Earth's: every world counts on just what
 lies in its box at home, together with what is still on its way (unless it relied on somebody who had slept too long, and gave away more than his box still held). On all ledgers together, people never have more coins than have come out, even after boxes have run out. And whoever keeps writing loses nothing.
     python3 made_up_lives.py 0 200         two hundred short lives, all of them different (two to three minutes)
     python3 made_up_lives.py poor 0 60     lives in which neighbors pass on nearly everything they have, at once, and four letters in ten get lost (one minute)
@@ -257,6 +257,19 @@ Ledger.over = over
 def give(s, t, v, target, named, old=Ledger.give):
     old(s, t, v, target, named); assert target[0] not in ("home", "out") or s.may_pass_on() >= 0, "2.5 a world passes on more than it has received"
 Ledger.give = give
+WAITS = "payments with messages whose sums had to wait"
+def pay(s, p, t, h, start, finder, room, seats, old=Ledger.pay):                    # 6.1 and 6.4, worked out once more: by how many entries did the list of coins really get longer, and what do both prices come to?
+    n, waits = s.entries(), s.count[WAITS]; size, places = old(s, p, t, h, start, finder, room, seats); longer = s.entries() - n + (p.rest is not None and not p.paid[2]) if s.count[WAITS] == waits else places
+    fee = p.size * 2 ** (s.s / ONE / s.r.DOUBLE) + max(0, longer) * 2 ** (s.z / ONE / s.r.DOUBLE); s.really[0] += p.size; s.really[1] += longer
+    assert abs(p.paid[0] - fee) <= 2 + fee / 1e9, "6.1 or 6.4 a payment has paid %d, and both prices come to %.0f" % (p.paid[0], fee); return size, places
+Ledger.pay = pay
+def block(s, time, finder, stale, near, payments, page=None, letters=(), old=Ledger.block):        # the same for a whole block: its room, and how it moves both prices, the puzzle and the count of work
+    s.really = [0, 0]; wait, B = (time - s.last if s.blocks else 0), s.BLOCK; byte, entry, late, work = s.s / ONE, s.z / ONE, s.late / ONE, s.work; inside = old(s, time, finder, stale, near, payments, page, letters)
+    size, longer = s.really; r = s.r; steps = 1 + sum(x.stale for x in s.ok); late += min(wait, r.PAUSE) / B; near_ = lambda x, y: abs(x - y) <= 1e-6 * max(1, abs(y))
+    assert size <= r.FULL * s.aim and longer <= r.FULL * s.aim // r.PLACE, "6.4 or 7.5 a block holds more than eight times what it aims at"
+    assert near_(s.s / ONE, max(0, byte + size / s.aim - wait / B)) and near_(s.z / ONE, max(0, entry + longer * r.PLACE / s.aim - wait / B)), "6.1 or 6.4 a price has moved by too much or too little"
+    assert near_(s.late / ONE, late - steps) and near_(s.work - work, steps * max(1, 2 ** (80 - late / s.EASE))), "7.2 or 5.5 the puzzle's count, or the work of a block"; return inside
+Ledger.block = block
 def dawn(s, t, old=Ledger.dawn):                                                    # 1.2: if new coins end, all of them are out on the last day, none come afterward, and nothing waits for ever
     had = {n: b.credited for n, b in s.boxes.items()}; was, block, said = s.aim, s.BLOCK, sorted(s.answers.elements()); old(s, t); r = s.r
     if said and s.BLOCK == block:                                                   # 7.5 from the other side: the answer that a quarter of all do not go beyond, and the one in the middle
@@ -272,6 +285,7 @@ def small(seed):                                                                
     R = random.Random(seed); steps = R.choice((4, 8, 16)); P = R.choice((4, 6, 10, 16, 30)); B = 2**12; day = B * steps
     r = Rules(CAP=R.choice((2**60, 2**90, 2**236)), BLOCK=B, DAY=day, P=P, HALF=R.choice((1, 1, 3)) * P * day, EASE=(ease := R.choice((4, 8))), PAUSE=64 * ease * B, ALONE=R.choice((0, P // 3, P)), LONG=R.choice((3, 8)), SHORT=2, NAMED=R.choice((4, 1024)), STEP=R.choice((16, 512)), PLACE=R.choice((4096, 1024)), AIM=R.choice((2**18, 2**15)))
     Q = random.Random(10**6 + seed); r.END = (Q.randint(P, 4 * P) if Q.random() < 1 / 3 else 32 * P) * day                  # in a third of the lives, the last new coin comes out on the way (1.2)
+    if Q.random() < 1 / 4: r.PAUSE = 2 * day                                        # and in a quarter, a wait counts for two days only, as on Earth (7.2), so that some standstills last longer than that
     return Universe(seed, r, R.uniform(3, 7), near=R.choice((.5, 3, 6)), stale=R.choice((0, .1, .3)), busy=R.choice((.5, 1.5, 3)), often=R.choice((.1, .5, 1)), message=R.choice((int(r.AIM * 1.4), 9000, 2500)), prompt=R.choice((1.0, 1.0, .97)), lost=R.choice((0, .1, .4)), carry=R.choice((1.0, 1.0, .5, 0)), daily=R.random() < .7, poor=R.choice((0, 0, .5, 1)), more=R.choice((0, 0, 0, 1, 2)), grow=R.choice((-1, 0, 1)))
 
 def long_life(seed, P=256, steps=32, periods=7.8, **k):                             # 200 years, if a period of P days stands for 25.72 years
