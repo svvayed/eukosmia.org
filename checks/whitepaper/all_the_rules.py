@@ -249,10 +249,10 @@ class Ledger:
         for v, target in p.gifts:
             if target[0] == "box" and target[1] not in s.before[0]: raise Void("2.2 that box is gone, or has only been opened in this block")
         new = sum(target[0] == "new" for _, target in p.gifts) + sum(len(m.lines(0, *s.boxes[m.box].gave.get(0, (0, 0))[:2])) for m in p.messages if 0 in m.sums) + sum(to != 0 and g > 0 and to not in s.boxes[m.box].gave for m in p.messages for to, (g, _, _) in m.sums.items())      # 6.4: boxes, lists of gifts that come home, and worlds that a box's messages name for the first time
-        places = len(p.makes) + (p.rest is not None) + new - len(p.spends) - len(p.shows)              # 6.4: by how many entries it makes what every node has to keep longer (or shorter). guess: what is left for the payer counts as a coin, even if it's nothing
+        places = len(p.makes) + (p.rest is not None) + new - len(p.spends) - len(p.shows)              # 6.4: by how many entries it makes what every node has to keep longer (or shorter). What is left for the payer counts as a coin, even if it's nothing
         if p.size > room: raise Void("7.5 the block is full")
         if 0 < places > seats: raise Void("6.4 the block has no room for so many new entries")
-        base = two_to(s.s, r.DOUBLE * ONE, p.size) + two_to(s.z, r.DOUBLE * ONE, max(0, places))   # 6.1, and once more for the new entries (6.4). guess: each rounded once for each payment
+        base = two_to(s.s, r.DOUBLE * ONE, p.size) + two_to(s.z, r.DOUBLE * ONE, max(0, places))   # 6.1, and once more for the new entries (6.4), each rounded down once for each payment
         if base > p.most: raise Void("6.3 the base fee is more than it wants to pay")
         tip = min(p.tip, p.most - base) if finder is not None else 0
         rest = have - sum(v for v, _ in p.makes) - sum(v for v, _ in p.gifts) - p.prizes - base - tip                                # 2.1
@@ -330,7 +330,7 @@ class Ledger:
             try: a, b = s.pay(p, t, h, start, finder, r.FULL * s.aim - used, r.FULL * s.aim // r.PLACE - seats); used += a; seats += b; inside.append(p)
             except Void as e: s.count["refused: " + str(e)] += 1
         assert s.entries() - before <= seats, "6.4 the ledger got longer than the payments count for"
-        s.s = max(0, s.s + -(-used * ONE // s.aim) - took)                          # 6.1. s is kept as a multiple, and not in bytes. guess: when a vote changes the block time (7.4), the wait before that day's first block still counts by the old one, here and in 7.2
+        s.s = max(0, s.s + -(-used * ONE // s.aim) - took)                          # 6.1. s is kept as a multiple, and not in bytes. When a vote changes the block time (7.4), the wait before that day's first block still counts by the old one, here and in 7.2
         s.z = max(0, s.z + -(-seats * r.PLACE * ONE // s.aim) - took); s.count["new entries"] += seats                  # 6.4: blocks aim at one more entry for every PLACE bytes of the size that they aim at, all their payments together
         s.clock += s.BLOCK; s.late -= ONE
         for b in s.boxes.values(): b.low = min(b.low, b.coins)

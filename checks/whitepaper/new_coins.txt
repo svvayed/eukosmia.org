@@ -8,6 +8,7 @@
 3. What the same work earns there, compared with what it would have earned here on the day when it was done (from year 100 to year 160, 300 random histories):
    Mars 93%, the nearest star 70%, 12 light-years 50%
    (the largest part of one day's new coins that all three got together: 20%. A fifth of all coins lies there)
+   (Here mining goes up and down by two thirds of a percent a day. If it's 1.5%, as with Bitcoin since 2019: Mars 92%, the nearest star 54%, 12 light-years 36%)
 4. What a young ledger lacks in its first 26 years, when neither lost coins nor fees come back yet, and how much of it new coins cover, if a piece of work costs a tenth more there
    for every $1,000 that comes there, it lacks at most $16
    if it begins in year 50 : 72% on Mars, and 54% at the nearest star

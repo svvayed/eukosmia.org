@@ -81,6 +81,8 @@ print("2. New coins, as a part of all that miners earn, in the years 26, 50, 100
 far, _, most = histories({"Mars": (.1, 0), "the nearest star": (.05, STAR), "12 light-years": (.05, TWELVE)})
 print("3. What the same work earns there, compared with what it would have earned here on the day when it was done (from year 100 to year 160, 300 random histories):\n  ", ", ".join("%s %.0f%%" % (k, 100 * v) for k, v in far.items()))
 print("   (the largest part of one day's new coins that all three got together: %.0f%%. A fifth of all coins lies there)" % (100 * most))
+wild, _, _ = histories({"Mars": (.1, 0), "the nearest star": (.05, STAR), "12 light-years": (.05, TWELVE)}, swing=.015)
+print("   (Here mining goes up and down by two thirds of a percent a day. If it's 1.5%, as with Bitcoin since 2019:", ", ".join("%s %.0f%%" % (k, 100 * v) for k, v in wild.items()) + ")")
 
 print("4. What a young ledger lacks in its first 26 years, when neither lost coins nor fees come back yet, and how much of it new coins cover, if a piece of work costs a tenth more there")
 print("   for every $1,000 that comes there, it lacks at most $%.0f" % (1000 * MARK * T * 5 / 3))
