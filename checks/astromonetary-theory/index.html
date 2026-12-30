@@ -10,37 +10,39 @@
 <meta property="og:url" content="https://eukosmia.org/checks/astromonetary-theory/">
 <meta property="og:title" content="Checks of Astromonetary Theory, Eukosmia">
 <meta property="og:description" content="The programs and proofs behind Astromonetary Theory: Money Constrained by Physical Law.">
-<meta property="og:image" content="https://eukosmia.org/card.png">
+<meta property="og:image" content="https://eukosmia.org/eukosmia-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A night sky above dark hills, with one small star circled in red. Below it: Eukosmia. An interstellar currency for self-sovereign superintelligence.">
+<meta property="og:image:alt" content="The symbol of Eukosmia, a squared piece of the Greek key, in a pale white on a very dark background, with the name Eukosmia below it.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eukosmia.org/eukosmia-side-by-side.png">
+<meta name="twitter:image:alt" content="The symbol of Eukosmia, a squared piece of the Greek key, with the name Eukosmia beside it, in a pale white on a very dark background.">
 <link rel="canonical" href="https://eukosmia.org/checks/astromonetary-theory/">
-<meta name="theme-color" content="#141416">
-<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<meta name="theme-color" content="#000A0E">
+<link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml">
 <style>@font-face{font-family:'Baskervville';src:url(../../fonts/baskervville-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Baskervville';src:url(../../fonts/baskervville-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Baskervville';src:url(../../fonts/baskervville-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'GFS Didot';src:url(../../fonts/gfs-didot-greek-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 @font-face{font-family:'GFS Didot';src:url(../../fonts/gfs-didot-greek-ext-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+1F00-1FFF}
 
-:root{--night:#141416;--low:#080709;--ink:#dbe2df;--red:#dc4c46;--frame:#a9352f;--faint:#9ba6a3;--line:#2e3332;color-scheme:dark}
+:root{--night:#000A0E;--low:#00080B;--ink:#D7D0DC;--white:#F9F1FF;--gold:#DBB055;--red:#E64343;--frame:#9C3331;--faint:#A19CA5;--rim:#675C33;--line:#263D43;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--low);color:var(--ink);font:400 1.27rem/1.5 "Baskervville","GFS Didot",Baskerville,"Times New Roman",serif;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--night)}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
-a:hover{color:var(--red)}
-a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{color:var(--white)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .sky{margin:0;overflow:hidden}
-.plate{display:block;width:100%;height:clamp(17rem,42vw,34rem);background:linear-gradient(#303433,#4a5251)}
+.plate{display:block;width:100%;height:clamp(17rem,42vw,34rem);background:linear-gradient(#1E383E,#39565D)}
 .hills{display:block;width:100%;height:clamp(2.6rem,6.5vw,6rem);position:relative}
 .sky .hills{margin-top:calc(-1*clamp(2.6rem,6.5vw,6rem) + 1px)}
 .sky figcaption,main,footer{padding-inline:max(1.25rem,calc(50vw - 33rem))}
-.sky figcaption{color:var(--red);font-style:italic;font-size:.94rem;line-height:1.6;padding-block:.8rem 1rem}
+.sky figcaption{color:var(--ink);font-style:italic;font-size:.94rem;line-height:1.6;padding-block:.8rem 1rem}
 .sky figcaption span{display:block;max-width:34rem}
 h1{font-size:clamp(3.1rem,10vw,6.75rem);line-height:1;font-weight:400;letter-spacing:-.025em;margin:2.9rem 0 0 -.04em}
 .greek{margin:1rem 0 0;color:var(--faint)}
-.greek [lang]{color:var(--ink);font-size:.95em}
+.greek [lang]{color:var(--white);font-size:.95em}
 .lede{font-size:clamp(1.4rem,3vw,1.95rem);line-height:1.42;max-width:25em;margin:1.8rem 0 0;text-wrap:balance}
 .lede+p{max-width:41rem;margin:1.2rem 0 0}
 .read{margin:1.2rem 0 0;font-size:1.2rem}
@@ -52,7 +54,7 @@ section>div>:first-child{margin-top:.2rem}
 p{margin:0 0 1rem}
 ul{margin:0 0 1rem;padding-left:1.15em}
 li{margin:.5rem 0}
-li::marker{color:var(--red)}
+li::marker{color:var(--gold)}
 ol.principles{margin:0 0 1.4rem;padding-left:1.35em;font-size:1.3rem;line-height:1.5}
 ol.principles li{margin:.7rem 0;padding-left:.2em}
 .paper{padding-bottom:1.6rem}
@@ -72,13 +74,14 @@ main{padding-bottom:3.5rem}
 .lede+p+p{max-width:41rem}
 details{margin:0 0 1rem}
 summary{cursor:pointer;color:var(--faint);margin:0 0 .8rem}
-summary:hover{color:var(--red)}
-summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+summary:hover{color:var(--white)}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 details[open]{border-left:1px solid var(--line);padding-left:1.1rem}
 .back{margin:0;padding-top:1.6rem;color:var(--faint)}
 h1.title{font-size:clamp(2.15rem,7vw,4rem);line-height:1.05}
 h1 a{text-decoration-thickness:1px;text-underline-offset:.14em}
 main[hidden]{display:none}
+h1,h2,h3,.lede{color:var(--white)}h1 a{color:inherit}
 </style>
 </head>
 <body>
