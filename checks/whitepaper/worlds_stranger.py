@@ -5,8 +5,9 @@ worlds_stranger.py
 Boxes and other worlds, after steps 11 to 22 of "The Eukosmia Specification"
 (version 0.1), on top of money_stranger.py. Written from the text alone, by
 somebody who has seen no other program for it. It agreed with all of the story of
-that day on its first run. Two places have changed since, together with the
-text: they are marked in `examine` and in `count_work`.
+that day on its first run. Three places have changed since, together with the
+text: `examine`, `count_work`, and, when stale blocks came to count in rule 5.6,
+`day_begins` with `step_done`.
 Written by Claude, a model made by Anthropic (30 December 2026). No person has
 checked it yet.
 
@@ -172,13 +173,14 @@ class WorldLedger(Ledger):
 
     # -- step 14 --------------------------------------------------------
     def day_begins(self, t):
+        c, steps = self.c, self.STEPS   # yesterday's, before step 6 empties the book
         super().day_begins(t)
         n = self.n
         P = n.P
         # 1. Yesterday's sums.
         if t > 0:
             self.done[t - 1] = self.done.get(t - 2, 0) + self.work_today
-            self.pay[t - 1] = self.pay.get(t - 2, 0) + n.new(t - 1) - self.gone_today
+            self.pay[t - 1] = self.pay.get(t - 2, 0) + (n.new(t - 1) - self.gone_today) * c // steps
         self.work_today = 0
         self.gone_today = 0
         # 2. What runs out.
@@ -206,9 +208,11 @@ class WorldLedger(Ledger):
         self.wages -= self.gone_today
 
     # -- the block ------------------------------------------------------
+    def step_done(self, step, work=0, **more):
+        self.work_today += work[step] if isinstance(work, (list, tuple)) else work
+
     def before_payments(self, now, work=0, **more):
         super().before_payments(now, **more)
-        self.work_today += work
         now.box_coins = {number: box.coins for number, box in self.boxes.items()}
         now.heights = {number: box.height for number, box in self.boxes.items()}
         now.first_new_lot = self.next_lot

@@ -1,39 +1,44 @@
 $ python3 broken_rules.py 24 200
 1.2 the formula goes on after the last day                               noticed in 6 of 24 lives: 5.7 more than the day's new coins
-2.2 a coin counts twice                                                  noticed at once: the program stops (KeyError: 2)
-2.2 a coin of this very block counts                                     noticed in 21 of 24 lives: 2.2 a coin was spent twice, or in the block that made it
-2.2 a box of this very block counts                                      noticed in 10 of 24 lives: 2.2 a gift went into a box that was opened in the same block
-2.3 a box pays more than it holds                                        noticed in 1 of 24 lives: 2.3 a box pays more than it holds
-2.4 a sum counts as often as it is named                                 noticed in 16 of 24 lives: B counts on ..., and its box says ...
-2.4 a gift can be fetched twice                                          noticed at once: the program stops (KeyError: 10)
-2.5 a world may pass on what it likes                                    noticed in 9 of 24 lives: 2.5 a world passes on more than it has received
-3.2 a lock opens too early                                               noticed in 20 of 24 lives: 3.2 or 3.3 a lock has opened too early
-4.1 what rounding cuts off is forgotten                                  noticed in 24 of 24 lives: E: something is lost or made, -101
+2.2 a coin counts twice                                                  noticed at once: the program stops (KeyError: 44)
+2.2 a coin of this very block counts                                     noticed in 20 of 24 lives: 2.2 a coin was spent twice, or in the block that made it
+2.2 a box of this very block counts                                      noticed in 5 of 24 lives: 2.2 a gift went into a box that was opened in the same block
+2.3 a box pays more than it holds                                        noticed in 3 of 24 lives: 2.3 a box pays more than it holds
+2.4 a sum counts as often as it is named                                 noticed in 17 of 24 lives: 6.4 the ledger got longer than the payments count for
+2.4 a gift can be fetched twice                                          noticed at once: the program stops (KeyError: 8)
+2.5 a world may pass on what it likes                                    noticed in 5 of 24 lives: 2.5 a world passes on more than it has received
+3.2 a lock opens too early                                               noticed in 24 of 24 lives: 3.2 or 3.3 a lock has opened too early
+4.1 what rounding cuts off is forgotten                                  noticed in 24 of 24 lives: E: something is lost or made, -232
 4.1 a coin that has lain still too long can still be spent whole         noticed in 24 of 24 lives: E: something is lost or made, ...
 4.3 the base fee vanishes                                                noticed in 24 of 24 lives: E: something is lost or made, -...
-4.3 lost deposits vanish                                                 noticed in 20 of 24 lives: E: something is lost or made, -...
-4.5 what runs out in a box pays the miners here                          noticed in 18 of 24 lives: 4.5, 9.4 there are ... electrons more than have come out
-4.5 what runs out in a box is treated like a lost coin                   noticed in 18 of 24 lives: 4.5, 9.4 there are ... electrons more than have come out
-4.4 a payment never gets too old                                         noticed in 12 of 24 lives: 6.3 or 4.4 a payment paid more than it had said, or was too old
-4.5 what runs out in a box is not written down                           noticed in 24 of 24 lives: E: something is lost or made, -...
+4.3 lost deposits vanish                                                 noticed in 21 of 24 lives: E: something is lost or made, -...
+4.5 what runs out in a box pays the miners here                          noticed in 20 of 24 lives: 4.5, 9.4 there are ... electrons more than have come out
+4.5 what runs out in a box is treated like a lost coin                   noticed in 20 of 24 lives: 4.5, 9.4 there are ... electrons more than have come out
+4.4 a payment never gets too old                                         noticed in 15 of 24 lives: 6.3 or 4.4 a payment paid more than it had said, or was too old
+4.5 what runs out in a box is not written down                           noticed in 23 of 24 lives: E: something is lost or made, -...
 4.5 a box has no second limit                                            noticed in 20 of 24 lives: 4.5 a box is awake for longer than two periods after the newest block named
 5.2 a near miss counts twice                                             noticed in 24 of 24 lives: 5.2 or 2.6 named twice, or work for another ledger
 5.3 stale blocks' pay is shared out as well                              noticed in 20 of 24 lives: 5.3 more is paid out than the chain's own blocks stand for
 5.3 the first block pays its finder                                      noticed in 23 of 24 lives: 5.3 more is paid out than the chain's own blocks stand for
 5.4 work of the first ten years counts                                   noticed in 7 of 24 lives: 5.4 work of the first ten years has been written down
-5.7 the box counts as it is now, and not the least of the day before     noticed in 10 of 24 lives: 5.7 more than the day's new coins
-5.7 no limit                                                             noticed in 10 of 24 lives: 5.7 more than the day's new coins
-6.3 a payment pays more than it said                                     noticed in 19 of 24 lives: 6.3 or 4.4 a payment paid more than it had said, or was too old
-6.4 coins, boxes and sums do not count                                   noticed in 22 of 24 lives: 6.4 the ledger got longer than the payments count for
-6.4 a sum that comes home does not count                                 noticed in 10 of 24 lives: 6.4 the ledger got longer than the payments count for
-6.4 a world that is named for the first time does not count              noticed in 4 of 24 lives: 6.4 the ledger got longer than the payments count for
-6.4 several lists of gifts count as one entry                            noticed in 8 of 24 lives: 6.4 the ledger got longer than the payments count for
-7.4 a block may stand for a whole day                                    noticed in 7 of 24 lives: 7.1 or 7.4 a block that is too short, or longer than a quarter of a day
+5.5 the work of stale blocks does not count                              noticed in 20 of 24 lives: 5.5 the work of some blocks is missing
+5.6 what stale blocks stand for counts as if a miner had got it          noticed in 20 of 24 lives: 5.6 the average counts new coins that no miner got
+5.7 the box counts as it is now, and not the least of the day before     noticed in 11 of 24 lives: 5.7 more than the day's new coins
+5.7 no limit                                                             noticed in 9 of 24 lives: 5.7 more than the day's new coins
+6.3 a payment pays more than it said                                     noticed in 24 of 24 lives: 6.3 or 4.4 a payment paid more than it had said, or was too old
+6.4 coins, boxes and sums do not count                                   noticed in 24 of 24 lives: 6.4 the ledger got longer than the payments count for
+6.4 only coins that a payment makes count, and not what is left for the payer noticed in 24 of 24 lives: 6.4 the ledger got longer than the payments count for
+6.4 a sum that comes home does not count                                 noticed in 20 of 24 lives: 6.4 the ledger got longer than the payments count for
+6.4 a world that is named for the first time does not count              noticed in 18 of 24 lives: 6.4 the ledger got longer than the payments count for
+6.4 several lists of gifts count as one entry                            noticed in 11 of 24 lives: 6.4 the ledger got longer than the payments count for
+7.4 a block may stand for a whole day                                    noticed in 9 of 24 lives: 7.1 or 7.4 a block that is too short, or longer than a quarter of a day
+7.5 a simple majority lets blocks grow                                   noticed in 18 of 24 lives: 7.5 blocks grow without three quarters of the answers, or shrink without more than half
+7.5 a quarter can make blocks smaller                                    noticed in 18 of 24 lives: 7.5 blocks grow without three quarters of the answers, or shrink without more than half
 7.5 half the time means half the size, however small                     noticed in 11 of 24 lives: 7.5 a size below the first one, or less than nothing somewhere
-9.2 a gift that is to go on comes out here                               noticed in 13 of 24 lives: 9.2 a gift that was to go on has come out here
-9.3 a message is no sign of life                                         noticed in 4 of 112 lives: 9.3 A' has lost something although it kept writing
+9.2 a gift that is to go on comes out here                               noticed in 12 of 24 lives: 9.2 a gift that was to go on has come out here
+9.3 a message is no sign of life                                         noticed in 1 of 68 lives: 9.3 A' has lost something although it kept writing
 9.4 what one world gives another stays in its own box                    noticed in 16 of 24 lives: A counts on ..., and its box says ...
-9.4 what goes into a box that is gone pays the miners here               noticed in 1 of 68 lives: 4.5, 9.4 there are ... electrons more than have come out
+9.4 what goes into a box that is gone pays the miners here               noticed in 3 of 112 lives: 4.5, 9.4 there are ... electrons more than have come out
 9.4 sums never wait                                                      noticed among the poor neighbors: 9.4 a box holds less than its world has given away, although nothing has run out
 10.1 what comes back is not taken off the prizes                         noticed in 24 of 24 lives: E: something is lost or made, ...
-37 rules broken on purpose, one at a time. Not noticed: 0
+42 rules broken on purpose, one at a time. Not noticed: 0

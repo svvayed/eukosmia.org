@@ -17,6 +17,7 @@ def anew(b,t): b['date']=max(b['date'],min(t,b['named']+P))
 def begin(t):
     global dust,prizes,wages,c,n_,book,work_today,to_home,lots,expired
     if t:
+        got=to_home*c//STEPS
         p=wages//STEPS;e=p//FINDER;q=c*(p-e)//n_ if n_ else 0
         for l in sorted(book):
             b,m,tips=book[l];v=b*e+m*q+tips
@@ -27,7 +28,7 @@ def begin(t):
     for k in [k for k,v in coins.items() if age(t,v[1])>=2*P]:del coins[k]
     for dd in [dd for dd in idle if age(t,dd)>=2*P]:del idle[dd]
     tp=decayed//PRIZE;prizes+=tp;back=prizes//(BACK*P);prizes-=back;wages=new(t)+decayed-tp+back
-    if t:done.append(done[-1]+work_today);pay.append(pay[-1]+to_home);work_today=0
+    if t:done.append(done[-1]+work_today);pay.append(pay[-1]+got);work_today=0
     for n in list(box):
         b=box[n];o,a=age(t-1,b['date']),age(t,b['date'])
         if a>o:y=b['coins']*f(a)//f(o) if f(o) else 0;expired+=b['coins']-y;b['coins']=y
@@ -130,8 +131,7 @@ for B in d['story']:
                 else:
                     ok=messages(q['messages'],t)
                     if ok!=q['sums_count']:bad+=1;print('block',B['block'],'do the sums count?',ok,q)
-        clock+=R['BLOCK']
-    work_today+=B['work']
+        clock+=R['BLOCK'];work_today+=B['work'][s]
     for b in box.values():b['least']=min(b['least'],b['coins'])
     mine=dict(clock=clock,coins={str(k):v for k,v in sorted(coins.items())},idle={str(k):v for k,v in sorted(idle.items()) if v},dust=dust,prizes=prizes,wages=wages,expired=expired,
         boxes={str(n):dict(b,given={str(m):x for m,x in sorted(b['given'].items())}) for n,b in sorted(box.items())},lots=[[l['n'],l['a'],l['b'],l['y'],l['d'],sorted(l['bits'])] for l in sorted(lots,key=lambda l:(l['n'],l['b']))],pay=pay[-1],done=done[-1],

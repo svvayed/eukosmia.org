@@ -213,41 +213,36 @@ def part_worlds():
 
 
 # ======================================================================================================== 5. sizes
-def sizes(seed, cheats=0.0, say="late", by="middle"):
+def sizes(seed, cheats=0.0, say="late"):
     """HOW FAR CAN CHEATS PUSH THE SIZE OF BLOCKS?
-    It shows the size at which blocks settle when some miners write down something false, next to the right one, at which the contents of a block take the
-    typical miner a twentieth of the time between blocks, if it has seen none of its payments before.
-    Every near miss names the largest block that its finder could have fetched and checked in that time, and nobody can check it. The chain goes by the answer
-    in the middle, so nobody has to know which answers come from the same miner. Cheats always say "early" (any size would have come in time) or always "late"
-    (none would).
-    by="share", for comparison: a near miss only shows whether its finder had the newest block already, and the size goes by how many did not.
-    Assumes: the network of part 2, which is invented, and that all cheats do the same. Leaves out: how full blocks are, and good and bad days."""
+    Every near miss names the largest block that its finder could have fetched, checked and passed on in a twentieth of the time between blocks, without having seen any of its
+    payments before, and nobody can check that. Once a day, the size grows a little if three quarters of the answers name more, and shrinks a little if more than half name less.
+    So growing blocks stop where a quarter of the mining cannot keep up, and too large ones shrink until half of it can.
+    It returns both sizes, next to the first one without cheats. Cheats always say "early" (any size would have come in time) or always "late" (none would).
+    Assumes: the network of part 2, which is invented, and that all cheats do the same. Leaves out: how full blocks are, good and bad days, and that lines get faster."""
     rnd = random.Random(seed); size, far, slow = network(rnd); order = list(range(len(size))); rnd.shuffle(order); cheat = [False] * len(size); got = 0.0
     for j in order:                          # cheats are picked at random, and then made to hold exactly their share
         if got + size[j] <= cheats: cheat[j] = True; got += size[j]
+    whole = sorted((1 / s, x) for s, x in zip(slow, size))
     if got: size = [x * cheats / got if c else x * (1 - cheats) / (1 - got) for x, c in zip(size, cheat)]
-    if by == "middle": return 1 / middle([(1e9 if say == "late" else 1e-9) if c else s for s, c in zip(slow, cheat)], size)
-    mean = sum(a * b for a, b in zip(size, far))
-    def without(now, lies):                  # the share of near misses whose finder did not have the newest block yet, if blocks have the size `now`
-        some = total = 0.0
-        for s, f, w, c in zip(size, far, slow, cheat):
-            x = 1 - math.exp(-(mean + f) / 2 / BLOCK - w * now / 20)
-            if not (c and lies): some += s * x; total += s
-            elif say == "late": some += s; total += s
-            else: total += s * (1 - x)       # those that would show it are thrown away
-        return some / total
-    goal = without(1.0, False); low, high = 1e-6, 1e6
-    for _ in range(50):
-        now = math.sqrt(low * high)
-        if without(now, True) < goal: low = now
-        else: high = now
-    return low
+    says = sorted(((1e9 if say == "early" else 1e-9) if c else 1 / s, x) for s, x, c in zip(slow, size, cheat))
+    def reach(answers, part):                # the largest size for which less than `part` of the mining names less
+        run = 0.0
+        for a, x in answers:
+            run += x
+            if run > part + 1e-12: return a
+        return answers[-1][0]
+    honest = reach(whole, 0.25); return reach(says, 0.25) / honest, reach(says, 0.5) / honest
 
 def part_sizes(networks=101):
-    def typical(*x): r = sorted(sizes(s, *x) for s in range(networks)); return r[networks // 2], r[networks // 20], r[-1 - networks // 20]
-    words = lambda share: "%.2f of the right size if they always say late (%.2f to %.2f on nine networks in ten), %.2f if early (%.2f to %.2f)" % (*typical(share, "late"), *typical(share, "early"))
-    show("Appendix B, on section 7", "cheats with a tenth of the hash power could change the size of blocks by about a tenth", words(0.10) + ". If the size went by how many near misses come too late, always saying late would bring it down to %.2f" % typical(0.10, "late", "share")[0])
-    show("Appendix B, on section 7", "with 40% of the hash power, cheats could double or halve the size of blocks", words(0.40))
+    def typical(k, *x): r = sorted(sizes(s, *x)[k] for s in range(networks)); return r[networks // 2], r[networks // 20], r[-1 - networks // 20]
+    words = lambda x: "%.2f (%.2f to %.2f on nine networks in ten)" % x
+    show("Appendix B, on section 7", "miners with a tenth of the hash power could make blocks about a fifth smaller by lying, or 5% larger",
+         "growing blocks stop at %s of the honest size if they always say late, and at %s if early" % (words(typical(0, 0.10, "late")), words(typical(0, 0.10, "early"))))
+    show("Rule 7.5 of the Specification", "with more than a quarter of the hash power, cheats could keep blocks from growing, and with more than half push them down to their first size",
+         "with 26%% that always say late, blocks do not grow: %s. Blocks of the honest size then stay as they are, with 40%% they shrink to %s of it, and with 51%% there is no end to it: %s"
+         % (typical(0, 0.26, "late")[2] < 1e-6, words(tuple(min(1, x) for x in typical(1, 0.40, "late"))), typical(1, 0.51, "late")[2] < 1e-6))
+    show("Rule 7.5 of the Specification", "blocks stay about 60% as large as if a simple majority decided", "they stop growing at %s of the size to which half of the miners could still follow" % "%.2f (%.2f to %.2f on nine networks in ten)" % tuple(1 / typical(1)[k] for k in (0, 2, 1)))
 
 
 # ======================================================================================================== 6. lines

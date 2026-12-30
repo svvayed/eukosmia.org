@@ -82,10 +82,10 @@ class Ledger:
         s.idle, s.prizes, s.wages, s.dust, s.expired, s.total = {}, 0, 0, 0, 0, 0   # expired: what has run out in boxes, and belongs to nobody here (4.5). total: all that is here, with that
         s.c = s.n = 0; s.of = {}                                                    # today's book (5.3): blocks, near misses, and for each lock its blocks, near misses and tips
         s.coins, s.places, s.boxes, s.numbers = {}, 0, {}, 0
-        s.aim = aim or r.AIM; s.s = 0; s.BLOCK = block or r.BLOCK; s.EASE = ease or r.EASE
+        s.aim = aim or r.AIM; s.s = s.z = 0; s.BLOCK = block or r.BLOCK; s.EASE = ease or r.EASE
         s.answers, s.asked, s.votes = Counter(), Counter(), deque(maxlen=r.LONG)
         s.heard, s.stale = {}, {}                                                   # near misses and stale blocks that have been named -> height; stale blocks -> (height, how many in a row)
-        s.cum_new, s.cum_work = [0], [0]                                            # what our own miners got of the new coins, and their work, added up over all days that have begun
+        s.cum_new, s.cum_work, s.worked = [0], [0], 0                               # what our own miners got of the new coins, and their work, that of stale blocks included, added up over all days that have begun. worked: all the work of today, for the check
         s.lots = []                                                                 # what has come from other ledgers, and hasn't decayed yet
         s.page, s.credited = None, 0; s.took, s.known, s.seen = {}, {}, {}          # for a world: the newest page from home, how many new coins it has seen, what it has taken in from each other ledger (sum, gifts), their newest blocks that it has, and what home had booked for each
         s.given = {}                                                                # for a world: receiver (0: home, or another box at home) -> [sum, list of gifts]
@@ -103,17 +103,18 @@ class Ledger:
             b, m, tips = s.of[lock]; v = b * e + m * q + tips; paid += v - tips
             if v: s.coin(t, v, lock)
         assert paid <= s.wages, "5.3 more is paid than there is"
+        new = s.cum_new[-1] - s.cum_new[-2]; got = new * s.c // (s.r.DAY // s.BLOCK); s.cum_new[-1] = s.cum_new[-2] + got          # 5.6: what stale blocks stand for reaches nobody
+        assert not t or not s.n or 0 <= (got + 1) * s.wages - new * paid <= (s.c + s.n + 1) * s.wages, "5.6 the average counts new coins that no miner got"
+        assert s.cum_work[-1] - s.cum_work[-2] == s.worked, "5.5 the work of some blocks is missing"; s.worked = 0
         s.lay(t, s.wages); s.wages = 0; s.c = s.n = 0; s.of = {}
     def dawn(s, t):
         r = s.r; PP = r.P**2
         if t:
             s.over(t - 1); n = sum(s.answers.values()); s.votes.append((n, s.asked[-1], s.asked[1]))
-            if n:                                                                   # 7.5
-                k = (n - 1) // 2
-                for mid in sorted(s.answers):
-                    k -= s.answers[mid]
-                    if k < 0: break
-                step = s.aim // r.STEP; old = s.aim; s.aim = max(r.AIM, min(max(mid, s.aim - step), s.aim + step)); assert abs(s.aim - old) <= old // r.STEP
+            if n:                                                                   # 7.5: larger if three quarters name more, smaller if more than half name less
+                step = s.aim // r.STEP; more = sum(k for a, k in s.answers.items() if a > s.aim); less = sum(k for a, k in s.answers.items() if a < s.aim)
+                if 4 * more >= 3 * n: s.aim += step; s.count["7.5 larger"] += 1
+                elif 2 * less > n: s.aim = max(r.AIM, s.aim - step); s.count["7.5 smaller"] += 1
             s.answers, s.asked = Counter(), Counter()
             if t % r.P == 0:                                                        # 7.4
                 n, half, twice = map(sum, zip(*s.votes))
@@ -217,7 +218,7 @@ class Ledger:
             s.idle[l.day] -= v
             if not s.idle[l.day]: del s.idle[l.day]
         s.dust += (v - w) * s.r.P**2 - v * max(0, a - s.r.P)**2; return w
-    def pay(s, p, t, h, start, finder, room):
+    def pay(s, p, t, h, start, finder, room, seats):
         r = s.r
         if p.day >= t and not (t == 0 and p.day == -1) or age(t, p.day) > r.P: raise Void("4.4 the day that it names")
         if h < p.before: raise Void("4.4 not before")
@@ -248,9 +249,10 @@ class Ledger:
         for v, target in p.gifts:
             if target[0] == "box" and target[1] not in s.before[0]: raise Void("2.2 that box is gone, or has only been opened in this block")
         new = sum(target[0] == "new" for _, target in p.gifts) + sum(len(m.lines(0, *s.boxes[m.box].gave.get(0, (0, 0))[:2])) for m in p.messages if 0 in m.sums) + sum(to != 0 and g > 0 and to not in s.boxes[m.box].gave for m in p.messages for to, (g, _, _) in m.sums.items())      # 6.4: boxes, lists of gifts that come home, and worlds that a box's messages name for the first time
-        count = max(p.size, r.PLACE * (len(p.makes) + (p.rest is not None) + new - len(p.spends) - len(p.shows)))      # 6.4. guess: what is left for the payer counts as a coin, even if it's nothing
-        if count > room: raise Void("7.5 the block is full")
-        base = two_to(s.s, r.DOUBLE * ONE, count)                                   # 6.1. guess: rounded once for each payment
+        places = len(p.makes) + (p.rest is not None) + new - len(p.spends) - len(p.shows)              # 6.4: by how many entries it makes what every node has to keep longer (or shorter). guess: what is left for the payer counts as a coin, even if it's nothing
+        if p.size > room: raise Void("7.5 the block is full")
+        if 0 < places > seats: raise Void("6.4 the block has no room for so many new entries")
+        base = two_to(s.s, r.DOUBLE * ONE, p.size) + two_to(s.z, r.DOUBLE * ONE, max(0, places))   # 6.1, and once more for the new entries (6.4). guess: each rounded once for each payment
         if base > p.most: raise Void("6.3 the base fee is more than it wants to pay")
         tip = min(p.tip, p.most - base) if finder is not None else 0
         rest = have - sum(v for v, _ in p.makes) - sum(v for v, _ in p.gifts) - p.prizes - base - tip                                # 2.1
@@ -266,7 +268,7 @@ class Ledger:
         if tip: s.lay(t, tip); s.of[finder][2] += tip
         if p.messages: s.hear(t, h, p.messages)
         for v, target in p.gifts: s.give(t, v, target, p.day)
-        return count
+        return p.size, places
     # ---- a world: what its ledger lets out, against pages from home and messages from other worlds, and what it may pass on (2.5)
     def read(s, t, h, page, letters=()):
         def arrive(source, gifts, g, j, y=None):                                    # everything that is new comes in as one lot
@@ -309,26 +311,27 @@ class Ledger:
         ease = two_to(s.behind(time), s.EASE * ONE, 1 << 80); wait = time - s.last if h else 0; took = wait * ONE // s.BLOCK; s.late += min(wait, r.PAUSE) * ONE // s.BLOCK; s.last = s.time = time; start = s.places
         def step():
             if s.clock % r.DAY == 0: s.dawn(s.clock // r.DAY)
-        ok, s.why = [], {}
+        ok, s.why = [], {}; w = max(1, (1 << 160) // ease)                          # how much work the block stands for. guess: a stale block stands for as much as the one that names it
         for x in list(stale) + list(near):
             try:
                 if len(ok) == r.NAMED: raise Void("5.2 more than 1,024")
                 height, row = s.named(x, h)
             except Void as e: s.why[x.name] = str(e); continue
             s.heard[x.name] = height; ok.append(x)
-            if x.stale: s.stale[x.name] = height, row + 1; step(); s.clock += s.BLOCK; s.late -= ONE; s.count["stale blocks"] += 1
+            if x.stale: s.stale[x.name] = height, row + 1; step(); s.worked += w; s.work += w; s.cum_work[-1] += w; s.clock += s.BLOCK; s.late -= ONE; s.count["stale blocks"] += 1
         s.ok = ok; step(); t = s.clock // r.DAY; first = h == 0; finder = None if first else finder
         s.blocks.append((time, t)); s.c += 1; s.n += len(ok)
         if finder is not None: s.of.setdefault(finder, [0, 0, 0])[0] += 1
         for x in ok: s.of.setdefault(x.lock, [0, 0, 0])[1] += 1; s.answers[x.answer] += 1; s.asked[x.vote] += 1
-        w = max(1, (1 << 160) // ease); s.work += w; s.cum_work[-1] += w            # 5.5: the work of the chain's blocks
+        s.worked += w; s.work += w; s.cum_work[-1] += w                             # 5.5: the work of the chain's blocks, and of the stale ones that they name
         s.read(t, h, page, letters)
-        used, inside, before = 0, [], s.entries(); s.before = {n: b.coins for n, b in s.boxes.items()}, {n: b.height for n, b in s.boxes.items()}; s.wrote = set(); s.free = s.prizes
+        used, seats, inside, before = 0, 0, [], s.entries(); s.before = {n: b.coins for n, b in s.boxes.items()}, {n: b.height for n, b in s.boxes.items()}; s.wrote = set(); s.free = s.prizes
         for p in payments:
-            try: used += s.pay(p, t, h, start, finder, r.FULL * s.aim - used); inside.append(p)
+            try: a, b = s.pay(p, t, h, start, finder, r.FULL * s.aim - used, r.FULL * s.aim // r.PLACE - seats); used += a; seats += b; inside.append(p)
             except Void as e: s.count["refused: " + str(e)] += 1
-        assert (s.entries() - before) * r.PLACE <= used, "6.4 the ledger got longer than the payments count for"
+        assert s.entries() - before <= seats, "6.4 the ledger got longer than the payments count for"
         s.s = max(0, s.s + -(-used * ONE // s.aim) - took)                          # 6.1. s is kept as a multiple, and not in bytes. guess: when a vote changes the block time (7.4), the wait before that day's first block still counts by the old one, here and in 7.2
+        s.z = max(0, s.z + -(-seats * r.PLACE * ONE // s.aim) - took); s.count["new entries"] += seats                  # 6.4: blocks aim at one more entry for every PLACE bytes of the size that they aim at, all their payments together
         s.clock += s.BLOCK; s.late -= ONE
         for b in s.boxes.values(): b.low = min(b.low, b.coins)
         if h % 64 == 0:
@@ -346,7 +349,8 @@ class Ledger:
             for v, d, _ in s.coins.values(): by[d] += v
             for l in s.lots: by[l.day] += sum(l.worth(k) for k in range(l.i, l.j) if k not in l.spent and l.gifts[k][2][0] != "miners")
             assert all(v <= s.idle.get(d, 0) for d, v in by.items()), "more coins of a date than its sum"
-        assert s.s >= 0 and s.aim >= r.AIM and min([s.prizes, s.wages] + [b.coins for b in s.boxes.values()]) >= 0, "7.5 a size below the first one, or less than nothing somewhere"
+        assert max(s.s, s.z) <= (r.DOUBLE * r.CAP.bit_length() + r.FULL) * ONE, "6.1 more has come in than anybody could have paid for"
+        assert min(s.s, s.z) >= 0 and s.aim >= r.AIM and min([s.prizes, s.wages] + [b.coins for b in s.boxes.values()]) >= 0, "7.5 a size below the first one, or less than nothing somewhere"
         assert 1024 <= s.BLOCK <= r.DAY // 4 and r.DAY % s.BLOCK == 0, "7.1 or 7.4 a block that is too short, or longer than a quarter of a day"
         assert all(b.mark is None or b.since >= r.ALONE for b in s.boxes.values()), "5.4 work of the first ten years has been written down"
         assert all(t <= b.named + 2 * r.P + 1 for b in s.boxes.values() if b.whole(t)), "4.5 a box is awake for longer than two periods after the newest block named"

@@ -1,0 +1,13 @@
+Part 1. If mining goes up and down by 1.5% a day, or by twice as much:
+  nothing less: he gains 1.303%, and pretends on 49.1% of all days    | 2.134% and 41.5%
+  1/64   less: he gains 0.656%, and pretends on 31.3% of all days    | 1.516% and 33.3%
+  1/32   less: he gains 0.273%, and pretends on 16.3% of all days    | 1.028% and 25.4%
+  1/16   less: he gains 0.023%, and pretends on  2.1% of all days    | 0.400% and 12.5%
+  1/8    less: he gains 0.000%, and pretends on  0.0% of all days    | 0.024% and  1.1%
+  1/4    less: he gains 0.000%, and pretends on  0.0% of all days    | 0.000% and  0.0%
+Part 2. What the pretender's work earns, next to the same work of honest miners here:
+  no stale blocks    stale blocks count: -6.24%    if they didn't: -6.24%
+  one in 25 stale    stale blocks count: -6.24%    if they didn't: +1.73%
+  one in 20 stale    stale blocks count: -6.24%    if they didn't: +3.88%
+  one in 12 stale    stale blocks count: -6.24%    if they didn't: +11.58%
+  one in 7 stale     stale blocks count: -6.24%    if they didn't: +27.61%

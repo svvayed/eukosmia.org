@@ -261,7 +261,11 @@ class Ledger:
                 self.block_is_over(now)
                 self.blocks += 1
             self.clock += self.BLOCK
+            self.step_done(step, **more)
         return answers
+
+    def step_done(self, step, **more):
+        pass
 
     def write_book(self, finder, near, stale):
         self.c += 1

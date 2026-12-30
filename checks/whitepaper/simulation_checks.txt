@@ -1,9 +1,9 @@
-pay: done in 0 seconds
-rivals: done in 9 seconds
-wait: done in 22 seconds
-worlds: done in 3 seconds
+pay: done in 1 seconds
+rivals: done in 19 seconds
+wait: done in 37 seconds
+worlds: done in 8 seconds
 sizes: done in 1 seconds
-lines: done in 33 seconds
+lines: done in 74 seconds
 
 Section 6 says: in the long run the miners earn what gets lost (0.13% of the coins in use a year, and the fees), and on the way there their pay never falls below that.
     Here: 7.2% in year 10, 0.75% in year 50, 0.188% in year 200, 0.135% in year 10,000, and never less.
@@ -35,11 +35,14 @@ Appendix B, Table B3 says: a cent, $10, $1,000, $100,000 and $1 million are safe
 Appendix B, on section 9 says: if two worlds that mine equally share a chain, a payment takes about ten crossings of the light.
     Here: 10 with a block every 0.5 crossings, 12 with a block every 1 crossings, 17 with a block every 2 crossings. If one world has nine tenths of the hash power: 5 there and 8 on the other, whose miners win 0.23 of what their work deserves.
 
-Appendix B, on section 7 says: cheats with a tenth of the hash power could change the size of blocks by about a tenth.
-    Here: 0.89 of the right size if they always say late (0.80 to 1.00 on nine networks in ten), 1.10 if early (1.00 to 1.25). If the size went by how many near misses come too late, always saying late would bring it down to 0.00.
+Appendix B, on section 7 says: miners with a tenth of the hash power could make blocks about a fifth smaller by lying, or 5% larger.
+    Here: growing blocks stop at 0.81 (0.66 to 0.93 on nine networks in ten) of the honest size if they always say late, and at 1.05 (1.00 to 1.19 on nine networks in ten) if early.
 
-Appendix B, on section 7 says: with 40% of the hash power, cheats could double or halve the size of blocks.
-    Here: 0.47 of the right size if they always say late (0.33 to 0.63 on nine networks in ten), 2.10 if early (1.58 to 3.04).
+Rule 7.5 of the Specification says: with more than a quarter of the hash power, cheats could keep blocks from growing, and with more than half push them down to their first size.
+    Here: with 26% that always say late, blocks do not grow: True. Blocks of the honest size then stay as they are, with 40% they shrink to 0.81 (0.62 to 1.00 on nine networks in ten) of it, and with 51% there is no end to it: True.
+
+Rule 7.5 of the Specification says: blocks stay about 60% as large as if a simple majority decided.
+    Here: they stop growing at 0.59 (0.45 to 0.73 on nine networks in ten) of the size to which half of the miners could still follow.
 
 Section 7 and Appendix B says: with the internet lines that homes have today, the chain could carry between 5 and 11 payments a second, and with two gigabits a second some 180.
     Here: blocks never aim at less than 256 kilobytes, or 5.3 payments a second. The miner in the middle names 112 if his line sends 14 megabits a second (like Bitcoin's public nodes, Lopp 2023), and 442 to 533, or 9.1 to 11.0 payments, if it sends 71 (like the world's homes, Ookla 2026), with one core and with eight, and 180 payments a second with two gigabits and eight cores.

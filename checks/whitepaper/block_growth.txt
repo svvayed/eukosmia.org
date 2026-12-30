@@ -1,0 +1,5 @@
+If this part of the mining is enough for a step up | everybody looks ahead: mining still there (the worst case), groups of 20 | nobody does: groups of 20
+  1/2 | 73% (50%), 8.1 groups | 1.0 groups
+  3/4 | 87% (75%), 12.5 groups | 2.0 groups
+  7/8 | 94% (88%), 15.7 groups | 3.4 groups
+Part 3. In 20000 made-up cases, never less than the threshold was still there. Why: from the first state, the vote leads either nowhere, and then all are still there, or straight to a state that lasts. Whoever votes for that is whoever will be left in it, and they have to be at least that part of the mining, or it wouldn't pass.

@@ -62,10 +62,10 @@ class World:
     def people(w, now):
         L, R, r, u = w.L, w.u.rnd, w.r, w.u; out = []
         if not L.blocks or not L.coins: return out
-        t = L.blocks[-1][1]; coins = list(L.coins); price = lambda size: two_to(L.s, r.DOUBLE * ONE, size)
+        t = L.blocks[-1][1]; coins = list(L.coins); price = lambda size, places=2: two_to(L.s, r.DOUBLE * ONE, size) + two_to(L.z, r.DOUBLE * ONE, places)
         def good(n): return L.opened(L.coins[n][2], L.coins[n][1], t)
         def pay(**k):
-            size = u.size + 96 * len(k.get("spends", ())) + 1000 * len(k.get("fetches", ())); return Pay(t - 1, size=size, most=k.pop("most", price(size * 4) * R.choice((1, 3, 30)) + 9), tip=k.pop("tip", R.choice((0, 0, 1, u.size))), rest=k.pop("rest", w.lock(t)), **k)
+            size = u.size + 96 * len(k.get("spends", ())) + 1000 * len(k.get("fetches", ())); return Pay(t - 1, size=size, most=k.pop("most", price(size, 2) // 2 if R.random() < .03 else price(size * 4, 4 * (len(k.get("makes", ())) + 2)) * R.choice((1, 3, 30)) + 9), tip=k.pop("tip", R.choice((0, 0, 1, u.size))), rest=k.pop("rest", w.lock(t)), **k)
         for _ in range(u.poisson(u.busy) + (R.randint(20, 60) if R.random() < u.rush else 0)):
             pick = [n for n in R.sample(coins, min(len(coins), R.choice((1, 1, 1, 2, 3)))) if good(n)]; have = sum(w.worth(n, t) for n in pick)
             if not have: continue
@@ -258,7 +258,9 @@ def give(s, t, v, target, named, old=Ledger.give):
     old(s, t, v, target, named); assert target[0] not in ("home", "out") or s.may_pass_on() >= 0, "2.5 a world passes on more than it has received"
 Ledger.give = give
 def dawn(s, t, old=Ledger.dawn):                                                    # 1.2: if new coins end, all of them are out on the last day, none come afterward, and nothing waits for ever
-    had = {n: b.credited for n, b in s.boxes.items()}; old(s, t); r = s.r
+    had = {n: b.credited for n, b in s.boxes.items()}; was, block, said = s.aim, s.BLOCK, sorted(s.answers.elements()); old(s, t); r = s.r
+    if said and s.BLOCK == block:                                                   # 7.5 from the other side: the answer that a quarter of all do not go beyond, and the one in the middle
+        low, mid = said[len(said) // 4], said[len(said) // 2]; assert s.aim == (was + was // r.STEP if low > was else max(r.AIM, was - was // r.STEP) if mid < was else was), "7.5 blocks grow without three quarters of the answers, or shrink without more than half"
     if s.home is None:
         came = s.cum_new[-1] - s.cum_new[-2] + sum(b.credited - had.get(n, 0) for n, b in s.boxes.items()); left = r.END // r.DAY - 1 - t; s.count["days after the last new coin"] += left < 0
         if left <= 0: assert s.total == r.CAP and (left == 0 or came == 0), "1.2 not all coins are out on the last day, or some come afterward"

@@ -80,7 +80,9 @@ class Money:
                 if finder is not None: s.entry(finder)[0] += 1
                 for lock in named: s.entry(lock)[1] += 1
                 if contents: contents(s)
-            s.clock += s.r.BLOCK
+            s.clock += s.r.BLOCK; s.counted(i)
+
+    def counted(s, i): pass                                      # for `worlds_ref.py`: step i of this block is done
 
     def entry(s, lock): return s.book.setdefault(lock, [0, 0, 0])
 

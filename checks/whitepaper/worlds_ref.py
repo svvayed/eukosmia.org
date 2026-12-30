@@ -18,7 +18,7 @@ class Worlds(Money):
     def __init__(s, rules):
         Money.__init__(s, rules); s.boxes = {}; s.opened = 0
         s.lots = {}                                              # what has come home: (giver, up to which total) -> [from which total, what left the box for it, day, which gifts on it have been spent]
-        s.pay, s.done = [0], [0]                                 # up to the end of each day: all new coins that our own miners have got, and all the work in our own blocks
+        s.pay, s.done = [0], [0]                                 # up to the end of each day: all new coins that have reached our own miners, and all the work in our own blocks and in the stale ones that they have named
         s.today_work = s.today_new = 0
         s.expired = 0                                            # all that has ever run out in boxes. Nobody gets it: the coins themselves are over there
         s.before, s.ready, s.heard = {}, set(), set()            # for one block only: height and coins of each box before it, the lots that were there before it, and the worlds of which it has a message already
@@ -31,7 +31,7 @@ class Worlds(Money):
     # ---- step 14: when a day begins
     def begin_day(s, t):
         r = s.r
-        if t: s.done.append(s.done[-1] + s.today_work); s.pay.append(s.pay[-1] + s.today_new); s.today_work = 0
+        if t: s.done.append(s.done[-1] + s.today_work); s.pay.append(s.pay[-1] + s.today_new * s.blocks // r.STEPS); s.today_work = 0       # what stale blocks stand for reaches nobody
         Money.begin_day(s, t)
         for n in sorted(s.boxes):                                # what runs out in the boxes is struck off, and nobody gets it
             b = s.boxes[n]; new = s.age(t, b.date); x = s.older(b.coins, s.age(t - 1, b.date), new); s.expired += b.coins - x; b.coins = x
@@ -106,7 +106,7 @@ class Worlds(Money):
         return w
 
     # ---- step 18: what work there earns
-    def rate(s, i, w): a = max(0, i - w); return s.pay[i] - s.pay[a], s.done[i] - s.done[a]          # new coins for our own miners, and their work, in the w days that ended with day i - 1
+    def rate(s, i, w): a = max(0, i - w); return s.pay[i] - s.pay[a], s.done[i] - s.done[a]          # new coins that have reached our own miners, and all of their work, in the w days that ended with day i - 1
     def count_work(s, b, day, work):
         t = s.today(); i = len(s.pay) - 1
         if b.work is not None and work > b.work and i:
@@ -117,12 +117,13 @@ class Worlds(Money):
             if best[1]: b.booked += (work - b.work) * best[0] * (s.SHARE - 1) // (best[1] * s.SHARE)
         if b.work is None or work > b.work: b.work = work; b.work_day = max(day, -1 if b.work_day is None else b.work_day)
 
-    def block(s, stale=0, finder=None, named=(), contents=None, work=0):         # as for the money, and `work` is how much work the block stands for
+    def block(s, stale=0, finder=None, named=(), contents=None, work=0):         # as for the money, and `work` says how much work each of its steps stands for: the stale blocks' first, and then its own. (One number, if they're all alike)
         def inside(E):
             s.before = {n: (b.height, b.coins) for n, b in s.boxes.items()}; s.ready = set(s.lots); s.heard = set()
             if contents: contents(E)
-        Money.block(s, stale, finder, named, inside); s.today_work += work
+        s.works = work if isinstance(work, (list, tuple)) else [work] * (stale + 1); Money.block(s, stale, finder, named, inside)
         for b in s.boxes.values(): b.least = min(b.least, b.coins)
+    def counted(s, i): s.today_work += s.works[i]
 
     # ---- step 19: what always holds
     def check(s):
