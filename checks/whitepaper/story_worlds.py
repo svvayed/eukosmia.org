@@ -1,6 +1,6 @@
 """Makes `numbers_worlds.json`: a story with small numbers in which everything happens that steps 11 to 22 in Part 3 of the Eukosmia Specification speak of, with the whole state after each block. Whoever writes a program from the text can hold it against this.
 Some payments in it break one rule each, and don't count. A program that never refuses anything would play a story without them just as well.
-    python3 story_worlds.py A B C D E F G        makes the story, every 16 blocks of it by the luck of one number. These seven were found by trying many
+    python3 story_worlds.py        makes the story, every 16 blocks of it by the luck of one number. The seven at the end of this file were found by trying many (seven others can be given instead)
 Written by Claude, a model made by Anthropic (28 to 30 December 2026). No person has checked it yet."""
 import json, random, sys
 from worlds_ref import *
@@ -247,6 +247,6 @@ EVERYTHING |= {"step 7: it makes less than it brings", "step 7: a coin of nothin
                "three messages, and as many rounds as fall short would be too few", "three messages, and one round less would be too few", "two rates that differ only behind the point"}
 EARLY = {"work that is named too early, and doesn't count", "work of a day before START, in a message that comes in later, and doesn't count"}
 if __name__ == "__main__":
-    luck = [int(x) for x in sys.argv[1:8]]; story, seen = tell(luck); assert EVERYTHING <= seen, EVERYTHING - seen
+    luck = [int(x) for x in sys.argv[1:8]] or [804433, 35015, 164994, 693055, 369568, 365551, 548218]; story, seen = tell(luck); assert EVERYTHING <= seen, EVERYTHING - seen
     json.dump(dict(what=WHAT, rules=NUMBERS, story=story), open("numbers_worlds.json", "w"), separators=(",", ":"))
     print("luck %s, %d blocks, %d payments that don't count: %s" % (luck, len(story), sum("void" in q for b in story for q in b["does"]), "; ".join(sorted(seen))))
