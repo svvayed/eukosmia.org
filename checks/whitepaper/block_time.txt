@@ -25,3 +25,9 @@ So 6.05 seconds is the shortest of them with which the payment gets safe in all 
      1.000 blocks, of 52 minutes:                           the puzzle swings by  77% as a rule, and the time between two blocks by 78% of its mean
      0.125 blocks, of 7 hours, a quarter of a day:          the puzzle swings by 244% as a rule, and the time between two blocks by 31% of its mean
    If it counts 512 blocks' time instead, every world is like the first line. And because the time between two blocks counts for at most two days (rule 7.2), the clock of a world runs slow by 25.3% with blocks of a whole day, by 2.0% with half a day, and by 0.01% with a quarter.
+
+4. A vote changes the block time (rule 7.4) after mining has grown a millionfold. If the puzzle goes by the time that the chain is ahead, divided by today's block time, it jumps. If the lead is counted in blocks (rule 7.2), it doesn't:
+   a block takes half as long,  by the time:              the first one comes after 4.9 hours,     0 in the first minute. After an hour, a block takes thousands of times what it should, and after ten hours 1.21 times
+   a block takes half as long,  by the number of blocks:  the first one comes after 6.0 seconds,     9 in the first minute. After an hour, a block takes 1.20 times what it should, and after ten hours 1.00 times
+   a block takes twice as long, by the time:              the first one comes after 0.0 seconds,  1990 in the first minute. After an hour, a block takes 0.33 times what it should, and after ten hours 0.98 times
+   a block takes twice as long, by the number of blocks:  the first one comes after 6.0 seconds,     9 in the first minute. After an hour, a block takes 0.67 times what it should, and after ten hours 0.99 times

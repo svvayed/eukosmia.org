@@ -11,6 +11,7 @@ So there is a best time in between. This program looks for it among seven block 
  2. How long until a payment is safe? As in part 3 of simulation_checks.py: until it hardly pays to undo it for somebody with 30%, 40% or 45% of the hash power. He hears of everything at once, and never loses a race against himself.
     All the others do, so his share of what counts is larger than his share of the hash power. The payment is a millionth of all the money in use, and the miners earn 0.13% of that money a year.
  3. How should the puzzle adjust on a world whose blocks take longer than ours? If it goes by a fixed time, or by a fixed number of blocks.
+ 4. What happens on the day when a vote changes the block time (rule 7.4)? If the puzzle goes by the time that the chain is ahead, or by the number of blocks. (Found by another of our chats, *Simulation*, with a program of its own.)
 What it leaves out: miners who hold back blocks, networks that are cut in two, and what quick blocks cost a node (each brings some ten kilobytes of its own).
 Written by Claude, a model made by Anthropic (December 2026). No person has checked it yet."""
 import math
@@ -73,6 +74,20 @@ def clockwork(half, blocks=200000, longest=1e9, seed=1):
     for _ in range(blocks): gap = math.log(1 + rnd.expovariate(1) * k * math.exp(k * lead)) / k; gaps.append(gap); lead += 1 - min(gap, longest); leads.append(lead / half)
     return 2 ** np.std(leads) - 1, np.std(gaps) / np.mean(gaps), np.mean(gaps)
 
+def vote(by, factor, grown=2 ** 20, half=512, hours=10):
+    """Mining has grown `grown` times since the first block, so the chain is half * log2(grown) blocks ahead of its timetable. Then a block is meant to take `factor` times as long as before.
+    The puzzle doubles for every `half` blocks ahead. by == 'time': the lead in seconds is divided by today's block time. by == 'blocks': the lead is a running number of blocks.
+    Every wait is its expected value, and everybody is honest. Returns the first wait in seconds, the blocks of the first minute, and how long a block takes after an hour and after `hours`, as a multiple of what is meant."""
+    old = 2 ** 33 * TICK; new = old * factor; ahead = half * math.log2(grown); lead = ahead * old; now = n = minute = 0; first = hour = None
+    while now < hours * 3600:
+        a = lead / new if by == "time" else ahead                                   # how many blocks the chain is ahead just then
+        rate = grown / 2 ** (a / half) / old; fall = math.log(2) / (half * new)     # blocks a second as the wait begins, and how fast the puzzle gets easier while everybody waits
+        w = math.log(1 + fall / rate) / fall; now += w; n += 1; lead += new - w; ahead += 1 - w / new
+        if first is None: first = w
+        if now <= 60: minute = n
+        if hour is None and now >= 3600: hour = w / new
+    return first, minute, hour, w / new
+
 if __name__ == "__main__":
     cases = sorted({(round(d / B, 9), h) for d in DELAYS for B in TIMES for h in [1.0] + [round(1 - x, 2) for x in ATTACKERS]}); share = dict(zip(cases, stale(cases))); gone = lambda d, B, h=1.0: share[round(d / B, 9), round(h, 2)]
     line = lambda name, cells: print("%-52s" % name + "".join("%9s" % c for c in cells)); times = ["%.2f" % B for B in TIMES]
@@ -92,3 +107,7 @@ if __name__ == "__main__":
     for n, text in ((512, "as on Earth, with blocks of 6 seconds"), (16, "with blocks of 3 minutes"), (4, "of 13 minutes"), (1, "of 52 minutes"), (1 / 8, "of 7 hours, a quarter of a day")):
         swing, spread, _ = clockwork(n); print("   %7.3f blocks, %-40s the puzzle swings by %3.0f%% as a rule, and the time between two blocks by %.0f%% of its mean" % (n, text + ":", 100 * swing, 100 * spread))
     print("   If it counts 512 blocks' time instead, every world is like the first line. And because the time between two blocks counts for at most two days (rule 7.2), the clock of a world runs slow by %.1f%% with blocks of a whole day, by %.1f%% with half a day, and by %.2f%% with a quarter." % tuple(100 * (clockwork(512, longest=n)[2] - 1) for n in (2, 4, 8)))
+    print("\n4. A vote changes the block time (rule 7.4) after mining has grown a millionfold. If the puzzle goes by the time that the chain is ahead, divided by today's block time, it jumps. If the lead is counted in blocks (rule 7.2), it doesn't:")
+    for factor, name in ((.5, "half as long"), (2, "twice as long")):
+        for by, what in (("time", "by the time:"), ("blocks", "by the number of blocks:")):
+            first, minute, hour, end = vote(by, factor); print("   a block takes %-14s %-25s the first one comes after %s, %5d in the first minute. After an hour, a block takes %s what it should, and after ten hours %.2f times" % (name + ",", what, "%.1f hours" % (first / 3600) if first > 600 else "%.1f seconds" % first, minute, "%.2f times" % hour if hour and hour < 100 else "thousands of times", end))

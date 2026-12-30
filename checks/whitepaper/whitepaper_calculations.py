@@ -44,7 +44,7 @@ new = lambda t, half=None: 1 - out(t - 1, half) / out(t, half)  # year t's new c
 def bitcoin_out(t):                           # Bitcoin by its schedule, halving every four years
     n = int(t // 4); return 1 - 0.5**n * (1 - 0.5 * (t / 4 - n))
 AGES = (1, 2, 5, 10, 26, 51, 100)
-W = dict(out="4.0, 7.7, 17, 30, 53, 71, 84%", new="100, 48, 17, 7.4, 1.9, 0.7, 0.2%", grow="7.5", age="3.5%", hold="1.8%", ten="nine", five="four", sixty="46th", part="almost two thirds", mark=250, two="eight and a half", watts="four", long="0.19%", y50="0.8%", ten_="7%")      # what the paper says
+W = dict(out="4.0, 7.7, 17, 30, 53, 71, 84%", new="100, 48, 17, 7.4, 1.9, 0.7, 0.2%", grow="7.5", age="3.5%", hold="1.8%", ten="nine", five="four", sixty="46th", part="almost two thirds", mark=250, two="eight and a half", watts="four", long="0.19%", y46="0.8%", ten_="7%")      # what the paper says
 show("6, B", "coins out after 1, 2, 5, 10, 26, 51 and 100 years: " + W["out"], ", ".join(pct(out(t)) for t in AGES))
 show("B",  "of those, new in that year: " + W["new"], ", ".join(pct(new(t)) for t in AGES))
 show("6, B", "Bitcoin at that age, by its schedule: 12.5, 25, 56, 81, 99, nearly 100, nearly 100%", ", ".join(pct(bitcoin_out(t)) for t in AGES))
@@ -114,7 +114,7 @@ def miners(loss, years, steps=200, half=None, prizes=0.0, fees=FEES, term=T, cur
 low = lambda run: min((r for r in run if r[0] > 30), key=lambda r: r[1])
 at  = lambda run, t: next(r for r in run if r[0] >= t)
 full, half_, none = (miners(x, 5000) for x in (MARKS, MARKS / 2, 0.0))
-show("6",  "Figure 3: pay in years 10, 50 and 200: %s, %s, %s" % (W["ten_"], W["y50"], W["long"]), ", ".join(pct(at(full, y)[1], 2) for y in (10, 50, 200)))
+show("6",  "Figure 3: pay in years 10, 46 and 200: %s, %s, %s" % (W["ten_"], W["y46"], W["long"]), ", ".join(pct(at(full, y)[1], 2) for y in (10, 46, 200)))
 show("6",  "it levels off at 0.135%", pct(full[-1][1], 3))
 show("6",  "after a hundred years, new coins still make up %s of the pay" % W["part"], pct(at(full, 100)[3]))
 show("6",  "with half the losses it levels off at 0.07%, almost twice our low mark", "%s, %.1f times" % (pct(half_[-1][1], 3), half_[-1][1] / MARK))
@@ -176,6 +176,7 @@ show("B",  "to out-mine all of Bitcoin's miners for that long costs about $1.6 m
 show("B",  "at the same age and the same worth, it would be %s times as much on our chain" % W["five"], "%.1f times" % (at(fine, 17.99)[1] / BITCOIN))
 
 # ---------------------------------------------------------------- electricity (Appendix B, on section 11)
+show("B 9", "if every world took all of its coins along when it died, the units would get scarce after some 70 times as long as a world lasts", "%.0f times, until a hundred billion worlds have 10^30 electrons each (a kilogram of them)" % math.log(2**236 / (1e11 * 1e30)))
 show("B 11", "at Bitcoin's age and worth, ours could use up to %s times as much electricity, if its miners spend as large a part of their pay on it" % W["watts"], "%.1f times" % (at(fine, 17.99)[1] / BITCOIN))
 show("B 11", "in the long run it would be less than a fifth of what Bitcoin uses today", pct(full[-1][1] / BITCOIN, 0))
 

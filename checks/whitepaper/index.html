@@ -120,7 +120,7 @@ main[hidden]{display:none}
 <p><a href="silent_bitcoins.py">The program</a>, and <a href="silent_bitcoins.txt">what it prints</a></p></article>
 <article class="paper"><h3>How long should a block take?</h3>
 <p class="meta">Python 3 with NumPy, two minutes. It needs simulation_checks.py beside it</p>
-<p>Quick blocks bring a payment onto the chain sooner, but more of them lose their race against another one. The program compares seven block times, from 0.76 to 48 seconds, on a quick, a middling and a slow network, against somebody with 30%, 40% or 45% of the hash power. Six seconds is the shortest with which a large payment gets safe in all nine cases. The program also shows why the puzzle has to go by blocks, and not by minutes, if another world chooses another pace.</p>
+<p>Quick blocks bring a payment onto the chain sooner, but more of them lose their race against another one. The program compares seven block times, from 0.76 to 48 seconds, on a quick, a middling and a slow network, against somebody with 30%, 40% or 45% of the hash power. Six seconds is the shortest with which a large payment gets safe in all nine cases. The program also shows why the puzzle has to go by blocks, and not by minutes: for worlds that choose another pace, and for the day on which a vote changes ours.</p>
 <p><a href="block_time.py">The program</a>, and <a href="block_time.txt">what it prints</a></p></article>
 <article class="paper"><h3>How the dormancy period limits trade between stars</h3>
 <p class="meta">Python 3, no packages, a few seconds</p>
@@ -160,7 +160,7 @@ main[hidden]{display:none}
 <p><a href="boxes_allow_the_most.lean">The proof</a></p></article>
 <article class="paper"><h3>However rich somebody is, the fee holds blocks to their size</h3>
 <p class="meta">Lean 4.34.0, without any library, a few seconds</p>
-<p>The base fee doubles for every eleven blocks’ worth that come in too fast. So over any stretch of the chain, all blocks together never take in more than they aim at, but for 2,615 blocks’ worth, some four and a half hours. By then, a single byte would cost more than all the coins that will ever exist.</p>
+<p>The base fee doubles for every eleven blocks’ worth that come in too fast. So over any stretch of the chain, all blocks together never take in more than they aim at, but for 2,615 blocks’ worth, almost four and a half hours. By then, a single byte would cost more than all the coins that will ever exist.</p>
 <p><a href="fee_holds_the_size.lean">The proof</a></p></article>
 <article class="paper"><h3>Does one money for many worlds need a root?</h3>
 <p class="meta">Lean 4.34.0 with Mathlib, a few seconds</p>
