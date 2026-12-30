@@ -1,11 +1,11 @@
 1. A neighbor's broken ledger, and nobody looks: 100 coins of somebody who never dealt with it bring 10
-   far apart, no message gets lost: 29881 gifts looked at, 0 turned down
-   near neighbors: 33432 gifts looked at, 0 turned down
-   far apart, 40% lost: 29498 gifts looked at, 0 turned down
-   near, hardly anything in the boxes: 205736 gifts looked at, 0 turned down
-   the same, 40% lost: 205746 gifts looked at, 0 turned down
-   near, one falls silent for good: 19022 gifts looked at, 0 turned down
-   one sleeps, and does what step 20 says: 32490 gifts looked at, 0 turned down
-2. Good worlds: 0 of 555805 turned down (280 histories)
-   one sleeps, and goes by its own books: 31228 gifts looked at, 6356 turned down
-3. And: 6356 of 31228 turned down (40 histories)
+   far apart, no message gets lost: 30000 gifts looked at, 0 turned down
+   near neighbors: 33640 gifts looked at, 0 turned down
+   far apart, 40% lost: 29232 gifts looked at, 0 turned down
+   near, hardly anything in the boxes: 205522 gifts looked at, 0 turned down
+   the same, 40% lost: 205727 gifts looked at, 0 turned down
+   near, one falls silent for good: 19280 gifts looked at, 0 turned down
+   one sleeps, and does what step 20 says: 32475 gifts looked at, 0 turned down
+2. Good worlds: 0 of 555876 turned down (280 histories)
+   one sleeps, and goes by its own books: 30554 gifts looked at, 6649 turned down
+3. And: 6649 of 30554 turned down (40 histories)
