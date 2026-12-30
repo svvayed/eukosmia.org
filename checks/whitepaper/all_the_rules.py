@@ -241,6 +241,7 @@ class Ledger:
             b = s.boxes.get(m.box)
             if b is None or b.world != m.world or m.box not in s.before[0] or m.knows >= h: raise Void("9.3 its box is gone")
             if m.box in s.wrote or sum(x.box == m.box for x in p.messages) > 1: raise Void("9.3 a second message from the same world in one block")
+            if m.box in m.sums: raise Void("9.3 it names its own box as a receiver")
             if 0 in m.sums and (m.ends[-1] != m.sums[0][:2] or any(x[0] >= y[0] for x, y in zip(m.ends, m.ends[1:]))): raise Void("9.2 its lists don't grow from one to the next")
         home = sum(v for v, target in p.gifts if target[0] in ("home", "out"))
         if home and home > s.may_pass_on(): raise Void("2.5 this world hasn't received that much")

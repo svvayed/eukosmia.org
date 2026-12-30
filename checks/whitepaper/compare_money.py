@@ -17,6 +17,7 @@ def state(L):
     """My state, laid out as the file has it."""
     return {
         "clock": L.clock,
+        "places": L.next_place,
         "wages": L.wages,
         "prizes": L.prizes,
         "dust": L.dust,

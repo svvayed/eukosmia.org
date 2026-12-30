@@ -93,6 +93,9 @@ def state(L):
         "boxes": boxes,
         "lots": sorted([l.box, l.start, l.end, l.y, l.d, sorted(l.spent)] for l in L.lots.values()),
         "pay": L.pay.get(L.day - 1, 0), "done": L.done.get(L.day - 1, 0),
+        "places": L.next_place, "opened": L.next_box - 1,
+        "work_today": L.work_today, "gone_today": L.gone_today,
+        "book": {"blocks": L.c, "misses": L.m, "locks": {str(k): list(v) for k, v in sorted(L.book.items())}},
     }
 
 

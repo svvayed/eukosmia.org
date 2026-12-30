@@ -1,6 +1,6 @@
 """A second program for steps 11 to 22 in Part 3 of the Eukosmia Specification, written from that text only, to replay a story and compare the whole state after each block. It shares no code with worlds_ref.py.
 usage: python3 second_reader_worlds.py numbers_worlds.json
-Written by Claude, a model made by Anthropic (28 to 30 December 2026). No person has checked it yet. (On the 29th and 30th, other copies of Claude added `allowed`, so that it refuses payments, the new step 18, the end of the new coins, boxes that pay nobody when they run out, and what goes into the prizes and comes out of them.)"""
+Written by Claude, a model made by Anthropic (28 to 30 December 2026). No person has checked it yet. (On the 29th and 30th, other copies of Claude added `allowed`, so that it refuses payments, the new step 18, the end of the new coins, boxes that pay nobody when they run out, and what goes into the prizes and comes out of them. And after each block it forgets everything, and goes on from the state that the story gives.)"""
 import json,sys
 d=json.load(open(sys.argv[1])); R=d['rules']; CAP,DAY,P,HALF,END,FINDER,PRIZE,BACK,START,SHARE,WEEK,LONG=(R[k] for k in('CAP','DAY','P','HALF','END','FINDER','PRIZE','BACK','START','SHARE','WEEK','LONG')); STEPS=DAY//R['BLOCK']
 still=lambda c:CAP*HALF*(END-c)**2//((c+HALF)*END**2) if c<END else 0
@@ -102,7 +102,7 @@ def allowed(q,t):                                                  # may this pa
         if any(not 1<=x<=CAP for x in [x for _,x in y['gives']]+[x for x,_ in y['makes']]) or y.get('claims',0)>free:return False
         return v*f(age(t,dd))//P**2+y.get('claims',0)==sum(x for _,x in y['gives'])+sum(x for x,_ in y['makes'])+y.get('into_prizes',0)
     M=[m['box'] for m in q['messages']]
-    return len(set(M))==len(M) and all(n in before and n not in heard for n in M) and all(m['day']<=t and all(a<b for a,b in zip(m['lists'],m['lists'][1:])) for m in q['messages'])
+    return len(set(M))==len(M) and all(n in before and n not in heard for n in M) and all(m['day']<=t and all(a<b for a,b in zip(m['lists'],m['lists'][1:])) and all(r!=m['box'] for r,_ in m['given']) for m in q['messages'])
 refused=0
 for B in d['story']:
     bad=0;heard=set();first=nextplace
@@ -112,7 +112,7 @@ for B in d['story']:
         if s==B['stale']:
             before={n:(b['height'],b['coins']) for n,b in box.items()}
             for l in lots:l.pop('new',0)
-            c+=1;n_+=2;free=prizes;book.setdefault('f',[0,0,0])[0]+=1 if B['block'] else 0;book.setdefault('a',[0,0,0])[1]+=1;book.setdefault('b',[0,0,0])[1]+=1
+            c+=1;n_+=2;free=prizes;(book.setdefault('f',[0,0,0]) if B['block'] else [0])[0]+=1;book.setdefault('a',[0,0,0])[1]+=1;book.setdefault('b',[0,0,0])[1]+=1
             for q in B['does']:
                 if allowed(q,t)==('void' in q):bad+=1;print('block',B['block'],'does this payment count?',allowed(q,t),q)
                 if not allowed(q,t):refused+=1;continue
@@ -134,8 +134,12 @@ for B in d['story']:
     work_today+=B['work']
     for b in box.values():b['least']=min(b['least'],b['coins'])
     mine=dict(clock=clock,coins={str(k):v for k,v in sorted(coins.items())},idle={str(k):v for k,v in sorted(idle.items()) if v},dust=dust,prizes=prizes,wages=wages,expired=expired,
-        boxes={str(n):dict(b,given={str(m):x for m,x in sorted(b['given'].items())}) for n,b in sorted(box.items())},lots=[[l['n'],l['a'],l['b'],l['y'],l['d'],sorted(l['bits'])] for l in sorted(lots,key=lambda l:(l['n'],l['b']))],pay=pay[-1],done=done[-1])
+        boxes={str(n):dict(b,given={str(m):x for m,x in sorted(b['given'].items())}) for n,b in sorted(box.items())},lots=[[l['n'],l['a'],l['b'],l['y'],l['d'],sorted(l['bits'])] for l in sorted(lots,key=lambda l:(l['n'],l['b']))],pay=pay[-1],done=done[-1],
+        places=nextplace,opened=opened,work_today=work_today,gone_today=new(t)-to_home,book=dict(blocks=c,misses=n_,locks={l:book[l] for l in sorted(book)}))
     for k in B['then']:
         if B['then'][k]!=mine[k]:bad+=1;print('block',B['block'],k,'differs');print('  story:',json.dumps(B['then'][k])[:900]);print('  mine :',json.dumps(mine[k])[:900])
     if bad:sys.exit(1)
+    back=lambda x:{k:back(v) for k,v in reversed(list(x.items()))} if isinstance(x,dict) else x;T=back(json.loads(json.dumps(B['then'])))          # is the state that the text names complete? Forget everything, and go on from what the story says (and from the two sums at the end of each day). Everything stands the other way round, because the order means nothing
+    clock,dust,prizes,wages,expired,nextplace,opened,work_today=(T[k] for k in('clock','dust','prizes','wages','expired','places','opened','work_today'));to_home=new(t)-T['gone_today'];c,n_,book=T['book']['blocks'],T['book']['misses'],T['book']['locks']
+    coins={int(k):v for k,v in T['coins'].items()};idle={int(k):v for k,v in T['idle'].items()};box={int(n):dict(b,given={int(m):x for m,x in b['given'].items()}) for n,b in T['boxes'].items()};lots=[dict(n=l[0],a=l[1],b=l[2],y=l[3],d=l[4],bits=l[5]) for l in T['lots']]
 print('all',len(d['story']),'blocks the same,',refused,'payments refused')

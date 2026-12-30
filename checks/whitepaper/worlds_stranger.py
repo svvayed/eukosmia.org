@@ -5,8 +5,8 @@ worlds_stranger.py
 Boxes and other worlds, after steps 11 to 22 of "The Eukosmia Specification"
 (version 0.1), on top of money_stranger.py. Written from the text alone, by
 somebody who has seen no other program for it. It agreed with all of the story of
-that day on its first run. Only one line has changed since, together with the text:
-it is marked in `count_work`.
+that day on its first run. Two places have changed since, together with the
+text: they are marked in `examine` and in `count_work`.
 Written by Claude, a model made by Anthropic (30 December 2026). No person has
 checked it yet.
 
@@ -280,6 +280,8 @@ class WorldLedger(Ledger):
                 raise Void("brings a message for a box that was not on the list")
             if msg.day > now.t:
                 raise Void("brings a message that names a day later than today")
+            if msg.box in msg.others:       # added on 30 December, as it was to the text
+                raise Void("brings a message that names its own box as a receiver")
             for (one, _), (two, _) in zip(msg.lines, msg.lines[1:]):
                 if two <= one:
                     raise Void("brings a message whose lines do not grow")

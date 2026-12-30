@@ -1,5 +1,5 @@
 {
- "what": "Numbers to check a program against, for steps 1 to 10 of Part 3 of the Eukosmia Specification. 'out', 'new' and 'left' hold values of the formulas with the real numbers (by day, or by age), 'left_small' the same for tiny amounts ('amount,age'), and 'shares' what a day pays. 'small_story' is a story with the small numbers of 'small_rules'. Its blocks are counted from 1. 'finder' is the lock of whoever found the block (nobody's for the first one). 'named' holds the locks of all near misses and stale blocks that it names, together, and 'stale' says how many of them are stale blocks. 'contents' are its payments: 'spends' the places of the coins that go, 'worth' what each of them brings on that day, 'to_nobody' what comes to belong to nobody (such as the base fee), 'makes' the new coins, and 'places' the places that they get. 'after' is the whole state after the block. A day's pay still lies in 'wages' after its last block.",
+ "what": "Numbers to check a program against, for steps 1 to 10 of Part 3 of the Eukosmia Specification. 'out', 'new' and 'left' hold values of the formulas with the real numbers (by day, or by age), 'left_small' the same for tiny amounts ('amount,age'), and 'shares' what a day pays. 'small_story' is a story with the small numbers of 'small_rules'. Its blocks are counted from 1. 'finder' is the lock of whoever found the block (nobody's for the first one). 'named' holds the locks of all near misses and stale blocks that it names, together, and 'stale' says how many of them are stale blocks. 'contents' are its payments: 'spends' the places of the coins that go, 'worth' what each of them brings on that day, 'to_nobody' what comes to belong to nobody (such as the base fee), 'makes' the new coins, and 'places' the places that they get. 'after' is the whole state after the block, so a program can also begin at any of them. (Its own 'places' says how many places on the list have been given out so far.) A day's pay still lies in 'wages' after its last block.",
  "rules": {
   "CAP": "110427941548649020598956093796432407239217743554726184882600387580788736",
   "BLOCK": 8589934592,
@@ -91,6 +91,7 @@
    "contents": [],
    "after": {
     "clock": 1,
+    "places": 0,
     "wages": 279762,
     "prizes": 0,
     "dust": 0,
@@ -114,6 +115,7 @@
    "contents": [],
    "after": {
     "clock": 2,
+    "places": 0,
     "wages": 279762,
     "prizes": 0,
     "dust": 0,
@@ -153,6 +155,7 @@
    "contents": [],
    "after": {
     "clock": 4,
+    "places": 0,
     "wages": 279762,
     "prizes": 0,
     "dust": 0,
@@ -191,6 +194,7 @@
    "contents": [],
    "after": {
     "clock": 5,
+    "places": 3,
     "wages": 199405,
     "prizes": 0,
     "dust": 0,
@@ -242,6 +246,7 @@
    "contents": [],
    "after": {
     "clock": 7,
+    "places": 3,
     "wages": 199405,
     "prizes": 0,
     "dust": 0,
@@ -325,6 +330,7 @@
    ],
    "after": {
     "clock": 8,
+    "places": 5,
     "wages": 199405,
     "prizes": 0,
     "dust": 0,
@@ -383,6 +389,7 @@
    "contents": [],
    "after": {
     "clock": 11,
+    "places": 8,
     "wages": 145833,
     "prizes": 0,
     "dust": 0,
@@ -481,6 +488,7 @@
    ],
    "after": {
     "clock": 13,
+    "places": 13,
     "wages": 108334,
     "prizes": 0,
     "dust": 0,
@@ -599,6 +607,7 @@
    ],
    "after": {
     "clock": 14,
+    "places": 15,
     "wages": 108334,
     "prizes": 0,
     "dust": 0,
@@ -720,6 +729,7 @@
    ],
    "after": {
     "clock": 15,
+    "places": 17,
     "wages": 108334,
     "prizes": 0,
     "dust": 0,
@@ -838,6 +848,7 @@
    ],
    "after": {
     "clock": 16,
+    "places": 19,
     "wages": 108334,
     "prizes": 0,
     "dust": 0,
@@ -934,6 +945,7 @@
    "contents": [],
    "after": {
     "clock": 17,
+    "places": 22,
     "wages": 81060,
     "prizes": 0,
     "dust": 0,
@@ -1062,6 +1074,7 @@
    ],
    "after": {
     "clock": 18,
+    "places": 24,
     "wages": 81060,
     "prizes": 0,
     "dust": 0,
@@ -1202,6 +1215,7 @@
    ],
    "after": {
     "clock": 21,
+    "places": 28,
     "wages": 68277,
     "prizes": 489,
     "dust": 2,
@@ -1352,6 +1366,7 @@
    ],
    "after": {
     "clock": 22,
+    "places": 30,
     "wages": 68277,
     "prizes": 489,
     "dust": 2,
@@ -1493,6 +1508,7 @@
    ],
    "after": {
     "clock": 24,
+    "places": 32,
     "wages": 68277,
     "prizes": 489,
     "dust": 2,
@@ -1642,6 +1658,7 @@
    ],
    "after": {
     "clock": 25,
+    "places": 37,
     "wages": 84392,
     "prizes": 2986,
     "dust": 8,
@@ -1795,6 +1812,7 @@
    ],
    "after": {
     "clock": 27,
+    "places": 39,
     "wages": 84392,
     "prizes": 2986,
     "dust": 9,
@@ -1949,6 +1967,7 @@
    ],
    "after": {
     "clock": 28,
+    "places": 41,
     "wages": 84392,
     "prizes": 2986,
     "dust": 9,
@@ -2115,6 +2134,7 @@
    ],
    "after": {
     "clock": 30,
+    "places": 46,
     "wages": 98047,
     "prizes": 7029,
     "dust": 3,
@@ -2300,6 +2320,7 @@
    ],
    "after": {
     "clock": 32,
+    "places": 48,
     "wages": 98047,
     "prizes": 7029,
     "dust": 3,
@@ -2446,6 +2467,7 @@
    "contents": [],
    "after": {
     "clock": 33,
+    "places": 51,
     "wages": 88637,
     "prizes": 10924,
     "dust": 0,
@@ -2628,6 +2650,7 @@
    ],
    "after": {
     "clock": 35,
+    "places": 53,
     "wages": 88637,
     "prizes": 10924,
     "dust": 0,
@@ -2811,6 +2834,7 @@
    ],
    "after": {
     "clock": 36,
+    "places": 55,
     "wages": 88637,
     "prizes": 10924,
     "dust": 0,
@@ -2996,6 +3020,7 @@
    ],
    "after": {
     "clock": 37,
+    "places": 59,
     "wages": 96725,
     "prizes": 15673,
     "dust": 6,
@@ -3172,6 +3197,7 @@
    ],
    "after": {
     "clock": 38,
+    "places": 61,
     "wages": 96725,
     "prizes": 15673,
     "dust": 6,
@@ -3362,6 +3388,7 @@
    ],
    "after": {
     "clock": 39,
+    "places": 63,
     "wages": 96725,
     "prizes": 15673,
     "dust": 13,
@@ -3556,6 +3583,7 @@
    ],
    "after": {
     "clock": 40,
+    "places": 65,
     "wages": 96725,
     "prizes": 15673,
     "dust": 17,
@@ -3732,6 +3760,7 @@
    ],
    "after": {
     "clock": 41,
+    "places": 70,
     "wages": 63856,
     "prizes": 18539,
     "dust": 2,
@@ -3889,6 +3918,7 @@
    "contents": [],
    "after": {
     "clock": 42,
+    "places": 70,
     "wages": 63856,
     "prizes": 18539,
     "dust": 2,
@@ -4050,6 +4080,7 @@
    "contents": [],
    "after": {
     "clock": 43,
+    "places": 70,
     "wages": 63856,
     "prizes": 18539,
     "dust": 2,
@@ -4242,6 +4273,7 @@
    ],
    "after": {
     "clock": 44,
+    "places": 72,
     "wages": 63856,
     "prizes": 18539,
     "dust": 2,
@@ -4425,6 +4457,7 @@
    ],
    "after": {
     "clock": 45,
+    "places": 77,
     "wages": 89455,
     "prizes": 23260,
     "dust": 7,
@@ -4631,6 +4664,7 @@
    ],
    "after": {
     "clock": 48,
+    "places": 79,
     "wages": 89455,
     "prizes": 23260,
     "dust": 7,
@@ -4838,6 +4872,7 @@
    ],
    "after": {
     "clock": 51,
+    "places": 84,
     "wages": 118764,
     "prizes": 29796,
     "dust": 16,
@@ -5007,6 +5042,7 @@
    ],
    "after": {
     "clock": 52,
+    "places": 86,
     "wages": 118764,
     "prizes": 29796,
     "dust": 16,
@@ -5185,6 +5221,7 @@
    ],
    "after": {
     "clock": 53,
+    "places": 90,
     "wages": 155336,
     "prizes": 38372,
     "dust": 7,
@@ -5364,6 +5401,7 @@
    ],
    "after": {
     "clock": 54,
+    "places": 92,
     "wages": 155336,
     "prizes": 38372,
     "dust": 9,
@@ -5535,6 +5573,7 @@
    ],
    "after": {
     "clock": 55,
+    "places": 94,
     "wages": 155336,
     "prizes": 38372,
     "dust": 9,
@@ -5714,6 +5753,7 @@
    ],
    "after": {
     "clock": 56,
+    "places": 96,
     "wages": 155336,
     "prizes": 38372,
     "dust": 9,
@@ -5879,6 +5919,7 @@
    ],
    "after": {
     "clock": 57,
+    "places": 101,
     "wages": 45097,
     "prizes": 39544,
     "dust": 5,
@@ -6050,6 +6091,7 @@
    ],
    "after": {
     "clock": 58,
+    "places": 103,
     "wages": 45097,
     "prizes": 39544,
     "dust": 8,
@@ -6233,6 +6275,7 @@
    ],
    "after": {
     "clock": 61,
+    "places": 108,
     "wages": 29896,
     "prizes": 39697,
     "dust": 6,
@@ -6404,6 +6447,7 @@
    ],
    "after": {
     "clock": 62,
+    "places": 110,
     "wages": 29896,
     "prizes": 39697,
     "dust": 6,
@@ -6561,6 +6605,7 @@
    "contents": [],
    "after": {
     "clock": 63,
+    "places": 110,
     "wages": 29896,
     "prizes": 39697,
     "dust": 6,
@@ -6744,6 +6789,7 @@
    ],
    "after": {
     "clock": 64,
+    "places": 112,
     "wages": 29896,
     "prizes": 39697,
     "dust": 6,
@@ -6928,6 +6974,7 @@
    ],
    "after": {
     "clock": 65,
+    "places": 117,
     "wages": 7810,
     "prizes": 38435,
     "dust": 18,
@@ -7114,6 +7161,7 @@
    ],
    "after": {
     "clock": 66,
+    "places": 119,
     "wages": 7810,
     "prizes": 38435,
     "dust": 18,
@@ -7290,6 +7338,7 @@
    ],
    "after": {
     "clock": 67,
+    "places": 121,
     "wages": 7810,
     "prizes": 38435,
     "dust": 18,
@@ -7442,6 +7491,7 @@
    "contents": [],
    "after": {
     "clock": 68,
+    "places": 121,
     "wages": 7810,
     "prizes": 38435,
     "dust": 18,
@@ -7621,6 +7671,7 @@
    ],
    "after": {
     "clock": 69,
+    "places": 126,
     "wages": 28074,
     "prizes": 38521,
     "dust": 7,
@@ -7812,6 +7863,7 @@
    ],
    "after": {
     "clock": 70,
+    "places": 128,
     "wages": 28074,
     "prizes": 38521,
     "dust": 11,
@@ -7999,6 +8051,7 @@
    ],
    "after": {
     "clock": 71,
+    "places": 130,
     "wages": 28074,
     "prizes": 38521,
     "dust": 11,
@@ -8182,6 +8235,7 @@
    ],
    "after": {
     "clock": 72,
+    "places": 132,
     "wages": 28074,
     "prizes": 38521,
     "dust": 11,
@@ -8351,6 +8405,7 @@
    ],
    "after": {
     "clock": 73,
+    "places": 137,
     "wages": 65468,
     "prizes": 40985,
     "dust": 10,
@@ -8497,6 +8552,7 @@
    "contents": [],
    "after": {
     "clock": 75,
+    "places": 137,
     "wages": 65468,
     "prizes": 40985,
     "dust": 10,
@@ -8680,6 +8736,7 @@
    ],
    "after": {
     "clock": 76,
+    "places": 139,
     "wages": 65468,
     "prizes": 40985,
     "dust": 10,
@@ -8862,6 +8919,7 @@
    ],
    "after": {
     "clock": 79,
+    "places": 144,
     "wages": 106809,
     "prizes": 45974,
     "dust": 1,
@@ -9060,6 +9118,7 @@
    ],
    "after": {
     "clock": 80,
+    "places": 146,
     "wages": 106809,
     "prizes": 45974,
     "dust": 2,
@@ -9258,6 +9317,7 @@
    ],
    "after": {
     "clock": 82,
+    "places": 151,
     "wages": 132389,
     "prizes": 52371,
     "dust": 8,

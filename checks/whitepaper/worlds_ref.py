@@ -55,7 +55,7 @@ class Worlds(Money):
         Returns None if one of them isn't right (then the payment is void), False if they're only a sign of life because their sums have to wait, and True if the sums count."""
         t = s.today()
         ends = {n: [e for e in m.get("lists") or () if e < m["given"][0]] + [m["given"][0]] if 0 in m.get("given", {}) else [] for n, m in those.items()}
-        if any(n not in s.before or n in s.heard or m["day"] > t or list(m.get("lists") or ends[n]) != sorted(set(ends[n])) for n, m in those.items()): return None
+        if any(n not in s.before or n in s.heard or m["day"] > t or n in (m.get("given") or {}) or list(m.get("lists") or ends[n]) != sorted(set(ends[n])) for n, m in those.items()): return None
         for n, m in those.items():                               # each is a sign of life, and its work counts
             b = s.boxes[n]; s.heard.add(n); b.named = max(b.named, m["day"]); s.touch(b, t)
             if m.get("work") is not None and m["day"] >= s.START: s.count_work(b, m["day"], m["work"])
