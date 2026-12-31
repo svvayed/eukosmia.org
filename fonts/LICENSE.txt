@@ -191,6 +191,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -----------------------------------------------------------
 
-The file eukosmia-greek.woff2 (Eukosmia Greek) holds eight letters of a typeface by the Greek Font Society:
+The file eukosmia-greek.woff2 (Eukosmia Greek) holds twelve letters of a typeface by the Greek Font Society:
 Copyright (c) 2007, Greek Font Society (www.greekfontsociety.org | gfs@greekfontsociety.org), with Reserved Font Name 'GFS Porson'.
 It is licensed under the same SIL Open Font License, Version 1.1, as printed above.
