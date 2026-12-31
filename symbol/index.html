@@ -84,7 +84,11 @@ main[hidden]{display:none}
 
 .plate2{margin:2.2rem 0 0;max-width:41rem;background:#000A0E;color:#F9F1FF;border:1px solid var(--line);display:flex;justify-content:center;gap:clamp(2.2rem,11vw,6rem);padding:clamp(2.6rem,9vw,5rem) 1rem}
 .grid{overflow:visible}.ln{fill:none;stroke:#7E7887;stroke-width:1;vector-effect:non-scaling-stroke}
-.lede~p{max-width:41rem;margin:1.1rem 0 0}
+.lede~p{max-width:41rem;margin:1.1rem 0 0;text-wrap:pretty}
+.lede~.strip{display:grid;grid-template-columns:repeat(35,1fr);margin:1.3rem 0 1.4rem;padding:0 1px 1px 0}
+.strip i{aspect-ratio:1;display:flex;align-items:center;justify-content:center;margin:0 -1px -1px 0;border:1px solid #7E7887;font:400 .68rem/1 ui-monospace,Menlo,Consolas,monospace}
+.b1{background:#F9F1FF;color:#000A0E}.b0{background:#000A0E;color:#F9F1FF}
+@media(max-width:46rem){.lede~.strip{grid-template-columns:repeat(18,1fr)}.strip i{font-size:.66rem}}
 .warning+p{margin-top:1.6rem}
 @font-face{font-family:'Eukosmia Greek';src:url(../fonts/eukosmia-greek.woff2?v=2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 .gr{font-family:"Eukosmia Greek","GFS Didot",serif;font-size:1.06em;line-height:1}
@@ -107,6 +111,9 @@ h1,h2,h3,.lede{color:var(--white)}h1 a{color:inherit}
 <p>The meander, in Greek <span class="gr" lang="el">μαίανδρος</span> (<em>maíandros</em>), is an ornament of ancient Greece. It’s also called the Greek key. One turn of it, cut on one side, has a short bar in the middle and an arm from each end. So does our galaxy, and seen from above, from its north, its arms wind the same way.</p>
 <p>The symbol fits on a grid, five squares wide and seven tall. All its lines and gaps are one square wide, as in most meanders. It’s a single line, 23 squares long: from the upper left, it goes four squares to the right, four down, two left, two up, two left, four down and four right. The other 12 squares are its gaps, two equal hooks of six.</p>
 <p>It has point symmetry: turned halfway around the dot in its middle, it looks the same. It has no mirror symmetry. Its mirror image would be our galaxy as seen from the south.</p>
+<p>Row by row, with a one for each white square and a zero for each black one, the symbol is a line of 35 digits:</p>
+<p class="strip" role="img" aria-label="The symbol as a line of 35 squares, a white one for each one and a black one for each zero: 11111 00001 11101 10101 10111 10000 11111"><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i><i class="b0">0</i><i class="b0">0</i><i class="b0">0</i><i class="b0">0</i><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i><i class="b0">0</i><i class="b1">1</i><i class="b1">1</i><i class="b0">0</i><i class="b1">1</i><i class="b0">0</i><i class="b1">1</i><i class="b1">1</i><i class="b0">0</i><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i><i class="b0">0</i><i class="b0">0</i><i class="b0">0</i><i class="b0">0</i><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i><i class="b1">1</i></p>
+<p>Five and seven are both prime numbers, so there are only two ways to stack 35 digits into a rectangle. Someone at another star who receives nothing but this line can try both, and find the symbol. The <a href="https://www.seti.org/research/seti-101/project-phoenix/arecibo/">Arecibo message</a>, beamed into space in 1974, used the same trick with 23 and 73.</p>
 
 <section><h2>Colors</h2><div>
 <ul class="colors">
