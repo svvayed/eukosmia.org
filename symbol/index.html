@@ -82,7 +82,9 @@ h1.title{font-size:clamp(2.15rem,7vw,4rem);line-height:1.05}
 h1 a{text-decoration-thickness:1px;text-underline-offset:.14em}
 main[hidden]{display:none}
 
-.plate2{margin:2.2rem 0 0;max-width:41rem;background:#000A0E;color:#F9F1FF;border:1px solid var(--line);display:flex;justify-content:center;padding:clamp(3.2rem,9vw,5rem) 1rem}
+.plate2{margin:2.2rem 0 0;max-width:41rem;background:#000A0E;color:#F9F1FF;border:1px solid var(--line);display:flex;justify-content:center;gap:clamp(2.2rem,11vw,6rem);padding:clamp(2.6rem,9vw,5rem) 1rem}
+.grid{overflow:visible}.ln{fill:none;stroke:#7E7887;stroke-width:1;vector-effect:non-scaling-stroke}
+.lede~p{max-width:41rem;margin:1.1rem 0 0}
 .warning+p{margin-top:1.6rem}
 @font-face{font-family:'Eukosmia Greek';src:url(../fonts/eukosmia-greek.woff2?v=2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 .gr{font-family:"Eukosmia Greek","GFS Didot",serif;font-size:1.06em;line-height:1}
@@ -92,7 +94,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}
 .colors i{display:block;height:3.3rem;border:1px solid var(--line)}
 .colors b{color:var(--white);font-weight:400}
 .colors+p{margin-top:1.5rem}
-.plate2 svg{display:block;height:clamp(12rem,36vw,17rem)}
+.plate2 svg{display:block;height:min(17rem,44vw)}
 h1,h2,h3,.lede{color:var(--white)}h1 a{color:inherit}
 </style>
 </head>
@@ -100,14 +102,16 @@ h1,h2,h3,.lede{color:var(--white)}h1 a{color:inherit}
 <main>
 <p class="back"><a href="../">Eukosmia</a></p>
 <h1>The symbol</h1>
-<div class="plate2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 7" role="img" aria-label="Eukosmia symbol"><path fill="currentColor" d="M5 0H0V1H4V4H3V2H0V7H5V6H1V3H2V5H5Z"/></svg></div>
+<div class="plate2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 7" role="img" aria-label="Eukosmia symbol"><path fill="currentColor" d="M5 0H0V1H4V4H3V2H0V7H5V6H1V3H2V5H5Z"/></svg><svg class="grid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 7" role="img" aria-label="The same symbol on a grid, five squares wide and seven tall, with a dot in the middle"><path fill="currentColor" d="M5 0H0V1H4V4H3V2H0V7H5V6H1V3H2V5H5Z"/><path class="ln" d="M0 0V7M1 0V7M2 0V7M3 0V7M4 0V7M5 0V7M0 0H5M0 1H5M0 2H5M0 3H5M0 4H5M0 5H5M0 6H5M0 7H5"/><circle cx="2.5" cy="3.5" r=".13" fill="#000A0E"/></svg></div>
 <p class="lede">One turn of the Greek meander, with the same structure as the Milky Way.</p>
-<p>The meander, in Greek <span class="gr" lang="el">μαίανδρος</span> (<em>maíandros</em>), is an ornament of ancient Greece, where the word <em>eukosmia</em> comes from. It’s also called the Greek key. One turn of it, cut on one side, has a short bar in the middle and an arm from each end. So does our galaxy, and seen from above, from its north, its arms wind the same way. The symbol is five squares wide and seven tall, and all its lines and gaps are equally wide, as in most meanders.</p>
+<p>The meander, in Greek <span class="gr" lang="el">μαίανδρος</span> (<em>maíandros</em>), is an ornament of ancient Greece. It’s also called the Greek key. One turn of it, cut on one side, has a short bar in the middle and an arm from each end. So does our galaxy, and seen from above, from its north, its arms wind the same way.</p>
+<p>The symbol fits on a grid, five squares wide and seven tall. All its lines and gaps are one square wide, as in most meanders. It’s a single line, 23 squares long: from the upper left, it goes four squares to the right, four down, two left, two up, two left, four down and four right. The other 12 squares are its gaps, two equal hooks of six.</p>
+<p>It has point symmetry: turned halfway around the dot in its middle, it looks the same. It has no mirror symmetry. Its mirror image would be our galaxy as seen from the south.</p>
 
 <section><h2>Colors</h2><div>
 <ul class="colors">
 <li><i style="background:#F9F1FF"></i><span><b>Milky Way white</b>, <code>#F9F1FF</code>, for the symbol, the name and the headings. It’s the color of our galaxy as seen from outside, <a href="https://arxiv.org/abs/1508.04446">as astronomers worked it out</a>.</span></li>
-<li><i style="background:#000A0E"></i><span><b>Void black</b>, <code>#000A0E</code>, for the background.</span></li>
+<li><i style="background:#000A0E"></i><span><b>Aether black</b>, <code>#000A0E</code>, for the background.</span></li>
 <li><i style="background:#FFC975"></i><span><b>Gold</b>, <code>#FFC975</code>, for links. It’s the color of real gold in daylight.</span></li>
 <li><i style="background:#E44A12"></i><span><b>Red</b>, <code>#E44A12</code>, only for warnings.</span></li>
 </ul>
@@ -127,7 +131,7 @@ h1,h2,h3,.lede{color:var(--white)}h1 a{color:inherit}
 <ul>
 <li>Keep it upright. Please don’t mirror it, lay it on its side or stretch it.</li>
 <li>Leave room around it, at least a fifth of its height on every side.</li>
-<li>Show it in Milky Way white on void black. If you have only one color, use black on white or white on black.</li>
+<li>Show it in Milky Way white on aether black. If you have only one color, use black on white or white on black.</li>
 </ul>
 </div></section>
 
