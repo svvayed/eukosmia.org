@@ -8,7 +8,7 @@ def curve(r, days):
     """The new coins, day by day, beside the formula in exact fractions: never more than an electron apart, never more in a day than the day before, and after the last day exactly the cap."""
     last = None
     for t in days:
-        c = t * r.DAY; exact = 1 - Fraction(r.HALF, c + r.HALF) * (1 - Fraction(min(c, r.END), r.END))**2
+        c = t * r.DAY; exact = 1 - (1 - Fraction(min(c, r.END), r.END))**r.PACE
         assert 0 <= r.out(c) - r.CAP * exact < 1 and r.new(t) >= 0 and (r.out(c) == r.CAP or c < r.END)
         assert r.new(t) <= r.new(t - 1) + 1 if t else r.out(0) == 0
     assert r.out(r.END) == r.out(9 * r.END) == r.CAP and r.new(r.END // r.DAY) == 0
@@ -16,7 +16,7 @@ def curve(r, days):
 def life(seed):
     R = random.Random(seed)
     block = R.choice([1, 2, 3]); steps = R.choice([2, 3, 5, 8]); P = R.choice([2, 3, 5, 8]); day = block * steps
-    r = Rules(cap=R.choice([1, 97, 10**3, 10**6, 10**12, 2**236]), tick_block=block, day=day, period=P * day, half=R.choice([1, 2, 7]) * P * day, end=random.Random(-seed - 1).choice([1, 2, 5, 40]) * P * day, prize=R.choice([1, 2, 16]), back=R.choice([1, 8]), finder=R.choice([2, 20]))
+    r = Rules(cap=R.choice([1, 97, 10**3, 10**6, 10**12, 2**236]), tick_block=block, day=day, period=P * day, pace=R.choice([1, 2, 3, 11]), end=random.Random(-seed - 1).choice([1, 2, 5, 40]) * P * day, prize=R.choice([1, 2, 16]), back=R.choice([1, 8]), finder=R.choice([2, 20]))
     a, b, n = Money(r), Slow(r), 0
     curve(r, range(r.END // day + 2))
     miners = [R.randrange(1000) for _ in range(R.choice([1, 3, 10]))]

@@ -29,7 +29,7 @@ class Without(Worlds):
 
 def pretends(kind, stale, days=60, steps=420):
     """By how many percent a piece of his work earns more than the same work of honest miners here, if one block in `stale` goes stale (0: none)."""
-    E = kind(Rules(cap=10**60, tick_block=1, day=steps, period=2**17 * steps, half=2**17 * steps, end=2**22 * steps)); E.START = 0; booked = {}
+    E = kind(Rules(cap=10**60, tick_block=1, day=steps, period=2**17 * steps, pace=11, end=2**21 * steps)); E.START = 0; booked = {}
     def contents(E):
         t = E.today()
         if not E.boxes and E.coins: x = E.spend(min(E.coins)); E.give(E.open(t - 1), x)                       # his ledger gets a box, and he puts some coins into it

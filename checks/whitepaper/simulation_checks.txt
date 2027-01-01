@@ -1,15 +1,15 @@
-pay: done in 1 seconds
-rivals: done in 11 seconds
-wait: done in 34 seconds
+pay: done in 0 seconds
+rivals: done in 8 seconds
+wait: done in 20 seconds
 worlds: done in 3 seconds
-sizes: done in 1 seconds
-lines: done in 55 seconds
+sizes: done in 0 seconds
+lines: done in 31 seconds
 
 Section 6 says: in the long run the miners earn what gets lost (0.13% of the coins in use a year, and the fees), and on the way there their pay never falls below that.
-    Here: 7.2% in year 10, 0.75% in year 50, 0.188% in year 200, 0.135% in year 10,000, and never less.
+    Here: 8.9% in year 10, 1.03% in year 50, 0.139% in year 200, 0.135% in year 10,000, and never less.
 
 Specification, Part 7 says: a pot is one rule more, and the miners would earn less in the first thousand years.
-    Here: without one, 1.36 times as much in year 100, 1.48 in year 200, 1.01 in year 1000.
+    Here: without one, 1.43 times as much in year 100, 1.98 in year 200, 1.00 in year 1000.
 
 Specification, Part 7 says: if nobody lost a coin for ten years, the pay would sink to two fifths of the usual for a while, and a pot would hold it almost steady.
     Here: to 0.39 of the usual, 0.94 with a pot. After 25 such years, to 0.02 and 0.87.

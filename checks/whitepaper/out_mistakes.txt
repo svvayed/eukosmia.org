@@ -1,9 +1,9 @@
 step 3: the new coins of a day are those of the day after it                                         | block 0 wages differs
-step 3: without the square                                                                           | block 0 wages differs
+step 3: with a power one lower                                                                       | block 0 wages differs
 step 4: a coin's age counts the day on which it came                                                 | block 11 dust differs
 step 4: a coin's age leaves out two days                                                             | block 15 dust differs
-step 4: decay goes in a straight line                                                                | block 29 expired differs
-step 5: a coin that is gone stays on the list for one more day                                       | block 22 coins differs
+step 4: decay goes in a straight line                                                                | block 24 does this payment count? False {'payment': {'opens': [], 'gives': [[2, 2]], 'makes': [[9, 'p']], 'spe
+step 5: a coin that is gone stays on the list for one more day                                       | block 26 coins differs
 step 5: nothing is left over from the division                                                       | block 15 dust differs
 step 5: the prizes' part is rounded up                                                               | block 15 prizes differs
 step 5: what comes back from the prizes is reckoned before the day's part goes in                    | block 15 prizes differs
@@ -11,138 +11,138 @@ step 5: what comes back from the prizes is not taken out of them                
 step 5: what comes back from the prizes does not go to the miners                                    | block 15 wages differs
 step 5: the prizes' part goes to the miners as well                                                  | block 15 wages differs
 step 5: nobody's money does not decay                                                                | block 15 dust differs
-step 6: the locks come in the order in which they were first named, and not in their own             | block 2 coins differs
-step 6: the day's coins get the date of the new day                                                  | block 2 coins differs
-step 6: what the day paid lies still only from the new day on                                        | block 2 idle differs
+step 6: the locks come in the order in which they were first named, and not in their own             | block 3 coins differs
+step 6: the day's coins get the date of the new day                                                  | block 3 coins differs
+step 6: what the day paid lies still only from the new day on                                        | block 3 idle differs
 step 6: a stale block counts as a block of the day                                                   | block 1 book differs
-step 6: a day without all its blocks pays as much to the near misses as a full one                   | block 2 coins differs
+step 6: a day without all its blocks pays as much to the near misses as a full one                   | block 3 coins differs
 step 6: the very first block has a finder                                                            | block 0 book differs
-step 7: a coin can be spent in the block with which it comes onto the list                           | block 49 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[1, 'p']], 'spends': 7
-step 7: yesterday's pay can be spent by the very block with which it comes onto the list             | block 58 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[43968, 'p']], 'spends
-step 7: a coin that is worth nothing anymore cannot be spent                                         | block 34 does this payment count? False {'payment': {'opens': [], 'gives': [], 'makes': [], 'spends': 23}}
-step 5: the next coin gets the place after the highest one on the list                               | block 69 coins differs
-step 7: a payment may make less than it brings                                                       | block 13 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[51455, 'p']], 'spends
-step 7: a payment may make more than it brings                                                       | block 9 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[66443, 'p']], 'spends'
-step 7: a coin of nothing is a coin                                                                  | block 4 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[54526, 'p'], [0, 'p']]
-step 7: a claim can bring more than the prizes hold                                                  | block 16 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[39910, 'p']], 'spends
-step 7: a claim can also bring what has been paid into the prizes in the same block                  | block 44 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[82623, 'p']], 'spends
-step 7: each claim by itself can bring all that the prizes held before the block                     | block 17 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[60456, 'p']], 'spends
-step 7: a claim is not taken out of the prizes                                                       | block 17 prizes differs
-step 7: what is paid into the prizes is taken for nobody's money                                     | block 44 idle differs
-step 7: what has decayed of a coin is not kept for the next morning                                  | block 34 dust differs
-step 7: a coin that is spent still lies in `idle`                                                    | block 3 idle differs
-4.4: a payment can name a day of any age                                                             | block 42 does this payment count? True {'payment': {'opens': [[4, 7]], 'gives': [[4, 38]], 'makes': [[33769, '
-4.4: a payment can name a day that is one day too old                                                | block 42 does this payment count? True {'payment': {'opens': [[4, 7]], 'gives': [[4, 38]], 'makes': [[33769, '
-4.4: a payment can name today                                                                        | block 27 does this payment count? True {'payment': {'opens': [[4, 8]], 'gives': [[4, 3]], 'makes': [[28219, 'p
-step 13: a box's time starts one day later than a period after `named`                               | block 36 boxes differs
-step 13: a box's time starts one day too early                                                       | block 15 boxes differs
-step 13: a box's time starts at the message, however old the day is that it names                    | block 36 boxes differs
-step 13: a box's time starts on the day that the message names                                       | block 4 boxes differs
-step 13: what is left in a box is reckoned from the first amount each day                            | block 33 expired differs
-step 14: what runs out in a box goes to the miners                                                   | block 29 wages differs
-step 14: a box that has run out stays on the list for one more day                                   | block 44 boxes differs
-step 14: a box in which nothing lies is struck off                                                   | block 11 does this payment count? False {'messages': [{'box': 1, 'height': 3, 'day': 0, 'given': [], 'lists': 
+step 7: a coin can be spent in the block with which it comes onto the list                           | block 52 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[1, 'p']], 'spends': 7
+step 7: yesterday's pay can be spent by the very block with which it comes onto the list             | block 58 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[67580, 'p']], 'spends
+step 7: a coin that is worth nothing anymore cannot be spent                                         | block 22 does this payment count? False {'payment': {'opens': [], 'gives': [], 'makes': [], 'spends': 8}}
+step 5: the next coin gets the place after the highest one on the list                               | block 4 coins differs
+step 7: a payment may make less than it brings                                                       | block 22 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[38171, 'p']], 'spends
+step 7: a payment may make more than it brings                                                       | block 37 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[17949, 'p']], 'spends
+step 7: a coin of nothing is a coin                                                                  | block 6 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[54457, 'p'], [0, 'p']]
+step 7: a claim can bring more than the prizes hold                                                  | block 14 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[55670, 'p']], 'spends
+step 7: a claim can also bring what has been paid into the prizes in the same block                  | block 14 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[55670, 'p']], 'spends
+step 7: each claim by itself can bring all that the prizes held before the block                     | block 16 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[16967, 'p']], 'spends
+step 7: a claim is not taken out of the prizes                                                       | block 16 prizes differs
+step 7: what is paid into the prizes is taken for nobody's money                                     | block 14 idle differs
+step 7: what has decayed of a coin is not kept for the next morning                                  | block 22 dust differs
+step 7: a coin that is spent still lies in `idle`                                                    | block 4 idle differs
+4.4: a payment can name a day of any age                                                             | block 42 does this payment count? True {'payment': {'opens': [[5, 7]], 'gives': [[5, 22]], 'makes': [[52202, '
+4.4: a payment can name a day that is one day too old                                                | block 42 does this payment count? True {'payment': {'opens': [[5, 7]], 'gives': [[5, 22]], 'makes': [[52202, '
+4.4: a payment can name today                                                                        | block 73 does this payment count? True {'payment': {'opens': [[5, 20]], 'gives': [[5, 20]], 'makes': [[36256, 
+step 13: a box's time starts one day later than a period after `named`                               | block 11 boxes differs
+step 13: a box's time starts one day too early                                                       | block 8 boxes differs
+step 13: a box's time starts at the message, however old the day is that it names                    | block 11 boxes differs
+step 13: a box's time starts on the day that the message names                                       | block 5 boxes differs
+step 13: what is left in a box is reckoned from the first amount each day                            | block 35 expired differs
+step 14: what runs out in a box goes to the miners                                                   | block 32 wages differs
+step 14: a box that has run out stays on the list for one more day                                   | block 39 boxes differs
+step 14: a box in which nothing lies is struck off                                                   | block 8 does this payment count? False {'messages': [{'box': 1, 'height': 9, 'day': 2, 'given': [], 'lists': [
 step 14: a list of gifts stays for one more day                                                      | block 29 lots differs
-step 14: `done` does not take in yesterday                                                           | block 2 done differs
+step 14: `done` does not take in yesterday                                                           | block 3 done differs
 step 14: `done` leaves out the work of stale blocks                                                  | block 1 work_today differs
-step 14: a stale block's work counts on the day of the block that names it                           | block 2 done differs
-step 14: `pay` takes in what stale blocks stand for                                                  | block 2 pay differs
-step 14: `pay` goes by the steps that were a block's own, and rounds before it multiplies            | block 2 pay differs
-step 14: `pay` takes in what went to other worlds                                                    | block 22 gone_today differs
-step 14: `most` goes by what lies in the box now                                                     | block 4 boxes differs
-step 14: `most` goes by all the coins that are out at the end of the day                             | block 11 boxes differs
-step 14: `most` goes by the cap                                                                      | block 11 boxes differs
-step 14: `least` takes in what has run out this morning                                              | block 29 boxes differs
+step 14: a stale block's work counts on the day of the block that names it                           | block 32 done differs
+step 14: `pay` takes in what stale blocks stand for                                                  | block 3 pay differs
+step 14: `pay` goes by the steps that were a block's own, and rounds before it multiplies            | block 3 pay differs
+step 14: `pay` takes in what went to other worlds                                                    | block 29 gone_today differs
+step 14: `most` goes by what lies in the box now                                                     | block 5 boxes differs
+step 14: `most` goes by all the coins that are out at the end of the day                             | block 8 boxes differs
+step 14: `most` goes by the cap                                                                      | block 8 boxes differs
+step 14: `least` takes in what has run out this morning                                              | block 32 boxes differs
 step 14: `room` holds one day more                                                                   | block 15 boxes differs
 step 14: `room` holds one day less                                                                   | block 11 boxes differs
-step 14: `room` begins with `START`                                                                  | block 4 boxes differs
-step 14: `room` holds what was paid                                                                  | block 11 boxes differs
+step 14: `room` begins with `START`                                                                  | block 5 boxes differs
+step 14: `room` holds what was paid                                                                  | block 8 boxes differs
 step 14: whatever is left over can wait forever                                                      | block 19 boxes differs
-step 14: no more is kept than one day could pay                                                      | block 22 boxes differs
-step 14: new coins are not added to `into`                                                           | block 22 boxes differs
-step 14: new coins make a box's time begin anew                                                      | block 25 boxes differs
-step 14: the new `least` leaves out the new coins                                                    | block 22 boxes differs
-step 14: `least` does not begin anew each day                                                        | block 4 boxes differs
-step 14: what goes to other worlds is not taken from the miners here                                 | block 22 wages differs
-step 15: a gift does not make the box's time begin anew                                              | block 22 boxes differs
-step 15: a gift is not added to `into`                                                               | block 3 boxes differs
-step 15: a new box is whole for a period from today                                                  | block 44 boxes differs
-step 15: a new box is named today                                                                    | block 3 boxes differs
-step 15: `height` of a new box is 0                                                                  | block 3 boxes differs
+step 14: no more is kept than one day could pay                                                      | block 29 boxes differs
+step 14: new coins are not added to `into`                                                           | block 29 boxes differs
+step 14: new coins make a box's time begin anew                                                      | block 35 boxes differs
+step 14: the new `least` leaves out the new coins                                                    | block 29 boxes differs
+step 14: `least` does not begin anew each day                                                        | block 5 boxes differs
+step 14: what goes to other worlds is not taken from the miners here                                 | block 29 wages differs
+step 15: a gift does not make the box's time begin anew                                              | block 19 boxes differs
+step 15: a gift is not added to `into`                                                               | block 4 boxes differs
+step 15: a new box is whole for a period from today                                                  | block 40 boxes differs
+step 15: a new box is named today                                                                    | block 4 boxes differs
+step 15: `height` of a new box is 0                                                                  | block 4 boxes differs
 step 12: a new box gets the number after the highest one on the list                                 | it breaks down: KeyError
-step 15: a payment can open one box only                                                             | block 4 does this payment count? False {'payment': {'opens': [[2, 0], [3, 0]], 'gives': [[2, 729], [3, 798], [
-step 15: only the first gift goes into a box that the payment opens                                  | block 3 does this payment count? False {'payment': {'opens': [[1, 0]], 'gives': [[1, 3435], [1, 8481]], 'makes
-step 15: `least` of a new box is its first gift                                                      | block 3 boxes differs
-step 15: anybody can pay into a box that another payment of the same block has opened                | block 96 does this payment count? True {'payment': {'opens': [], 'gives': [[6, 14]], 'makes': [[38666, 'p']], 
-step 16: a message can name a day that has not come yet                                              | block 15 does this payment count? True {'messages': [{'box': 1, 'height': 3, 'day': 7, 'given': [[0, 19682], [
-step 16: a message cannot name today                                                                 | block 6 does this payment count? False {'messages': [{'box': 1, 'height': 0, 'day': 2, 'given': [[0, 12474], [
-step 16: two equal lines are no harm                                                                 | block 12 does this payment count? True {'messages': [{'box': 1, 'height': 3, 'day': 0, 'given': [[0, 8481], [2
-step 16: a box can be heard from twice in one block                                                  | block 4 does this payment count? True {'messages': [{'box': 1, 'height': 0, 'day': 1, 'given': [[3, 577]], 'li
-step 16: a box can be heard from in the block that opens it                                          | block 3 does this payment count? True {'messages': [{'box': 1, 'height': 3, 'day': 1, 'given': [[0, 14516]], '
-step 16: a message can name its own box as a receiver                                                | block 31 does this payment count? True {'messages': [{'box': 3, 'height': 5, 'day': 7, 'given': [[3, 87]], 'li
-step 16: two messages for the same box in one payment are no harm                                    | block 36 does this payment count? True {'messages': [{'box': 3, 'height': 7, 'day': 2, 'given': [[0, 1643]], '
-step 16: an old sum that is named again makes the receiver's time begin anew, too                    | block 82 boxes differs
-step 16: a list that brings nothing leaves no lot                                                    | block 65 lots differs
-step 16: the newest message sets `named`, even if it names an older day                              | block 7 boxes differs
-step 16: a message whose sums wait is no sign of life                                                | block 11 boxes differs
-step 16: the work of a message whose sums wait does not count                                        | block 13 boxes differs
-step 16: a message without sums is no sign of life                                                   | block 18 boxes differs
+step 15: a payment can open one box only                                                             | block 4 does this payment count? False {'payment': {'opens': [[1, 0], [2, 0]], 'gives': [[1, 53], [2, 1556], [
+step 15: only the first gift goes into a box that the payment opens                                  | block 4 does this payment count? False {'payment': {'opens': [[1, 0], [2, 0]], 'gives': [[1, 53], [2, 1556], [
+step 15: `least` of a new box is its first gift                                                      | block 4 boxes differs
+step 15: anybody can pay into a box that another payment of the same block has opened                | block 4 does this payment count? True {'payment': {'opens': [], 'gives': [[1, 8]], 'makes': [[81838, 'p']], 's
+step 16: a message can name a day that has not come yet                                              | block 20 does this payment count? True {'messages': [{'box': 3, 'height': 1, 'day': 7, 'given': [], 'lists': [
+step 16: a message cannot name today                                                                 | block 9 does this payment count? False {'messages': [{'box': 1, 'height': 12, 'day': 0, 'given': [[0, 40336]],
+step 16: two equal lines are no harm                                                                 | block 47 does this payment count? True {'messages': [{'box': 1, 'height': 34, 'day': 12, 'given': [[0, 1927], 
+step 16: a box can be heard from twice in one block                                                  | block 9 does this payment count? True {'messages': [{'box': 2, 'height': 4, 'day': 2, 'given': [], 'lists': []
+step 16: a box can be heard from in the block that opens it                                          | block 5 does this payment count? True {'messages': [{'box': 1, 'height': 3, 'day': 1, 'given': [[2, 17307]], '
+step 16: a message can name its own box as a receiver                                                | block 27 does this payment count? True {'messages': [{'box': 2, 'height': 17, 'day': 6, 'given': [], 'lists': 
+step 16: two messages for the same box in one payment are no harm                                    | block 35 does this payment count? True {'messages': [{'box': 2, 'height': 31, 'day': 10, 'given': [[0, 67453]]
+step 16: an old sum that is named again makes the receiver's time begin anew, too                    | block 110 boxes differs
+step 16: a list that brings nothing leaves no lot                                                    | block 8 lots differs
+step 16: the newest message sets `named`, even if it names an older day                              | block 9 boxes differs
+step 16: a message whose sums wait is no sign of life                                                | block 22 boxes differs
+step 16: the work of a message whose sums wait does not count                                        | block 22 boxes differs
+step 16: a message without sums is no sign of life                                                   | block 8 boxes differs
 step 16: a sum that is lower than before takes money back                                            | it breaks down: AssertionError
-step 16: only what goes to our own ledger has to be covered                                          | block 5 idle differs
-step 16: what comes in with the same payment does not help                                           | block 10 idle differs
-step 16: what lies in the box now counts, and not what lay there before the block                    | block 17 boxes differs
-step 16: whoever falls short pays the others in full all the same                                    | block 21 idle differs
-step 16: a single round is enough                                                                    | block 21 idle differs
-step 16: one round less is enough                                                                    | block 5 idle differs
-step 16: as many rounds as fall short are enough                                                     | block 53 idle differs
-step 16: the rounds go on from the last amounts when somebody joins                                  | block 21 idle differs
-step 16: the worlds are worked out one after the other, and not all at once                          | block 21 idle differs
-step 16: nobody ever has to wait                                                                     | block 11 do the sums count? True {'messages': [{'box': 1, 'height': 3, 'day': 0, 'given': [], 'lists': [], 'kn
-step 16: everybody waits if something is missing                                                     | block 6 do the sums count? False {'messages': [{'box': 1, 'height': 0, 'day': 2, 'given': [[0, 12474], [2, 184
-step 16: a world without a box here can be missing                                                   | block 50 do the sums count? False {'messages': [{'box': 2, 'height': 13, 'day': 7, 'given': [[0, 22792], [4, 7
-step 16: it waits for a world whose box has only been opened in this block                           | block 50 do the sums count? False {'messages': [{'box': 2, 'height': 13, 'day': 7, 'given': [[0, 22792], [4, 7
-step 16: the very block that he knows is missing, too                                                | block 10 do the sums count? False {'messages': [{'box': 1, 'height': 0, 'day': 0, 'given': [[0, 15285]], 'list
-step 16: what comes in with the same payment is missing                                              | block 21 do the sums count? False {'messages': [{'box': 1, 'height': 0, 'day': 1, 'given': [[0, 70765], [2, 31
-step 16: any message of the other world in the same payment will do                                  | block 13 do the sums count? True {'messages': [{'box': 1, 'height': 4, 'day': 2, 'given': [[0, 21747]], 'lists
-step 16: what has come in with another payment of the same block is not missing                      | block 61 do the sums count? True {'messages': [{'box': 4, 'height': 14, 'day': 14, 'given': [[54, 6883]], 'lis
-step 16: each list is paid in full, one after the other, as far as the money goes                    | block 5 idle differs
-step 16: all new lists together make one lot                                                         | block 4 lots differs
-step 16: the amounts of the lots are rounded up                                                      | block 5 idle differs
-step 16: a gift from another world does not make the box's time begin anew                           | block 7 boxes differs
-step 16: a gift from another world is added to `into`                                                | block 5 boxes differs
-step 16: a gift that brings nothing does not make the box's time begin anew                          | block 15 boxes differs
+step 16: only what goes to our own ledger has to be covered                                          | block 7 idle differs
+step 16: what comes in with the same payment does not help                                           | block 13 boxes differs
+step 16: what lies in the box now counts, and not what lay there before the block                    | block 5 expired differs
+step 16: whoever falls short pays the others in full all the same                                    | block 15 boxes differs
+step 16: a single round is enough                                                                    | block 15 boxes differs
+step 16: one round less is enough                                                                    | block 5 expired differs
+step 16: as many rounds as fall short are enough                                                     | block 73 idle differs
+step 16: the rounds go on from the last amounts when somebody joins                                  | block 62 idle differs
+step 16: the worlds are worked out one after the other, and not all at once                          | block 62 idle differs
+step 16: nobody ever has to wait                                                                     | block 22 do the sums count? True {'messages': [{'box': 1, 'height': 21, 'day': 6, 'given': [], 'lists': [], 'k
+step 16: everybody waits if something is missing                                                     | block 21 do the sums count? False {'messages': [{'box': 1, 'height': 20, 'day': 3, 'given': [[2, 92011]], 'lis
+step 16: a world without a box here can be missing                                                   | block 5 do the sums count? False {'messages': [{'box': 1, 'height': 2, 'day': 0, 'given': [[3, 21042]], 'lists
+step 16: it waits for a world whose box has only been opened in this block                           | block 5 do the sums count? False {'messages': [{'box': 1, 'height': 2, 'day': 0, 'given': [[3, 21042]], 'lists
+step 16: the very block that he knows is missing, too                                                | block 7 do the sums count? False {'messages': [{'box': 1, 'height': 9, 'day': 0, 'given': [[0, 39506]], 'lists
+step 16: what comes in with the same payment is missing                                              | block 7 do the sums count? False {'messages': [{'box': 1, 'height': 9, 'day': 0, 'given': [[0, 39506]], 'lists
+step 16: any message of the other world in the same payment will do                                  | block 63 do the sums count? True {'messages': [{'box': 1, 'height': 40, 'day': 17, 'given': [[0, 121485]], 'li
+step 16: what has come in with another payment of the same block is not missing                      | block 67 do the sums count? True {'messages': [{'box': 2, 'height': 52, 'day': 12, 'given': [[4, 127050]], 'li
+step 16: each list is paid in full, one after the other, as far as the money goes                    | block 7 idle differs
+step 16: all new lists together make one lot                                                         | block 7 lots differs
+step 16: the amounts of the lots are rounded up                                                      | block 7 idle differs
+step 16: a gift from another world does not make the box's time begin anew                           | block 11 boxes differs
+step 16: a gift from another world is added to `into`                                                | block 7 boxes differs
+step 16: a gift that brings nothing does not make the box's time begin anew                          | block 85 boxes differs
 step 16: what goes to a world without a box here goes to the miners                                  | it breaks down: UnboundLocalError
-step 16: what goes to a world without a box here stays with the giver                                | block 50 expired differs
-step 16: a box that has been opened in this block can receive                                        | block 50 expired differs
-step 16: only what was paid is booked in `given`                                                     | it breaks down: AssertionError
-step 16: `height` follows the last message, even back                                                | block 7 boxes differs
-step 16: `height` rises only if something was new                                                    | block 6 boxes differs
-step 16: `height` rises even if the sums wait                                                        | block 13 boxes differs
-step 16: `height` rises even if a message names no sums                                              | block 8 boxes differs
-step 17: a gift can be fetched in the block with which it comes                                      | block 67 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[6, 'p']], 'spends_gif
-step 17: a gift can be fetched twice                                                                 | block 22 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[1, 'p']], 'spends_gif
-step 17: a gift brings all of its number, even if its list was not covered                           | block 7 does this payment count? False {'payment': {'opens': [], 'gives': [], 'makes': [[2, 'p']], 'spends_gif
-step 17: a gift does not decay while it waits                                                        | block 7 idle differs
-step 18: `START` goes by today, and not by the day that the message names                            | block 7 boxes differs
-step 18: work counts from the first day on                                                           | block 4 boxes differs
-step 18: the first message is paid for all the work that it names                                    | block 8 boxes differs
-step 18: a message that names less work lowers `work`                                                | block 47 boxes differs
-step 18: `work_day` moves with every newer day, even without new work                                | block 52 boxes differs
-step 18: `work_day` can go back                                                                      | block 21 boxes differs
+step 16: what goes to a world without a box here stays with the giver                                | block 5 expired differs
+step 16: a box that has been opened in this block can receive                                        | block 5 expired differs
+step 16: only what was paid is booked in `given`                                                     | block 5 boxes differs
+step 16: `height` follows the last message, even back                                                | block 9 boxes differs
+step 16: `height` rises only if something was new                                                    | block 7 boxes differs
+step 16: `height` rises even if the sums wait                                                        | block 42 boxes differs
+step 16: `height` rises even if a message names no sums                                              | block 5 boxes differs
+step 17: a gift can be fetched in the block with which it comes                                      | block 53 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[42, 'p']], 'spends_gi
+step 17: a gift can be fetched twice                                                                 | block 11 does this payment count? True {'payment': {'opens': [], 'gives': [], 'makes': [[1, 'p']], 'spends_gif
+step 17: a gift brings all of its number, even if its list was not covered                           | block 9 does this payment count? False {'payment': {'opens': [], 'gives': [[1, 22]], 'makes': [[855, 'p']], 's
+step 17: a gift does not decay while it waits                                                        | block 9 idle differs
+step 18: `START` goes by today, and not by the day that the message names                            | block 8 boxes differs
+step 18: work counts from the first day on                                                           | block 5 boxes differs
+step 18: the first message is paid for all the work that it names                                    | block 9 boxes differs
+step 18: a message that names less work lowers `work`                                                | block 13 boxes differs
+step 18: `work_day` moves with every newer day, even without new work                                | block 30 boxes differs
+step 18: `work_day` can go back                                                                      | block 18 boxes differs
 step 18: only the last `WEEK` days count                                                             | block 15 boxes differs
-step 18: only the lowest of the runs of `LONG` days counts                                           | block 48 boxes differs
+step 18: only the lowest of the runs of `LONG` days counts                                           | block 20 boxes differs
 step 18: the highest counts, and not the lowest                                                      | block 15 boxes differs
-step 18: only the last run of `LONG` days counts                                                     | block 19 boxes differs
+step 18: only the last run of `LONG` days counts                                                     | block 15 boxes differs
 step 18: a run that ended on `work_day` itself does not count                                        | block 15 boxes differs
-step 18: a run that ended the day before `work_day` counts as well                                   | block 15 boxes differs
-step 18: `work_day` is taken as this message leaves it                                               | block 19 boxes differs
-step 18: all runs since the beginning count                                                          | block 15 boxes differs
+step 18: a run that ended the day before `work_day` counts as well                                   | block 17 boxes differs
+step 18: `work_day` is taken as this message leaves it                                               | block 15 boxes differs
+step 18: all runs since the beginning count                                                          | block 17 boxes differs
 step 18: runs have one day less                                                                      | block 15 boxes differs
-step 18: `WEEK` has one day more                                                                     | block 48 boxes differs
-step 18: the rates are compared after the division                                                   | block 19 boxes differs
+step 18: `WEEK` has one day more                                                                     | block 18 boxes differs
+step 18: the rates are compared after the division                                                   | block 29 boxes differs
 step 18: work there earns only the sixteenth                                                         | block 15 boxes differs
 step 18: work there earns as much as here                                                            | block 15 boxes differs
-step 18: the sixteenth is taken off after the rounding                                               | block 19 boxes differs
+step 18: the sixteenth is taken off after the rounding                                               | block 24 boxes differs
 step 18: the rate is rounded before it is multiplied                                                 | block 15 boxes differs
-step 14: `least` is the least at the day's end only                                                  | block 4 boxes differs
+step 14: `least` is the least at the day's end only                                                  | block 6 boxes differs
 147 mistakes, 0 not noticed

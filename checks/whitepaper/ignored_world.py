@@ -10,7 +10,7 @@ class Before(Worlds):
         was = s.expired; Worlds.begin_day(s, t)
         s.add(t, s.expired - was); s.expired = was
 
-def small(P=64, steps=4, cap=10**30): return Rules(cap=cap, tick_block=1, day=steps, period=P * steps, half=2 * P * steps, end=64 * P * steps)
+def small(P=64, steps=4, cap=10**30): return Rules(cap=cap, tick_block=1, day=steps, period=P * steps, pace=11, end=32 * P * steps)
 
 def run(kind, part, years=5):
     """One world gets `part` of all coins that are out on day 40, and takes them in. Then it is ignored for five periods. Who has how much, in hundredths of all coins that are out?"""

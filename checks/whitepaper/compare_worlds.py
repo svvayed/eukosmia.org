@@ -104,7 +104,7 @@ def compare(path="numbers_worlds.json", reasons=False, quiet=False, ledger=Watch
     d = json.load(open(path))
     r = d["rules"]
     n = WorldNumbers(CAP=r["CAP"], BLOCK=r["BLOCK"], DAY=r["DAY"], PERIOD=r["P"] * r["DAY"],
-                     HALF=r["HALF"], END=r["END"], FINDER=r["FINDER"], PRIZE=r["PRIZE"],
+                     PACE=r["PACE"], END=r["END"], FINDER=r["FINDER"], PRIZE=r["PRIZE"],
                      BACK=r["BACK"], START=r["START"], SHARE=r["SHARE"], WEEK=r["WEEK"],
                      LONG=r["LONG"])
     L = ledger(n)

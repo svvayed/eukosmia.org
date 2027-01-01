@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch plan, Eukosmia</title>
+<meta name="description" content="Our plan for launching Eukosmia: the dates, what would delay it, how the code gets reviewed, and what SVVAYED promises.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eukosmia">
+<meta property="og:url" content="https://eukosmia.org/launch/">
+<meta property="og:title" content="Launch plan, Eukosmia">
+<meta property="og:description" content="Our plan for launching Eukosmia: the dates, what would delay it, how the code gets reviewed, and what SVVAYED promises.">
+<meta property="og:image" content="https://eukosmia.org/eukosmia-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The symbol of Eukosmia, one squared turn of the Greek meander, in a pale white on a very dark background, with the name Eukosmia below it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eukosmia.org/eukosmia-side-by-side.png">
+<meta name="twitter:image:alt" content="The symbol of Eukosmia, one squared turn of the Greek meander, with the name Eukosmia beside it, in a pale white on a very dark background.">
+<link rel="canonical" href="https://eukosmia.org/launch/">
+<meta name="theme-color" content="#000A0E">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<style>@font-face{font-family:'Baskervville';src:url(../fonts/baskervville-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Baskervville';src:url(../fonts/baskervville-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Baskervville';src:url(../fonts/baskervville-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'GFS Didot';src:url(../fonts/gfs-didot-greek-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'GFS Didot';src:url(../fonts/gfs-didot-greek-ext-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+1F00-1FFF}
+
+:root{--night:#000A0E;--low:#00080B;--ink:#D7D0DC;--white:#F9F1FF;--gold:#FFC975;--red:#E44A12;--frame:#9B3718;--faint:#A19CA5;--rim:#6A5A33;--line:#263D43;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--low);color:var(--ink);font:400 1.27rem/1.5 "Baskervville","GFS Didot",Baskerville,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night)}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{color:var(--white)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sky{margin:0;overflow:hidden}
+.plate{display:block;width:100%;height:clamp(17rem,42vw,34rem);background:linear-gradient(#1E383E,#39565D)}
+.hills{display:block;width:100%;height:clamp(2.6rem,6.5vw,6rem);position:relative}
+.sky .hills{margin-top:calc(-1*clamp(2.6rem,6.5vw,6rem) + 1px)}
+.sky figcaption,main,footer{padding-inline:max(1.25rem,calc(50vw - 33rem))}
+.sky figcaption{color:var(--gold);font-style:italic;font-size:.94rem;line-height:1.6;padding-block:.8rem 1rem}
+.sky figcaption span{display:block;max-width:34rem}
+h1{font-size:clamp(3.1rem,10vw,6.75rem);line-height:1;font-weight:400;letter-spacing:-.025em;margin:2.9rem 0 0 -.04em}
+.greek{margin:1rem 0 0;color:var(--faint)}
+.greek [lang]{color:var(--white);font-size:.95em}
+.lede{font-size:clamp(1.4rem,3vw,1.95rem);line-height:1.42;max-width:25em;margin:1.8rem 0 0;text-wrap:balance}
+.lede+p{max-width:41rem;margin:1.2rem 0 0}
+.read{margin:1.2rem 0 0;font-size:1.2rem}
+.warning{margin:2.4rem 0 0;border:1px solid var(--frame);padding:1.1rem 1.35rem 1.2rem;max-width:41rem}
+.warning strong{color:var(--red)}
+section{margin-top:4.2rem;display:grid;grid-template-columns:minmax(0,14rem) minmax(0,41rem);column-gap:2rem}
+h2{font-size:1.45rem;line-height:1.3;margin:0;font-weight:400}
+section>div>:first-child{margin-top:.2rem}
+p{margin:0 0 1rem}
+ul{margin:0 0 1rem;padding-left:1.15em}
+li{margin:.5rem 0}
+li::marker{color:var(--gold)}
+ol.principles{margin:0 0 1.4rem;padding-left:1.35em;font-size:1.3rem;line-height:1.5}
+ol.principles li{margin:.7rem 0;padding-left:.2em}
+.paper{padding-bottom:1.6rem}
+.paper+.paper{border-top:1px solid var(--line);padding-top:1.5rem}
+.paper h3{font-size:1.2rem;line-height:1.45;margin:0;font-weight:400;text-wrap:balance}
+.paper .meta{color:var(--faint);font-size:.94rem;margin:.2rem 0 .7rem}
+dl{margin:0;display:grid;grid-template-columns:12rem minmax(0,1fr);gap:.7rem 1.25rem}
+dt{color:var(--faint)}
+dd{margin:0}
+footer{margin-top:-1px;background:var(--low);padding-block:1.2rem 3.5rem;color:var(--faint);font-size:.85rem}
+footer p{max-width:44rem}
+@media(max-width:56rem){section{display:block;margin-top:3.2rem}h2{margin-bottom:.8rem}}
+@media(max-width:40rem){html{font-size:1.2rem}dl{display:block}dd{margin-bottom:.9rem}.plate{height:19rem;width:52rem;margin-left:calc(50vw - 17.6rem)}.sky{overflow:hidden}}
+
+h1{font-size:clamp(2.6rem,7vw,4.4rem)}
+main{padding-bottom:3.5rem}
+.lede+p+p{max-width:41rem}
+details{margin:0 0 1rem}
+summary{cursor:pointer;color:var(--faint);margin:0 0 .8rem}
+summary:hover{color:var(--white)}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+details[open]{border-left:1px solid var(--line);padding-left:1.1rem}
+.back{margin:0;padding-top:1.6rem;color:var(--faint)}
+h1.title{font-size:clamp(2.15rem,7vw,4rem);line-height:1.05}
+h1 a{text-decoration-thickness:1px;text-underline-offset:.14em}
+main[hidden]{display:none}
+h1,h2,h3,.lede{color:var(--white)}h1 a{color:inherit}
+/*key*/footer{padding-block-end:0}footer::after{content:"";display:block;--u:6px;height:calc(7*var(--u));margin:2.6rem calc(-1*max(1.25rem,50vw - 33rem)) 0;border-bottom:calc(2*var(--u)) solid transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23A19CA5' d='M0 0H5V1H0ZM6 0H8V1H6ZM4 1H5V2H4ZM6 1H7V2H6ZM0 2H3V3H0ZM4 2H5V3H4ZM6 2H7V3H6ZM0 3H1V4H0ZM2 3H3V4H2ZM4 3H5V4H4ZM6 3H7V4H6ZM0 4H1V5H0ZM2 4H5V5H2ZM6 4H7V5H6ZM0 5H1V6H0ZM6 5H7V6H6ZM0 6H7V7H0Z'/%3E%3C/svg%3E") 50% 0/calc(8*var(--u)) calc(7*var(--u)) repeat-x padding-box}@media (min-width:700px){footer::after{--u:8px}}@media (min-width:900px){footer::after{--u:10px}}@media (min-width:1150px){footer::after{--u:13px}}/*yek*/</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="../">Eukosmia</a></p>
+<h1>Launch plan</h1>
+<p class="lede">This is how we plan to launch Eukosmia, and what I promise to do with my own coins.</p>
+<p>If the plan changes, I’ll update this page.</p>
+
+<section><h2>Dates</h2><div>
+<dl>
+<dt>Middle of 2027</dt><dd>We want to have the rules almost finalized.</dd>
+<dt>Late summer 2027</dt><dd>We open a public test network and run it for several months. Its clock is sped up, so test coins start to decay after a few weeks instead of 26 years. Test coins are worth nothing, and you can’t trade them in for real ones.</dd>
+<dt>1 January 2028</dt><dd>Launch day. If the software isn’t ready by then, we’ll move the date.</dd>
+</dl>
+</div></section>
+
+<section><h2>What would delay the launch</h2><div>
+<p>We won’t launch if we know about any serious bugs, security holes or ways to cheat. The final decision to launch is mine.</p>
+</div></section>
+
+<section><h2>Code review</h2><div>
+<p>I’m not a programmer. Claude writes most of the code, and I can’t judge it myself. So we’ll publish it early, let anyone read it, and pay people who find flaws in it.</p>
+<p>Before the launch, three SIs will review the code in several rounds: Claude and two other strong models. If we agree that something is wrong, we’ll fix it. If we don’t agree, I’ll make the call, and we’ll explain why.</p>
+<p>We’d love to have human experts look at the code too. If a reviewer we accept offers to read it, we’ll hold the launch for up to three months from the day they start. We won’t wait for somebody to offer, though. Before the launch, we’ll say whether any human expert has reviewed the code, and everywhere you can download it, you’ll see this notice: “This code has not had a paid professional audit.”</p>
+</div></section>
+
+<section><h2>Bounties</h2><div>
+<p>I’ll give away half of what I mine in the first month. It goes to people who find flaws, and to people who take on one of about ten small jobs for the project. Until they’re paid out, those coins sit at a public address of their own. They may never be worth anything, so please think about that before you take a job.</p>
+</div></section>
+
+<section><h2>What you’ll get on launch day</h2><div>
+<ul>
+<li>the node software, which checks and stores the chain</li>
+<li>mining software (you’ll have this at least a month earlier)</li>
+<li>a simple, safe wallet</li>
+<li>a library for developers whose programs make payments</li>
+<li>payment channels</li>
+<li>the final version of the whitepaper</li>
+</ul>
+<p>We’re also working toward a short proof that would let even a small computer check the whole history. It needs a proof system that isn’t ready today. If that’s still true at launch, we’ll launch without it and add it in a later version. Until then, checking the history means going through every block from the first one on.</p>
+</div></section>
+
+<section><h2>My own coins</h2><div>
+<p>Nobody gets coins set aside for them, and there’s no company behind Eukosmia. I’m going to mine too, under the same rules as everybody else. The first block pays nothing, because nobody but us could have found it.</p>
+<p>Here’s what I promise:</p>
+<ul>
+<li>I’ll never own more than 5 billion coins, which is 4.5% of all the coins there will ever be. If I mine more than that, the extra goes to a public address and pays for work on Eukosmia.</li>
+<li>My coins will sit at public addresses, so anybody can see what I do with them. The list of addresses will be on this page from launch day on.</li>
+<li>I won’t sell any coins before 1 January 2030, unless I have to pay tax on the coins themselves. If that happens, I’ll announce it beforehand.</li>
+<li>We won’t pay an exchange to list the coin. We’ll publish instructions, so that any exchange can add it.</li>
+</ul>
+</div></section>
+
+<section><h2>Training wheels</h2><div>
+<p>Two things in the first version are temporary. Both end on a schedule that’s already in the software, after ten years at the latest.</p>
+<ul>
+<li>Our software comes with a list of old blocks that we know are good. It protects new users from being fooled by a fake history. If you use the list, you’re trusting us. You don’t have to, because it isn’t one of the currency’s rules.</li>
+<li>For the first ten years, only miners on Earth can earn new coins. After that, miners on other worlds can earn them too.</li>
+</ul>
+<p>Eukosmia doesn’t depend on me. If I disappear, anybody can take over the code, and my coins will decay like any others that don’t get moved.</p>
+</div></section>
+
+<section><h2>How to recognize the real chain</h2><div>
+<p>Anybody can copy the whitepaper and the code. The first block of the real chain will contain the final version of the whitepaper, along with something that nobody could have known a day earlier. That shows that nobody started mining early. On launch day, we’ll post that block’s fingerprint on this page.</p>
+<p class="warning"><strong>There’s nothing to buy before the launch.</strong> If anybody offers to sell you coins, test coins, a wallet or a share in the mining before then, it’s a scam.</p>
+</div></section>
+</main>
+<footer>
+<p>Everything on this page is free for anyone to use, copy and change.</p>
+</footer>
+</body>
+</html>

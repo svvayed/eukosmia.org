@@ -4,15 +4,15 @@ Python 3.8 or later, nothing to install."""
 
 class Rules:
     """The numbers of step 1. For tests they can be made small."""
-    def __init__(s, cap=2**236, tick_block=2**33, day=2**47, period=2**60, half=2**60, end=2**65, prize=16, back=8, finder=20):
+    def __init__(s, cap=2**236, tick_block=2**33, day=2**47, period=2**60, pace=11, end=2**64, prize=16, back=8, finder=20):
         assert day % tick_block == 0 and period % day == 0
-        s.CAP, s.BLOCK, s.DAY, s.HALF, s.END, s.PRIZE, s.BACK, s.FINDER = cap, tick_block, day, half, end, prize, back, finder
+        s.CAP, s.BLOCK, s.DAY, s.PACE, s.END, s.PRIZE, s.BACK, s.FINDER = cap, tick_block, day, pace, end, prize, back, finder
         s.P = period // day                                      # days that a coin stays whole
         s.STEPS = day // tick_block                              # steps in a day
 
     def still(s, clock):                                         # step 3: what is still to come
         c = min(clock, s.END)
-        return s.CAP * s.HALF * (s.END - c)**2 // ((c + s.HALF) * s.END**2)
+        return s.CAP * (s.END - c)**s.PACE // s.END**s.PACE
 
     def out(s, clock):
         return s.CAP - s.still(clock)

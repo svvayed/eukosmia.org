@@ -7,7 +7,7 @@ ANEW = "b['named']=max(b['named'],m['day']);anew(b,t);"
 MISTAKES = [                                                      # (what somebody believed, what stands in the program, what stood there instead)
  # ---- the days, the curve and decay (steps 2 to 5)
  ("step 3: the new coins of a day are those of the day after it", "new=lambda t:still(t*DAY)-still((t+1)*DAY)", "new=lambda t:still((t+1)*DAY)-still((t+2)*DAY)"),
- ("step 3: without the square", "still=lambda c:CAP*HALF*(END-c)**2//((c+HALF)*END**2)", "still=lambda c:CAP*HALF*(END-c)//((c+HALF)*END)"),
+ ("step 3: with a power one lower", "still=lambda c:CAP*(END-c)**PACE//END**PACE", "still=lambda c:CAP*(END-c)**(PACE-1)//END**(PACE-1)"),
  ("step 4: a coin's age counts the day on which it came", "age=lambda t,x:max(0,t-x-1)", "age=lambda t,x:max(0,t-x)"),
  ("step 4: a coin's age leaves out two days", "age=lambda t,x:max(0,t-x-1)", "age=lambda t,x:max(0,t-x-2)"),
  ("step 4: decay goes in a straight line", "P*P-max(0,a-P)**2", "P*P-P*max(0,a-P)"),

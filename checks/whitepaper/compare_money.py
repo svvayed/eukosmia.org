@@ -32,7 +32,7 @@ def state(L):
 def numbers_of(rules):
     r = {k: int(v) for k, v in rules.items()}
     return Numbers(CAP=r["CAP"], BLOCK=r["BLOCK"], DAY=r["DAY"], PERIOD=r["P"] * r["DAY"],
-                   HALF=r["HALF"], END=r["END"], FINDER=r["FINDER"], PRIZE=r["PRIZE"],
+                   PACE=r["PACE"], END=r["END"], FINDER=r["FINDER"], PRIZE=r["PRIZE"],
                    BACK=r["BACK"])
 
 
@@ -49,7 +49,7 @@ def main(path="numbers.json"):
 
     real = Numbers()
     given = numbers_of(d["rules"])
-    for name in ("CAP", "BLOCK", "DAY", "PERIOD", "P", "HALF", "END", "FINDER", "PRIZE", "BACK"):
+    for name in ("CAP", "BLOCK", "DAY", "PERIOD", "P", "PACE", "END", "FINDER", "PRIZE", "BACK"):
         same("rules " + name, getattr(real, name), getattr(given, name))
     same("rules STEPS", real.DAY // real.BLOCK, d["rules"]["STEPS"])
     for t, v in d["out"].items():

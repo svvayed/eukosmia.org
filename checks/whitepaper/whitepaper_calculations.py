@@ -3,6 +3,7 @@
 Plain Python 3, no packages. Run it with:   python3 whitepaper_calculations.py     (it takes a second or two)
 Each line gives the section, what the paper says, and what comes out here. "S" stands for the Eukosmia Specification.
 Figures that are other people's stand beside the line that uses them, with their source.
+The paper has not decided yet which curve new coins will follow. Whatever hangs on that is worked out here with the curve behind its numbers (Appendix B).
 Statements that rest on our bigger simulations, or on reading alone, are listed at the end.
 Written by Claude, a model made by Anthropic (December 2026). No person has checked it yet."""
 import math
@@ -18,9 +19,9 @@ BEATS = 1420405751.768                        # beats a second of the radio wave
 T     = 2**60 / BEATS / YEAR                  # one period, in years
 BLOCK = 2**33 / BEATS                         # seconds between two blocks
 
-# ================================================================ the pace of new coins: the one number to change here
-HALF  = T                                     # the curve of new coins: without an end, half of them would be out after so many years ...
-END   = 2**65 / BEATS / YEAR                  # ... and in this year, 823, it has glided down to zero
+# ================================================================ the pace of new coins, by the curve behind the numbers in the paper. (To try another pace or another end, change these two.)
+PACE  = 11                                    # the curve of new coins: each day brings so many times as much as if those still to come were spread evenly over the days that are left ...
+END   = 2**64 / BEATS / YEAR                  # ... and in this year, 412, the last one comes out
 # ================================================================
 
 show("6",  "the dormancy period is 25.72 years", "%.3f years" % T)
@@ -37,26 +38,32 @@ worth, erase = SUNLIGHT * 1000 * YEAR / 1e60, lambda kelvins: KB * kelvins * mat
 show("6, S", "if one coin were worth what the Sun yields in a thousand years, one electron would be worth less than it takes to erase a bit in empty space", "%.2e and %.2e joules (Landauer 1961, at 2.7 kelvins)" % (worth, erase(2.7255)))
 
 # ---------------------------------------------------------------- new coins (section 6, Table B2; sections 11, 13)
-def out(t, half=None):                        # share of all coins that are out after t years. What is still to come is half/(t + half), times a square that shrinks to zero
-    half = half or HALF
-    return 0.0 if t <= 0 else 1.0 if t >= END else 1 - half / (t + half) * (1 - t / END)**2
-new = lambda t, half=None: 1 - out(t - 1, half) / out(t, half)  # year t's new coins, as a share of all coins then out
+def out(t, pace=None):                        # share of all coins that are out after t years. What is still to come is the 11th power of the part of the time that is left
+    return 0.0 if t <= 0 else 1.0 if t >= END else 1 - (1 - t / END)**(pace or PACE)
+new = lambda t, pace=None: 1 - out(t - 1, pace) / out(t, pace)  # year t's new coins, as a share of all coins then out
 def bitcoin_out(t):                           # Bitcoin by its schedule, halving every four years
     n = int(t // 4); return 1 - 0.5**n * (1 - 0.5 * (t / 4 - n))
 AGES = (1, 2, 5, 10, 26, 51, 100)
-W = dict(out="4.0, 7.7, 17, 30, 53, 71, 84%", new="100, 48, 17, 7.4, 1.9, 0.7, 0.2%", grow="7.5", age="3.5%", hold="1.8%", ten="nine", five="four", sixty="46th", part="almost two thirds", mark=250, two="eight and a half", watts="four", long="0.19%", y46="0.8%", ten_="7%")      # what the paper says
+W = dict(out="2.6, 5.2, 13, 24, 51, 77, 95%", new="100, 49, 19, 8.9, 2.8, 0.9, 0.2%", age="4.7%", hold="2.5%", ten="eleven", five="five", sixty="57th", part="about three fifths", mark=146, watts="five and a half", long="0.14%", y57="0.8%", ten_="9%")      # what the paper says
 show("6, B", "coins out after 1, 2, 5, 10, 26, 51 and 100 years: " + W["out"], ", ".join(pct(out(t)) for t in AGES))
 show("B",  "of those, new in that year: " + W["new"], ", ".join(pct(new(t)) for t in AGES))
 show("6, B", "Bitcoin at that age, by its schedule: 12.5, 25, 56, 81, 99, nearly 100, nearly 100%", ", ".join(pct(bitcoin_out(t)) for t in AGES))
-show("6", "the last new coin comes out after 823 years, and the pay does not fall on that day", "%.1f years, when %s are out. New coins in the last ten years: %.1e of all" % (END, pct(out(END), 0), 1 - out(END - 10)))
-show("6", "half of all coins are out after 23 years", "%.1f" % next(x / 100 for x in range(1, 9999) if out(x / 100) >= .5))
+show("6, B", "by the curve behind our numbers, new coins end after 412 years, and the pay does not fall on that day", "%.1f years, when %s are out. New coins in the last ten years: %.1e of all" % (END, pct(out(END), 0), 1 - out(END - 10)))
+show("6", "by that curve, half of all coins are out after 25 years (Figure 1)", "%.1f" % next(x / 100 for x in range(1, 9999) if out(x / 100) >= .5))
 gives = lambda f: 1 - (f(10) / f(60)) ** (1 / 50)          # what a holder's share loses in a year, on average, from year 10 to year 60
 show("B",  "whoever holds coins from the tenth year to the sixtieth gives up %s of their share a year, on average" % W["hold"], pct(gives(out), 2))
-show("B",  "with 13, 26 or 51 years in the formula: 1.3, 1.8 and 2.4%, and on Bitcoin's schedule 0.4%", ", ".join(pct(gives(lambda t, h=h: out(t, h)), 2) for h in (T / 2, T, 2 * T)) + ", " + pct(gives(bitcoin_out), 2))
-show("B",  "after ten years, with 13, 26 or 51 years: 45, 30 and 18% are out, and 81% on Bitcoin's schedule", ", ".join(pct(out(10, h)) for h in (T / 2, T, 2 * T)) + ", " + pct(bitcoin_out(10)))
+show("B",  "with 22, 11 or 5 in the formula: 1.7, 2.5 and 3%, and on Bitcoin's schedule 0.4%", ", ".join(pct(gives(lambda t, h=h: out(t, h)), 2) for h in (22, 11, 5)) + ", " + pct(gives(bitcoin_out), 2))
+show("B",  "after ten years, with 22, 11 or 5: 42, 24 and 12% are out, and 81% on Bitcoin's schedule", ", ".join(pct(out(10, h)) for h in (22, 11, 5)) + ", " + pct(bitcoin_out(10)))
+show("B",  "of all whole numbers, 11 is the one with which closest to half of all coins come out in the first 26 years", ", ".join("%d: %s" % (h, pct(out(T, h), 1)) for h in (10, 11, 12)))
+show("B",  "each day brings eleven times as much as if the coins still to come were spread evenly over the days that are left", ", ".join("%.3f" % ((out(t + 1 / 365.25) - out(t)) / ((1 - out(t)) / ((END - t) * 365.25))) for t in (1, 100, 300)) + " times, in the years 1, 100 and 300")
+show("B",  "after 270 years, only one coin in 126,000 is still to come", "one in %.0f" % (1 / (1 - out(270))))
 MINED = (1646900, 17461305)                   # bitcoins that were out on 3 January 2010 and on 3 January 2019, by the chain itself (blockchair.com)
 show("11", "at the age that Bitcoin has today, ours still grows by %s a year, and Bitcoin's by 0.8%%" % W["age"], "%s (year 18) and %s" % (pct(out(18) / out(17) - 1), pct(52582 * 3.125 / 20.05e6)))
-show("12", "in the first two years, some %s billion coins come out, 7.7%% of all that there will ever be" % W["two"], "%.2f billion, %s" % (out(2) * 2**236 / 1e69, pct(out(2))))
+below = lambda x: next(n for n in range(2, 400) if out(n) / out(n - 1) - 1 < x)   # the first year in which the number of coins grows by less than x
+show("B",  "prices in the United States rose by 3.7% in the year to November 2026 (the price index of the BLS, 336.040 and 324.122)", pct(336.040 / 324.122 - 1))
+show("B",  "the number of our coins grows by less than 3.7% a year from about year 22 on, and by less than 2% from about year 33 on", "years %d and %d" % (below(0.037), below(0.02)))
+show("6",  "about half of all coins are out after the first 26 years, and by Bitcoin's schedule 99%", "%s and %s" % (pct(out(26)), pct(bitcoin_out(26))))
+show("12", "five billion coins are 4.5% of all that there will ever be", pct(5e69 / 2**236))
 
 # ---------------------------------------------------------------- decay (section 6, Figure 2, Table 4)
 def left(late, term=T): return 1 - min(max(late, 0) / term, 1)**2      # what is left of a coin that is so many years late
@@ -98,7 +105,7 @@ class Decaying:
         return ((2 * i + 1) * self.sum - 2 * self.moment) / self.over**2
     def add(self, x): self.batch.append(x)
 
-def miners(loss, years, steps=200, half=None, prizes=0.0, fees=FEES, term=T, curve=None):
+def miners(loss, years, steps=200, pace=None, prizes=0.0, fees=FEES, term=T, curve=None):
     """All the coins there will ever be = 1. Each year holders lose the share `loss` of what they hold (a number, or a function of the year). A lost coin
     lies still for one term, and then decays over the next one, straight to the miners. Base fees belong to nobody, so they count as lost, too.
     `prizes`: the share of decay that goes to the prizes, which pass on an eighth of what they hold in a period. Gives for every step: the time, the
@@ -106,7 +113,7 @@ def miners(loss, years, steps=200, half=None, prizes=0.0, fees=FEES, term=T, cur
     dt = T / steps; rate = loss if callable(loss) else (lambda t: loss); n = round(term / dt)
     lost, held, purse, result = Decaying(n, n), 0.0, 0.0, []
     for i in range(int(years / dt)):
-        t = i * dt; fresh, gone, fee = curve(t + dt) - curve(t) if curve else out(t + dt, half) - out(t, half), held * rate(t) * dt, held * fees * dt
+        t = i * dt; fresh, gone, fee = curve(t + dt) - curve(t) if curve else out(t + dt, pace) - out(t, pace), held * rate(t) * dt, held * fees * dt
         decayed = lost.step(); back = purse * dt / (8 * T); purse += decayed * prizes - back
         old = decayed * (1 - prizes) + back; held += fresh + old - gone - fee; lost.add(gone + fee)
         result.append((t + dt, (fresh + old) / dt / held, held, fresh / (fresh + old)))
@@ -114,17 +121,16 @@ def miners(loss, years, steps=200, half=None, prizes=0.0, fees=FEES, term=T, cur
 low = lambda run: min((r for r in run if r[0] > 30), key=lambda r: r[1])
 at  = lambda run, t: next(r for r in run if r[0] >= t)
 full, half_, none = (miners(x, 5000) for x in (MARKS, MARKS / 2, 0.0))
-show("6",  "Figure 3: pay in years 10, 46 and 200: %s, %s, %s" % (W["ten_"], W["y46"], W["long"]), ", ".join(pct(at(full, y)[1], 2) for y in (10, 46, 200)))
+show("6",  "Figure 3: pay in years 10, 57 and 200: %s, %s, %s" % (W["ten_"], W["y57"], W["long"]), ", ".join(pct(at(full, y)[1], 2) for y in (10, 57, 200)))
 show("6",  "it levels off at 0.135%", pct(full[-1][1], 3))
 show("6",  "after a hundred years, new coins still make up %s of the pay" % W["part"], pct(at(full, 100)[3]))
 show("6",  "with half the losses it levels off at 0.07%, almost twice our low mark", "%s, %.1f times" % (pct(half_[-1][1], 3), half_[-1][1] / MARK))
-show("6",  "if no coin is ever lost, it falls below the mark after some %d years, and ends near 0.003%%" % W["mark"], "year %.0f, then %s" % (next(r[0] for r in none if r[0] > 30 and r[1] < MARK), pct(none[-1][1], 4)))
+show("6",  "if no coin is ever lost, it falls below the mark after about %d years, and ends near 0.003%%" % W["mark"], "year %.0f, then %s" % (next(r[0] for r in none if r[0] > 30 and r[1] < MARK), pct(none[-1][1], 4)))
 halvings = lambda t: 1 - 0.5**(t / T)         # half of what is left in every 26 years, smoothed
-endless = lambda t: t / (t + T)               # our curve without the square
-show("6",  "with halvings every 26 years, even smoothed ones, whoever holds coins from the tenth year to the sixtieth would give up 2.4% of their share a year, in place of 1.8%", "%s and %s" % (pct(gives(halvings), 2), pct(gives(out), 2)))
-show("6",  "and if no coin were ever lost, their pay would fall below the mark after some 160 years, and not after 250", "year %.0f" % next(r[0] for r in miners(0.0, 1000, curve=halvings) if r[0] > 30 and r[1] < MARK))
-show("6",  "at three percent of the speed of light, settlers are past 26 light-years after some 850 years", "%.0f years" % (T / 0.03))
-show("B",  "without an end, one coin in forty thousand would still be to come in the year one million", "one in %.0f" % (1 / (1 - endless(1e6))))
+show("B",  "the curve never differs by more than 2.3% of all coins from halvings every 26 years without the jumps", "%s at most, in year %.0f" % max((pct(abs(out(t / 4) - halvings(t / 4)), 2), t / 4) for t in range(1, 4000)))
+show("B",  "with units as small as ours, halvings every 26 years would go on for some 6,000 years, until less than an electron is left", "%.0f years" % (236 * T))
+show("B",  "2.5% a year is six times the best rate of one study, 0.4%", "%.1f times" % (gives(out) / 0.004))
+show("B",  "Daedalus at half of its 12.3% of the speed of light: some 430 years to the first stars beyond 26 light-years, with two years for speeding up and braking", "%.0f years" % (26 / (0.123 / 2) + 2))
 a, b = 0.0002, 0.0006
 for _ in range(11):                           # the smallest loss that keeps pay at the mark for 20,000 years
     m = (a + b) / 2
@@ -132,12 +138,10 @@ for _ in range(11):                           # the smallest loss that keeps pay
     else: a = m
 show("6",  "to meet the mark, about one coin in 3,000 has to get lost every year", "1 in %.0f" % (1 / b))
 bare = miners(MARKS, 5000, fees=0.0)
-stop = miners(MARKS, 500, 400, curve=lambda t: endless(t) * 17 / 16 if t < 16 * T else 1.0)
-show("B",  "if the curve without a square simply stopped after 411 years, the miners would lose a tenth of their pay on that day", pct(1 - at(stop, 413)[1] / at(stop, 411)[1]))
 show("B",  "without any fees, the miners would earn 2% less in the long run", pct(1 - bare[-1][1] / full[-1][1]))
 prized, plain = miners(MARKS, 3000, 100, prizes=1 / 16), miners(MARKS, 3000, 100)
 worst = max((1 - x[1] / y[1], x[0]) for x, y in zip(prized, plain) if x[0] > 5)
-show("S",  "a sixteenth for the prizes lowers the pay by 2% at most", "%s, in year %.0f" % (pct(worst[0]), worst[1]))
+show("S",  "a sixteenth for the prizes lowers the pay by about 3% at most, around year 170", "%s, in year %.0f" % (pct(worst[0]), worst[1]))
 
 # ---------------------------------------------------------------- a young ledger (Appendix B, on section 9)
 def young(growth, toll, loss=0.0013, years=200, dt=0.1):

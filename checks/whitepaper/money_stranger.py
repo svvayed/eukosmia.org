@@ -4,7 +4,8 @@ money_stranger.py
 
 One ledger, after steps 1 to 10 of "The Eukosmia Specification" (version 0.1),
 written from the text alone by somebody who has seen no other program for it.
-It agreed with all of numbers.json on its first run, and has not been changed since.
+It agreed with all of the numbers of that day on its first run. One place has
+changed since, together with the text: the curve of new coins (`still`).
 Written by Claude, a model made by Anthropic (30 December 2026). No person has
 checked it yet.
 
@@ -34,7 +35,7 @@ class Numbers:
     """Step 1. Without arguments, these are the real numbers."""
 
     def __init__(self, CAP=2**236, COIN=10**60, BLOCK=2**33, DAY=2**47,
-                 PERIOD=2**60, HALF=2**60, END=2**65,
+                 PERIOD=2**60, PACE=11, END=2**64,
                  FINDER=20, PRIZE=16, BACK=8):
         self.CAP = CAP
         self.COIN = COIN
@@ -42,7 +43,7 @@ class Numbers:
         self.DAY = DAY
         self.PERIOD = PERIOD
         self.P = PERIOD // DAY
-        self.HALF = HALF
+        self.PACE = PACE
         self.END = END
         self.FINDER = FINDER
         self.PRIZE = PRIZE
@@ -51,10 +52,11 @@ class Numbers:
     # Step 3 ------------------------------------------------------------
     def still(self, c):
         """What is still to come when the clock stands at c."""
+        # changed on 31 December, as the text was: another curve
         if c >= self.END:
             return 0
-        above = self.CAP * self.HALF * (self.END - c) ** 2
-        below = (c + self.HALF) * self.END ** 2
+        above = self.CAP * (self.END - c) ** self.PACE
+        below = self.END ** self.PACE
         return above // below
 
     def out(self, c):
@@ -427,7 +429,7 @@ def document_checks():
 
     # The first day of the small story, "by hand". The text gives the sums, and not
     # which block named what, so any order with the same sums has to do.
-    s = Numbers(CAP=1000000, COIN=1, BLOCK=1, DAY=4, PERIOD=12, HALF=24, END=48)
+    s = Numbers(CAP=1000000, COIN=1, BLOCK=1, DAY=4, PERIOD=12, PACE=3, END=48)
     L = Ledger(s)
     L.block()
     same("small: wages", L.wages, 279762)

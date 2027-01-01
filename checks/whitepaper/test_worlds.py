@@ -35,7 +35,7 @@ class Watched(Worlds):
         for n, b in s.boxes.items():
             if b.into > was[n]: s.told(n, b.into - was[n], t)
 
-def small(P=24, steps=4, cap=10**30): return Rules(cap=cap, tick_block=1, day=steps, period=P * steps, half=2 * P * steps, end=64 * P * steps)
+def small(P=24, steps=4, cap=10**30): return Rules(cap=cap, tick_block=1, day=steps, period=P * steps, pace=11, end=32 * P * steps)
 def look(E): return dict(boxes={n: vars(b) for n, b in E.boxes.items()}, lots={k: (l[0], l[1], l[2], sorted(l[3])) for k, l in E.lots.items()}, idle={d: x for d, x in E.idle.items() if x}, dust=E.dust, wages=E.wages, prizes=E.prizes, coins=sorted((v, d, str(l)) for v, d, l in E.coins.values()))
 
 def beside(seed, days=260):
@@ -206,7 +206,7 @@ def honest(seed, days=500, lose=.0, kind=Worlds, together=True, cut=True, near=F
 
 def pay(seed, P=1024, first=100, years=60, growth=.03, swing=.0067, worlds=((1, .1, 0), (2, .05, 4.25), (3, .05, 12))):
     """What does the same work earn on another world, as a part of what it would have earned here on the day when it was done? The figures of Appendix B, New coins for other worlds. (One block is a day here, and P of them are 25.72 years.)"""
-    r = random.Random(seed); Y = P / 25.7201; E = Watched(Rules(cap=2**236, tick_block=1, day=1, period=P, half=P, end=32 * P)); E.WEEK, E.LONG = P // 1024, P // 128; E.START = int(10 * Y); lead = int((first - 30) * Y); a, b = int(first * Y), int((first + years) * Y); level = 0.0; total = {n: 0 for n, _, _ in worlds}; done = {n: {} for n in total}; posts = {}; got = {n: 0 for n in total}; home = {}
+    r = random.Random(seed); Y = P / 25.7201; E = Watched(Rules(cap=2**236, tick_block=1, day=1, period=P, pace=11, end=16 * P)); E.WEEK, E.LONG = P // 1024, P // 128; E.START = int(10 * Y); lead = int((first - 30) * Y); a, b = int(first * Y), int((first + years) * Y); level = 0.0; total = {n: 0 for n, _, _ in worlds}; done = {n: {} for n in total}; posts = {}; got = {n: 0 for n in total}; home = {}
     def told(n, x, t): got[n] += x * (t > a)
     E.told = told
     for t in range(b):

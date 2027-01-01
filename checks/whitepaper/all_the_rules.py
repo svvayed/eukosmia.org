@@ -21,7 +21,7 @@ def two_to(n, d, v):                                                            
 def age(t, d): return max(0, t - d - 1)                                             # whole days that lie between
 
 class Rules:                                                                        # all numbers can be changed, so that a made-up life can be short
-    HALF, END, STEP = 2**60, 2**65, 512                                             # 1.2: after how many ticks half of all coins would be out if new ones never ended (26 years), and the tick at which the last one comes out (year 823). 7.5: by how much blocks may grow a day
+    PACE, END, STEP = 11, 2**64, 512                                                # 1.2: the curve behind the paper's numbers, which is not decided yet: each day brings PACE times as much as if what is still to come were spread evenly over the days that are left, and END is the tick at which the last new coin comes out (year 412). 7.5: by how much blocks may grow a day
     CAP, BLOCK, DAY, P = 2**236, 2**33, 2**47, 2**13                                # 1.2, 7.1, 4.1. P: days in a dormancy period
     FINDER, PRIZE, BACK = 20, 16, 8                                                 # 5.3, 10.1
     LATE, ROW, NAMED = 16, 3, 1024                                                  # 5.2
@@ -30,8 +30,8 @@ class Rules:                                                                    
     DOUBLE, PLACE = 11, 4096                                                        # 6.1, 6.4
     ALONE, SHORT, LONG, LESS = 3200, 8, 64, 16                                      # 5.4, 5.6, 5.7, 7.4
     def __init__(r, **k): r.__dict__.update(k)
-    def out(r, c):                                                                  # 1.2: what is out after c ticks. Only what is still to come gets rounded, so in the end all of it is out. (Ticks need more than 64 bits from year 411 on)
-        return r.CAP - r.CAP * r.HALF * (r.END - c)**2 // ((c + r.HALF) * r.END**2) if c < r.END else r.CAP
+    def out(r, c):                                                                  # 1.2: what is out after c ticks. Only what is still to come gets rounded, so in the end all of it is out. (From the last day on, ticks need more than 64 bits)
+        return r.CAP - r.CAP * (r.END - c)**r.PACE // r.END**r.PACE if c < r.END else r.CAP
     def f(r, a): return r.P**2 - max(0, a - r.P)**2 if a < 2 * r.P else 0             # 4.1, in parts of P * P
     def left(r, v, a): return v if a <= r.P else v * (r.P**2 - (a - r.P)**2) // r.P**2 if a < 2 * r.P else 0      # 4.1
 
@@ -95,7 +95,7 @@ class Ledger:
     def lay(s, t, v):
         if v: s.idle[t] = s.idle.get(t, 0) + v                                      # everything that lies still since day t: coins, and what belongs to nobody (4.3)
     def coin(s, t, v, lock): s.coins[s.places] = [v, t, lock]; s.places += 1
-    def behind(s, time): return s.late + min(time - s.last, s.r.PAUSE) * ONE // s.BLOCK if s.blocks else 0      # 7.2: each wait as a multiple of what a block was meant to take just then, less one for each block. So the puzzle doesn't jump when that changes (7.4)
+    def behind(s, time): return s.late + min(time - s.last, s.r.PAUSE) * ONE // s.BLOCK if s.blocks else 0      # 7.2: each wait as a multiple of what a block was meant to take just then, less one for each block. So the difficulty doesn't jump when that changes (7.4)
     # ---- a day is over (5.3), and a new one begins
     def over(s, t):
         p = s.wages // (s.r.DAY // s.BLOCK); e = p // s.r.FINDER; q = s.c * (p - e) // s.n if s.n else 0; paid = 0

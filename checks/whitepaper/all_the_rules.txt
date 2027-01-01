@@ -1,106 +1,107 @@
 $ python3 made_up_lives.py 0 200
-200 lives of Earth and three to five other worlds, 222 s. No check failed. A world's books held against its box: 31922 times
-   7.4 half                                                191
-   7.4 twice                                               162
-   7.5 larger                                              13085
-   7.5 smaller                                             32107
-   all ledgers together: looked at                         16214
-   all ledgers together: not an electron too few, either   7238
-   blocks                                                  666761
-   box gone                                                305
-   box opened                                              6086
-   days after the last new coin                            1123
-   deposits lost                                           5939
-   gifts arrived                                           95332
-   gifts fetched                                           111601
-   gifts from box to box                                   13748
-   gifts from worlds that kept writing, looked at: none stuck for ever 755
-   gifts home, or straight to another world                72176
-   gifts into a box that is gone                           445
-   gifts out                                               111455
-   gifts that came home                                    31628
-   gifts that waited until home had booked them            2400
-   heartbeats                                              13599
-   letters for a box that is gone                          220
+200 lives of Earth and three to five other worlds, 224 s. No check failed. A world's books held against its box: 32269 times
+   7.4 half                                                192
+   7.4 twice                                               160
+   7.5 larger                                              13030
+   7.5 smaller                                             32030
+   all ledgers together: looked at                         16032
+   all ledgers together: not an electron too few, either   7738
+   blocks                                                  668474
+   box gone                                                310
+   box opened                                              6300
+   days after the last new coin                            1130
+   deposits lost                                           5892
+   gifts arrived                                           94179
+   gifts fetched                                           110339
+   gifts from box to box                                   14165
+   gifts from worlds that kept writing, looked at: none stuck for ever 862
+   gifts home, or straight to another world                71343
+   gifts into a box that is gone                           218
+   gifts out                                               110659
+   gifts that came home                                    31364
+   gifts that waited until home had booked them            2332
+   heartbeats                                              13691
+   letters for a box that is gone                          169
+   letters that nobody could hand in                       1
    lives that saw the last new coin                        44
-   messages from another world                             6098
-   messages of a world whose box at home is about to decay 13366
-   messages with more gifts than there was in the box      45
-   near misses                                             1930463
-   never named: 2.6 work for another ledger                4506
-   never named: 5.2 it builds on a stale block that nobody has named 19284
-   never named: 5.2 more than 1,024                        422
-   never named: 5.2 too late                               296979
-   new coins                                               1.45e+71
-   new coins for worlds                                    1.61e+71
-   new entries                                             359454
-   payments                                                850669
-   payments with messages whose sums had to wait           13
-   refused: 2.1 it doesn't come out even                   3225
-   refused: 2.2 a coin twice                               7224
-   refused: 2.2 that box is gone, or has only been opened in this block 6396
-   refused: 2.2 that coin isn't there, or not yet          137401
-   refused: 2.3 the box doesn't hold that much             328
-   refused: 2.5 this world hasn't received that much       1418
-   refused: 3.2 the lock doesn't open yet                  8401
-   refused: 3.3 no deposit                                 99
-   refused: 4.4 not before                                 31876
-   refused: 4.4 the day that it names                      8557
-   refused: 6.3 the base fee is more than it wants to pay  23741
-   refused: 6.4 the block has no room for so many new entries 14
-   refused: 7.5 the block is full                          2533
-   refused: 9.2 that gift isn't here, not yet, or not anymore 1608
-   refused: 9.2 this gift is to go on                      793
-   refused: 9.3 a second message from the same world in one block 736
-   refused: 9.3 its box is gone                            1
-   run out in boxes                                        5.42e+71
-   stale blocks                                            82022
+   messages from another world                             6073
+   messages of a world whose box at home is about to decay 13126
+   messages with more gifts than there was in the box      50
+   near misses                                             1941369
+   never named: 2.6 work for another ledger                4394
+   never named: 5.2 it builds on a stale block that nobody has named 18986
+   never named: 5.2 more than 1,024                        326
+   never named: 5.2 too late                               306060
+   new coins                                               1.65e+71
+   new coins for worlds                                    1.8e+71
+   new entries                                             360755
+   payments                                                848868
+   payments with messages whose sums had to wait           41
+   refused: 2.1 it doesn't come out even                   2434
+   refused: 2.2 a coin twice                               7604
+   refused: 2.2 that box is gone, or has only been opened in this block 5795
+   refused: 2.2 that coin isn't there, or not yet          136218
+   refused: 2.3 the box doesn't hold that much             329
+   refused: 2.5 this world hasn't received that much       1692
+   refused: 3.2 the lock doesn't open yet                  8488
+   refused: 3.3 no deposit                                 77
+   refused: 4.4 not before                                 32021
+   refused: 4.4 the day that it names                      8621
+   refused: 6.3 the base fee is more than it wants to pay  23938
+   refused: 6.4 the block has no room for so many new entries 6
+   refused: 7.5 the block is full                          3332
+   refused: 9.2 that gift isn't here, not yet, or not anymore 1574
+   refused: 9.2 this gift is to go on                      719
+   refused: 9.3 a second message from the same world in one block 718
+   refused: 9.3 its box is gone                            2
+   run out in boxes                                        4.57e+71
+   stale blocks                                            83196
    worlds that kept writing, and lost nothing              12
-   worlds' boxes open on that day                          108
+   worlds' boxes open on that day                          110
 
 $ python3 made_up_lives.py poor 0 60
-Whoever hands in a message leaves out the ones on which it builds: 12189 messages, 19170 gifts between worlds. Payments whose sums had to wait: 97. Boxes that held less than their world had given away: 0
-Whoever hands in a message brings along the ones on which it builds: 12843 messages, 18996 gifts between worlds. Payments whose sums had to wait: 0. Boxes that held less than their world had given away: 0
+Whoever hands in a message leaves out the ones on which it builds: 12165 messages, 19108 gifts between worlds. Payments whose sums had to wait: 38. Boxes that held less than their world had given away: 0
+Whoever hands in a message brings along the ones on which it builds: 12784 messages, 19249 gifts between worlds. Payments whose sums had to wait: 0. Boxes that held less than their world had given away: 0
 
 $ python3 made_up_lives.py real
-32033 blocks, 1858669 near misses, 1083 stale blocks. The chain's clock says 2.021 days, and the miners' clocks 2.020
-New coins of the first day: 14320721924985124596209265521659462008161212335531508161738557917212 electrons. 100 miners got 134282 to 142085 coins each for it
+31941 blocks, 1856394 near misses, 1196 stale blocks. The chain's clock says 2.023 days, and the miners' clocks 2.020
+New coins of the first day: 9267128148554748440988505468602337701802857347866477626223109341184 electrons. 100 miners got 86895 to 91945 coins each for it
 
 $ python3 made_up_lives.py long 1
-year   0.0   out  0.4%   the miners' pay 995.334% a year   blocks aim at  256 KB, one in 6.0 s   in the boxes                          coins on the list     0   (0 s)
-year   6.4   out 21.5%   the miners' pay  12.247% a year   blocks aim at  290 KB, one in 6.0 s   in the boxes A  1.2%  B  6.0%         coins on the list   870   (0 s)
-year  12.9   out 35.6%   the miners' pay   5.140% a year   blocks aim at  328 KB, one in 6.0 s   in the boxes A  7.0%  B 10.7%         coins on the list  1760   (1 s)
-year  19.3   out 45.6%   the miners' pay   2.676% a year   blocks aim at  372 KB, one in 6.0 s   in the boxes A  9.1%  B 12.0%         coins on the list  2935   (2 s)
-year  25.7   out 53.2%   the miners' pay   1.933% a year   blocks aim at  421 KB, one in 6.0 s   in the boxes A 10.7%  B 12.5%         coins on the list  3958   (4 s)
-year  32.1   out 59.0%   the miners' pay   1.244% a year   blocks aim at  442 KB, one in 6.0 s   in the boxes A 11.8%  B 13.2%         coins on the list  5033   (7 s)
-year  38.6   out 63.7%   the miners' pay   0.974% a year   blocks aim at  444 KB, one in 6.0 s   in the boxes A 12.5%  B 14.3%         coins on the list  5908   (12 s)
-year  45.0   out 67.6%   the miners' pay   0.834% a year   blocks aim at  444 KB, one in 6.0 s   in the boxes A 13.9%  B 15.8%         coins on the list  7006   (15 s)
-year  51.4   out 70.7%   the miners' pay   0.769% a year   blocks aim at  889 KB, one in 12.1 s   in the boxes A 14.8%  B 17.0%         coins on the list  8164   (18 s)
-year  57.9   out 73.4%   the miners' pay   0.578% a year   blocks aim at  784 KB, one in 12.1 s   in the boxes A 15.3%  B 16.9%         coins on the list  8908   (22 s)
-year  64.3   out 75.8%   the miners' pay   0.541% a year   blocks aim at  692 KB, one in 12.1 s   in the boxes A 15.6%  B 16.5%         coins on the list  9522   (26 s)
-year  70.7   out 77.7%   the miners' pay   0.546% a year   blocks aim at  610 KB, one in 12.1 s   in the boxes A 15.8%  B 16.4%         coins on the list 10203   (33 s)
-year  77.2   out 79.5%   the miners' pay   0.576% a year   blocks aim at  539 KB, one in 12.1 s   in the boxes A 15.8%  B 16.5%         coins on the list 10839   (44 s)
-year  83.6   out 81.0%   the miners' pay   0.660% a year   blocks aim at  475 KB, one in 12.1 s   in the boxes A 16.0%  B 16.5%         coins on the list 11440   (50 s)
-year  90.0   out 82.4%   the miners' pay   0.717% a year   blocks aim at  453 KB, one in 12.1 s   in the boxes A 16.4%  B 16.4%         coins on the list 12017   (58 s)
-year  96.4   out 83.6%   the miners' pay   0.740% a year   blocks aim at  451 KB, one in 12.1 s   in the boxes A 16.4%  B 16.4%         coins on the list 12397   (67 s)
-year 102.9   out 84.7%   the miners' pay   0.664% a year   blocks aim at  450 KB, one in 12.1 s   in the boxes A 16.5%  B 16.8%         coins on the list 12230   (77 s)
-year 109.3   out 85.7%   the miners' pay   0.663% a year   blocks aim at  450 KB, one in 12.1 s   in the boxes A 16.8%  B 17.2%         coins on the list 12359   (88 s)
-year 115.7   out 86.6%   the miners' pay   0.661% a year   blocks aim at  450 KB, one in 12.1 s   in the boxes A 16.9%  B 17.6%         coins on the list 12632   (100 s)
-year 122.2   out 87.4%   the miners' pay   0.671% a year   blocks aim at  450 KB, one in 12.1 s   in the boxes A 17.2%  B 17.9%         coins on the list 12613   (112 s)
-year 128.6   out 88.1%   the miners' pay   0.635% a year   blocks aim at  900 KB, one in 24.2 s   in the boxes A 17.5%  B 18.4%         coins on the list 12698   (124 s)
-year 135.0   out 88.8%   the miners' pay   0.647% a year   blocks aim at  794 KB, one in 24.2 s   in the boxes A 17.6%  B 18.6%         coins on the list 12482   (139 s)
-year 141.5   out 89.5%   the miners' pay   0.688% a year   blocks aim at  701 KB, one in 24.2 s   in the boxes A 17.7%  B 18.8%         coins on the list 12056   (164 s)
-year 147.9   out 90.0%   the miners' pay   0.708% a year   blocks aim at  618 KB, one in 24.2 s   in the boxes A 17.7%  B 18.9%         coins on the list 11780   (188 s)
-year 154.3   out 90.6%   the miners' pay   0.701% a year   blocks aim at  546 KB, one in 24.2 s   in the boxes A 17.9%  B 18.9%         coins on the list 11507   (221 s)
-year 160.8   out 91.1%   the miners' pay   0.676% a year   blocks aim at  481 KB, one in 24.2 s   in the boxes A 18.0%  B 18.9%         coins on the list 10999   (262 s)
-year 167.2   out 91.5%   the miners' pay   0.660% a year   blocks aim at  456 KB, one in 24.2 s   in the boxes A 18.0%  B 19.0%         coins on the list 10568   (307 s)
-year 173.6   out 92.0%   the miners' pay   0.584% a year   blocks aim at  450 KB, one in 24.2 s   in the boxes A 18.3%  B 19.1%         coins on the list 10264   (347 s)
-year 180.0   out 92.4%   the miners' pay   0.516% a year   blocks aim at  450 KB, one in 24.2 s   in the boxes A 18.5%  B 19.2%         coins on the list  9580   (384 s)
-year 186.5   out 92.8%   the miners' pay   0.510% a year   blocks aim at  450 KB, one in 24.2 s   in the boxes A 18.6%  B 19.3%         coins on the list  9448   (438 s)
-year 192.9   out 93.1%   the miners' pay   0.516% a year   blocks aim at  449 KB, one in 24.2 s   in the boxes A 18.7%  B 19.3%         coins on the list  9482   (488 s)
-year 199.3   out 93.4%   the miners' pay   0.529% a year   blocks aim at  450 KB, one in 24.2 s   in the boxes A 18.9%  B 19.4%         coins on the list  9391   (559 s)
+year   0.0   out  0.3%   the miners' pay 995.334% a year   blocks aim at  256 KB, one in 6.0 s   in the boxes                          coins on the list     0   (0 s)
+year   6.4   out 16.1%   the miners' pay  14.135% a year   blocks aim at  290 KB, one in 6.0 s   in the boxes A  1.1%  B  7.2%         coins on the list   959   (0 s)
+year  12.9   out 29.7%   the miners' pay   6.550% a year   blocks aim at  328 KB, one in 6.0 s   in the boxes A  4.8%  B 10.2%         coins on the list  2004   (2 s)
+year  19.3   out 41.2%   the miners' pay   3.711% a year   blocks aim at  372 KB, one in 6.0 s   in the boxes A  7.5%  B 11.8%         coins on the list  2892   (4 s)
+year  25.7   out 51.0%   the miners' pay   2.470% a year   blocks aim at  421 KB, one in 6.0 s   in the boxes A 10.1%  B 11.6%         coins on the list  3810   (7 s)
+year  32.1   out 59.3%   the miners' pay   2.015% a year   blocks aim at  442 KB, one in 6.0 s   in the boxes A 10.5%  B 12.7%         coins on the list  4722   (12 s)
+year  38.6   out 66.2%   the miners' pay   1.355% a year   blocks aim at  443 KB, one in 6.0 s   in the boxes A 11.2%  B 14.1%         coins on the list  5744   (19 s)
+year  45.0   out 72.1%   the miners' pay   0.995% a year   blocks aim at  443 KB, one in 6.0 s   in the boxes A 11.7%  B 15.7%         coins on the list  6730   (24 s)
+year  51.4   out 77.1%   the miners' pay   0.936% a year   blocks aim at  889 KB, one in 12.1 s   in the boxes A 12.0%  B 16.9%         coins on the list  7884   (28 s)
+year  57.9   out 81.2%   the miners' pay   0.755% a year   blocks aim at  784 KB, one in 12.1 s   in the boxes A 12.4%  B 16.7%         coins on the list  8527   (31 s)
+year  64.3   out 84.6%   the miners' pay   0.675% a year   blocks aim at  692 KB, one in 12.1 s   in the boxes A 13.2%  B 17.1%         coins on the list  9132   (37 s)
+year  70.7   out 87.5%   the miners' pay   0.627% a year   blocks aim at  610 KB, one in 12.1 s   in the boxes A 13.4%  B 17.0%         coins on the list  9848   (43 s)
+year  77.2   out 89.8%   the miners' pay   0.614% a year   blocks aim at  539 KB, one in 12.1 s   in the boxes A 13.4%  B 17.1%         coins on the list 10675   (55 s)
+year  83.6   out 91.8%   the miners' pay   0.680% a year   blocks aim at  475 KB, one in 12.1 s   in the boxes A 13.7%  B 17.1%         coins on the list 11247   (66 s)
+year  90.0   out 93.4%   the miners' pay   0.707% a year   blocks aim at  453 KB, one in 12.1 s   in the boxes A 14.0%  B 17.2%         coins on the list 11703   (78 s)
+year  96.4   out 94.7%   the miners' pay   0.686% a year   blocks aim at  452 KB, one in 12.1 s   in the boxes A 14.2%  B 17.3%         coins on the list 11929   (88 s)
+year 102.9   out 95.8%   the miners' pay   0.641% a year   blocks aim at  451 KB, one in 12.1 s   in the boxes A 14.5%  B 17.6%         coins on the list 11913   (101 s)
+year 109.3   out 96.7%   the miners' pay   0.647% a year   blocks aim at  450 KB, one in 12.1 s   in the boxes A 14.5%  B 17.7%         coins on the list 12072   (113 s)
+year 115.7   out 97.4%   the miners' pay   0.672% a year   blocks aim at  450 KB, one in 12.1 s   in the boxes A 14.9%  B 18.0%         coins on the list 12278   (126 s)
+year 122.2   out 97.9%   the miners' pay   0.674% a year   blocks aim at  449 KB, one in 12.1 s   in the boxes A 15.1%  B 18.3%         coins on the list 12382   (140 s)
+year 128.6   out 98.4%   the miners' pay   0.644% a year   blocks aim at  898 KB, one in 24.2 s   in the boxes A 15.6%  B 18.8%         coins on the list 12213   (154 s)
+year 135.0   out 98.7%   the miners' pay   0.631% a year   blocks aim at  793 KB, one in 24.2 s   in the boxes A 15.6%  B 19.0%         coins on the list 12012   (173 s)
+year 141.5   out 99.0%   the miners' pay   0.671% a year   blocks aim at  700 KB, one in 24.2 s   in the boxes A 15.7%  B 19.1%         coins on the list 11881   (197 s)
+year 147.9   out 99.3%   the miners' pay   0.750% a year   blocks aim at  617 KB, one in 24.2 s   in the boxes A 15.7%  B 19.2%         coins on the list 11649   (224 s)
+year 154.3   out 99.4%   the miners' pay   0.726% a year   blocks aim at  545 KB, one in 24.2 s   in the boxes A 16.0%  B 19.2%         coins on the list 11380   (255 s)
+year 160.8   out 99.6%   the miners' pay   0.708% a year   blocks aim at  481 KB, one in 24.2 s   in the boxes A 16.2%  B 19.3%         coins on the list 11085   (293 s)
+year 167.2   out 99.7%   the miners' pay   0.653% a year   blocks aim at  450 KB, one in 24.2 s   in the boxes A 16.4%  B 19.3%         coins on the list 10519   (336 s)
+year 173.6   out 99.8%   the miners' pay   0.570% a year   blocks aim at  448 KB, one in 24.2 s   in the boxes A 16.4%  B 19.5%         coins on the list 10171   (384 s)
+year 180.0   out 99.8%   the miners' pay   0.473% a year   blocks aim at  449 KB, one in 24.2 s   in the boxes A 16.5%  B 19.8%         coins on the list  9716   (434 s)
+year 186.5   out 99.9%   the miners' pay   0.471% a year   blocks aim at  449 KB, one in 24.2 s   in the boxes A 16.6%  B 19.8%         coins on the list  9740   (488 s)
+year 192.9   out 99.9%   the miners' pay   0.469% a year   blocks aim at  449 KB, one in 24.2 s   in the boxes A 16.9%  B 20.0%         coins on the list  9664   (548 s)
+year 199.3   out 99.9%   the miners' pay   0.496% a year   blocks aim at  450 KB, one in 24.2 s   in the boxes A 17.0%  B 20.2%         coins on the list  9642   (614 s)
 A world's books held against its box: 149 times. All worlds together looked at: 64 times. Nothing was missing after any of the blocks
-E   0.0 light-years from home,  32897 blocks,  240313 near misses,  48760 payments,     0 messages from it,  11357 gifts that came to it, 15591 that it gave
-A   4.1 light-years from home,  14896 blocks,  108911 near misses,  28037 payments,  2538 messages from it,  14121 gifts that came to it,  3182 that it gave
-B  12.1 light-years from home, 147664 blocks, 1079397 near misses, 175983 payments,  2538 messages from it,  27674 gifts that came to it, 42826 that it gave
-C  10.0 light-years from home, 124918 blocks,  914969 near misses, 135400 payments,  1004 messages from it,  19518 gifts that came to it, 25653 that it gave
+E   0.0 light-years from home,  32940 blocks,  241380 near misses,  48675 payments,     0 messages from it,  11482 gifts that came to it, 15012 that it gave
+A   4.1 light-years from home,  14879 blocks,  109196 near misses,  27810 payments,  2572 messages from it,  13779 gifts that came to it,  3320 that it gave
+B  12.1 light-years from home, 147671 blocks, 1080533 near misses, 174726 payments,  2572 messages from it,  27022 gifts that came to it, 43141 that it gave
+C  10.0 light-years from home, 124742 blocks,  913741 near misses, 133193 payments,   987 messages from it,  19720 gifts that came to it, 24934 that it gave

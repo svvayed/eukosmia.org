@@ -16,9 +16,9 @@ def pct(x, digits=1): return "%.*f%%" % (digits, 100 * x)
 YEAR  = 365.25 * 86400                       # seconds
 TICK  = 1 / 1420405751.768                   # one beat of hydrogen's radio wave, in seconds
 T     = 2**60 * TICK / YEAR                  # one period, 25.72 years: how long a coin may lie still, and how long it then takes to decay
-PACE  = 2**60 * TICK / YEAR                  # THE CURVE: without an end, half of all the coins would be out after so long, 25.72 years ...
-END   = 2**65 * TICK / YEAR                  # ... and after 823 years, it has glided down to zero
-out   = lambda t: 1 - PACE / (t + PACE) * (1 - min(t, END) / END)**2      # the part of all the coins that is out after t years
+PACE  = 11                                   # THE CURVE behind the paper's numbers (it is not decided yet): each day brings so many times as much as if the coins still to come were spread evenly over the days that are left ...
+END   = 2**64 * TICK / YEAR                  # ... and after 412 years, the last one is out
+out   = lambda t: 1 - (1 - min(t, END) / END)**PACE      # the part of all the coins that is out after t years
 BLOCK = 2**33 * TICK                         # 6.05 seconds between blocks on Earth
 
 

@@ -2,8 +2,8 @@
 usage: python3 second_reader_worlds.py numbers_worlds.json
 Written by Claude, a model made by Anthropic (28 to 30 December 2026). No person has checked it yet. (On the 29th and 30th, other copies of Claude added `allowed`, so that it refuses payments, the new step 18, the end of the new coins, boxes that pay nobody when they run out, and what goes into the prizes and comes out of them. And after each block it forgets everything, and goes on from the state that the story gives.)"""
 import json,sys
-d=json.load(open(sys.argv[1])); R=d['rules']; CAP,DAY,P,HALF,END,FINDER,PRIZE,BACK,START,SHARE,WEEK,LONG=(R[k] for k in('CAP','DAY','P','HALF','END','FINDER','PRIZE','BACK','START','SHARE','WEEK','LONG')); STEPS=DAY//R['BLOCK']
-still=lambda c:CAP*HALF*(END-c)**2//((c+HALF)*END**2) if c<END else 0
+d=json.load(open(sys.argv[1])); R=d['rules']; CAP,DAY,P,PACE,END,FINDER,PRIZE,BACK,START,SHARE,WEEK,LONG=(R[k] for k in('CAP','DAY','P','PACE','END','FINDER','PRIZE','BACK','START','SHARE','WEEK','LONG')); STEPS=DAY//R['BLOCK']
+still=lambda c:CAP*(END-c)**PACE//END**PACE if c<END else 0
 out=lambda c:CAP-still(c)
 new=lambda t:still(t*DAY)-still((t+1)*DAY)
 age=lambda t,x:max(0,t-x-1)

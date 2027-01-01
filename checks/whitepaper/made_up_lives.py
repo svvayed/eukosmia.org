@@ -1,7 +1,7 @@
 """A small made-up universe in which all the rules run together: Earth, two to four worlds that have a box there, and C, whose box lies on B's ledger. Each has blocks of its own length. Everybody is honest.
 Payments, renewals, locks, deposits, prizes, layers, gifts, heartbeats and new coins for other worlds, stale blocks and near misses. Letters get lost, come late, twice, or in the wrong order,
 some gifts wait for years, worlds fall silent, miners leave, and wallets make mistakes.
-What is checked, to the last electron. After every block: nothing is lost or made on any ledger, no coin or gift is spent twice, no lock opens too early, and both prices, the room in a block and the puzzle's count come out the same when they are worked out another way. After every eighth of Earth's: every world counts on just what
+What is checked, to the last electron. After every block: nothing is lost or made on any ledger, no coin or gift is spent twice, no lock opens too early, and both prices, the room in a block and the count behind the difficulty come out the same when they are worked out another way. After every eighth of Earth's: every world counts on just what
 lies in its box at home, together with what is still on its way (unless it relied on somebody who had slept too long, and gave away more than his box still held). On all ledgers together, people never have more coins than have come out, even after boxes have run out. And whoever keeps writing loses nothing.
     python3 made_up_lives.py 0 200         two hundred short lives, all of them different (two to three minutes)
     python3 made_up_lives.py poor 0 60     lives in which neighbors pass on nearly everything they have, at once, and four letters in ten get lost (one minute)
@@ -14,13 +14,13 @@ from all_the_rules import *
 
 class World:
     def __init__(w, u, name, home, distance, power=1.0, first=(None, None, None)):
-        w.u, w.name, w.home, w.D, w.power, w.r, w.named = u, name, home, distance, power, u.r, first            # named: how long its blocks take at first, how large they are, and how fast its puzzle adjusts (7.1, 7.5, 7.2)
+        w.u, w.name, w.home, w.D, w.power, w.r, w.named = u, name, home, distance, power, u.r, first            # named: how long its blocks take at first, how large they are, and how fast its difficulty adjusts (7.1, 7.5, 7.2)
         w.L = Ledger(u.r, name, home.L if home else None, *first); w.pace = w.L.BLOCK; w.children, w.pages, w.letters, w.pool, w.wait, w.post, w.due = [], deque(), [], [], [], [], []
         w.number, w.silent, w.serial, w.strays, w.over = None, [], 0, [], False; w.next = None; w.once, w.wrote, w.kept, w.closed = set(), -1, {}, []       # closed: where its lists of gifts home end. post: what other worlds have written to us. kept: their newest messages
         if home: home.children.append(w)
         n = u.rnd.randint(2, 6); q = [u.rnd.random() for _ in range(n)]; w.miners = [(x / sum(q), int(u.r.AIM * math.exp(u.rnd.gauss(u.grow, .5)))) for x in q]
     def miner(w): return w.u.rnd.choices(range(len(w.miners)), [m[0] for m in w.miners])[0]
-    def plan(w, now):                                                               # when does the next block come? (7.2: the longer one waits, the easier the puzzle)
+    def plan(w, now):                                                               # when does the next block come? (7.2: the longer one waits, the easier the target)
         L, r = w.L, w.r; e = w.u.rnd.expovariate(1); b = L.late / ONE / L.EASE; half = L.EASE * L.BLOCK; k = math.log(2) / half; x = 0.0
         edges = sorted({z - now for a, d, _, who in w.u.away if who is w for z in (a, a + d) if z > now} | {float(r.PAUSE)}) + [math.inf]
         for z in edges:                                                             # up to the moment when somebody comes or goes, or when waiting doesn't help anymore
@@ -263,12 +263,12 @@ def pay(s, p, t, h, start, finder, room, seats, old=Ledger.pay):                
     fee = p.size * 2 ** (s.s / ONE / s.r.DOUBLE) + max(0, longer) * 2 ** (s.z / ONE / s.r.DOUBLE); s.really[0] += p.size; s.really[1] += longer
     assert abs(p.paid[0] - fee) <= 2 + fee / 1e9, "6.1 or 6.4 a payment has paid %d, and both prices come to %.0f" % (p.paid[0], fee); return size, places
 Ledger.pay = pay
-def block(s, time, finder, stale, near, payments, page=None, letters=(), old=Ledger.block):        # the same for a whole block: its room, and how it moves both prices, the puzzle and the count of work
+def block(s, time, finder, stale, near, payments, page=None, letters=(), old=Ledger.block):        # the same for a whole block: its room, and how it moves both prices, the difficulty and the count of work
     s.really = [0, 0]; wait, B = (time - s.last if s.blocks else 0), s.BLOCK; byte, entry, late, work = s.s / ONE, s.z / ONE, s.late / ONE, s.work; inside = old(s, time, finder, stale, near, payments, page, letters)
     size, longer = s.really; r = s.r; steps = 1 + sum(x.stale for x in s.ok); late += min(wait, r.PAUSE) / B; near_ = lambda x, y: abs(x - y) <= 1e-6 * max(1, abs(y))
     assert size <= r.FULL * s.aim and longer <= r.FULL * s.aim // r.PLACE, "6.4 or 7.5 a block holds more than eight times what it aims at"
     assert near_(s.s / ONE, max(0, byte + size / s.aim - wait / B)) and near_(s.z / ONE, max(0, entry + longer * r.PLACE / s.aim - wait / B)), "6.1 or 6.4 a price has moved by too much or too little"
-    assert near_(s.late / ONE, late - steps) and near_(s.work - work, steps * max(1, 2 ** (80 - late / s.EASE))), "7.2 or 5.5 the puzzle's count, or the work of a block"; return inside
+    assert near_(s.late / ONE, late - steps) and near_(s.work - work, steps * max(1, 2 ** (80 - late / s.EASE))), "7.2 or 5.5 the count behind the difficulty, or the work of a block"; return inside
 Ledger.block = block
 def dawn(s, t, old=Ledger.dawn):                                                    # 1.2: if new coins end, all of them are out on the last day, none come afterward, and nothing waits for ever
     had = {n: b.credited for n, b in s.boxes.items()}; was, block, said = s.aim, s.BLOCK, sorted(s.answers.elements()); old(s, t); r = s.r
@@ -283,19 +283,20 @@ Ledger.dawn = dawn
 
 def small(seed):                                                                    # a short life with small numbers, all of them different
     R = random.Random(seed); steps = R.choice((4, 8, 16)); P = R.choice((4, 6, 10, 16, 30)); B = 2**12; day = B * steps
-    r = Rules(CAP=R.choice((2**60, 2**90, 2**236)), BLOCK=B, DAY=day, P=P, HALF=R.choice((1, 1, 3)) * P * day, EASE=(ease := R.choice((4, 8))), PAUSE=64 * ease * B, ALONE=R.choice((0, P // 3, P)), LONG=R.choice((3, 8)), SHORT=2, NAMED=R.choice((4, 1024)), STEP=R.choice((16, 512)), PLACE=R.choice((4096, 1024)), AIM=R.choice((2**18, 2**15)))
-    Q = random.Random(10**6 + seed); r.END = (Q.randint(P, 4 * P) if Q.random() < 1 / 3 else 32 * P) * day                  # in a third of the lives, the last new coin comes out on the way (1.2)
+    r = Rules(CAP=R.choice((2**60, 2**90, 2**236)), BLOCK=B, DAY=day, P=P, PACE=R.choice((11, 11, 4)), EASE=(ease := R.choice((4, 8))), PAUSE=64 * ease * B, ALONE=R.choice((0, P // 3, P)), LONG=R.choice((3, 8)), SHORT=2, NAMED=R.choice((4, 1024)), STEP=R.choice((16, 512)), PLACE=R.choice((4096, 1024)), AIM=R.choice((2**18, 2**15)))
+    Q = random.Random(10**6 + seed); fast = Q.random() < 1 / 3; r.END = (Q.randint(P, 4 * P) if fast else 16 * P) * day    # in a third of the lives, the last new coin comes out on the way (1.2)
+    if fast: r.PACE = Q.choice((1, 2, 3))
     if Q.random() < 1 / 4: r.PAUSE = 2 * day                                        # and in a quarter, a wait counts for two days only, as on Earth (7.2), so that some standstills last longer than that
     return Universe(seed, r, R.uniform(3, 7), near=R.choice((.5, 3, 6)), stale=R.choice((0, .1, .3)), busy=R.choice((.5, 1.5, 3)), often=R.choice((.1, .5, 1)), message=R.choice((int(r.AIM * 1.4), 9000, 2500)), prompt=R.choice((1.0, 1.0, .97)), lost=R.choice((0, .1, .4)), carry=R.choice((1.0, 1.0, .5, 0)), daily=R.random() < .7, poor=R.choice((0, 0, .5, 1)), more=R.choice((0, 0, 0, 1, 2)), grow=R.choice((-1, 0, 1)))
 
 def long_life(seed, P=256, steps=32, periods=7.8, **k):                             # 200 years, if a period of P days stands for 25.72 years
     B = 2**33; day = B * steps; R = random.Random(seed)
-    r = Rules(BLOCK=B, DAY=day, P=P, HALF=P * day, END=32 * P * day, EASE=8, PAUSE=512 * B, ALONE=3200 * P // 8192)
+    r = Rules(BLOCK=B, DAY=day, P=P, PACE=11, END=16 * P * day, EASE=8, PAUSE=512 * B, ALONE=3200 * P // 8192)
     return Universe(seed, r, periods, **{**dict(near=8, stale=.06, busy=1.2, rush=.004, often=.7, distances=(.16, .47, .39), message=360000, prompt=.98), **k})
 
 def poor(seed, carry=0, daily=True, lost=.4, **k):                                  # neighbors that pass on nearly everything they have, at once, while many letters get lost
     R = random.Random(seed); B = 2**12; day = B * 8; P = 30
-    r = Rules(BLOCK=B, DAY=day, P=P, HALF=P * day, END=32 * P * day, EASE=8, PAUSE=512 * B, ALONE=10**9, LONG=4, SHORT=2)
+    r = Rules(BLOCK=B, DAY=day, P=P, PACE=11, END=16 * P * day, EASE=8, PAUSE=512 * B, ALONE=10**9, LONG=4, SHORT=2)
     return Universe(seed, r, 3.0, **{**dict(near=.5, stale=.05, busy=1.5, rush=0, often=1.0, message=9000, prompt=1.0, lost=lost, carry=carry, daily=daily, poor=1, silence=False, leave=False, distances=[R.uniform(.02, .45) for _ in range(3)]), **k})
 
 def real():                                                                         # Earth alone, the first two days with all the real numbers

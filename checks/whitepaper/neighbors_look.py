@@ -44,7 +44,7 @@ def one(x): return T.honest(x[0], **x[1])
 def broken_neighbor():
     from money_ref import Rules
     from worlds_ref import Worlds
-    E = Worlds(Rules(cap=10**30, tick_block=1, day=4, period=96, half=192, end=6144)); E.START = 10**9
+    E = Worlds(Rules(cap=10**30, tick_block=1, day=4, period=96, pace=11, end=3072)); E.START = 10**9
     for _ in range(8): E.block(finder="m", named=["m"], work=1)
     def pay(E):
         x = E.spend(next(k for k, c in E.coins.items() if c[2] == "m" and E.worth(k) > 10**20)); E.open(E.today() - 1); E.open(E.today() - 1)

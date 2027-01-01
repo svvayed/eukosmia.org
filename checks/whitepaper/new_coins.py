@@ -15,10 +15,10 @@ import numpy as np
 
 YEAR = 365.25                                   # days
 T    = 2**60 / 1420405751.768 / 86400 / YEAR    # one period, 25.72 years
-P    = T                                        # THE CURVE: without an end, half of all coins would be out after so many years ...
-END  = 32 * T                                   # ... and in the year 823, it has glided down to zero
+PACE = 11                                       # THE CURVE behind the paper's numbers (it is not decided yet): each day brings so many times as much as if the coins still to come were spread evenly over the days that are left ...
+END  = 16 * T                                   # ... and after 412 years, the last one is out
 LOSS, FEES, MARK = 5.57 / 4200, 0.000028, 0.000365   # a year, as parts of all coins in use: what gets lost, what is paid in fees, and our modest standard of security
-still = lambda t: P / (np.maximum(t, 0) + P) * (1 - np.minimum(np.maximum(t, 0), END) / END)**2      # the part of all coins that is still to come after t years
+still = lambda t: (1 - np.minimum(np.maximum(t, 0), END) / END)**PACE      # the part of all coins that is still to come after t years
 out  = lambda t: 1 - still(t)                   # and the part that is out
 STAR, TWELVE = int(4.25 * YEAR), 12 * 365       # days that light takes to the nearest star, and to a star 12 light-years away
 
@@ -60,7 +60,7 @@ print("1. A world with a tenth of all coins in year 100, whose miners do a tenth
 print("   if only Earth's miners earn new coins   %.1f%%" % (10 * out(100)))
 for name, d in (("on Mars", 0), ("at the nearest star", STAR), ("12 light-years away", TWELVE)):
     print("   with the rule, %-24s %.1f%%" % (name, 100 * (out(100) / 10 + histories({"it": (.1, d)})[1]["it"] * (1 - out(100)))))
-print("   (new coins that are still to come after 1,000 years: %.1f%%)" % (100 * (1 - out(1000))))
+print("   (new coins that are still to come after 200 years: %.1f%%, and after 300: %.3f%%)" % (100 * (1 - out(200)), 100 * (1 - out(300))))
 
 def earths_miners(years=1101, steps=200):
     """For each step of time: the year, and what miners earn in it from new coins, and from coins that decay (lost ones, and fees)."""
